@@ -92,6 +92,17 @@ test('computeUptimeMs calcula las horas encendido', () => {
   assert.equal(estadisticas.computeUptimeMs(null), 0)
 })
 
+test('computeCurrentSessionMs devuelve solo la sesión actual', () => {
+  const start = Date.now() - 5 * 60000
+  const run = { totalMs: 60 * 60000, currentSessionStart: start }
+  const sessionMs = estadisticas.computeCurrentSessionMs(run)
+  assert.ok(sessionMs >= 5 * 60000)
+  assert.ok(sessionMs < 6 * 60000)
+
+  assert.equal(estadisticas.computeCurrentSessionMs({ totalMs: 60 * 60000, currentSessionStart: null }), 0)
+  assert.equal(estadisticas.computeCurrentSessionMs(null), 0)
+})
+
 test('computeResourcePeaks devuelve el máximo y el momento', () => {
   const samples = [
     { ts: 1000, cpu: 10, ramUsed: 100 },
@@ -173,6 +184,7 @@ test('buildServerJson devuelve el export en formato JSON', () => {
   const json = estadisticas.buildServerJson('srv1')
   assert.equal(json.servidor, 'srv1')
   assert.equal(typeof json.horasEncendidoMs, 'number')
+  assert.equal(typeof json.horasSesionActualMs, 'number')
   assert.ok(Array.isArray(json.jugadores))
   assert.equal(json.jugadores.length, 0)
 })

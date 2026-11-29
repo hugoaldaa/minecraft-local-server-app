@@ -164,6 +164,13 @@ function computeUptimeMs(run) {
   return Math.max(0, end - startedAt)
 }
 
+// Tiempo encendido solo de la sesión actual. Si el servidor no está en marcha,
+// es 0. El formato antiguo no distingue sesiones, así que no se infiere.
+function computeCurrentSessionMs(run) {
+  if (!run || !run.currentSessionStart) return 0
+  return Math.max(0, Date.now() - run.currentSessionStart)
+}
+
 // Picos de CPU/RAM a partir de las muestras guardadas. Devuelve el máximo y el
 // momento en que se alcanzó cada uno.
 function computeResourcePeaks(samples) {
@@ -280,6 +287,7 @@ function getServerMetrics(serverId, filters) {
   const events = filters ? filterPlayerEvents(serverId, filters) : getPlayerEvents(serverId)
   return {
     uptimeMs: computeUptimeMs(run),
+    currentSessionMs: computeCurrentSessionMs(run),
     resources: computeResourcePeaks(samples),
     dailyPlayerActivity: computeDailyPlayerActivity(events),
     concurrentMoments: computeConcurrentMoments(events)
@@ -327,8 +335,8 @@ function buildServerCsv(serverId, filters) {
 
   const addRow = cells => rows.push(cells.map(csvEscape).join(','))
 
-  addRow(['servidor', 'horas_encendido_ms', 'pico_cpu_pct', 'pico_ram_mb'])
-  addRow([serverId, metrics.uptimeMs, metrics.resources.cpuPeak, metrics.resources.ramPeak])
+  addRow(['servidor', 'horas_encendido_ms', 'horas_sesion_actual_ms', 'pico_cpu_pct', 'pico_ram_mb'])
+  addRow([serverId, metrics.uptimeMs, metrics.currentSessionMs, metrics.resources.cpuPeak, metrics.resources.ramPeak])
 
   addRow(['jugadores_por_dia'])
   const daily = chartMetrics.dailyPlayerActivity
@@ -355,6 +363,7 @@ function buildServerJson(serverId, filters) {
   return {
     servidor: serverId,
     horasEncendidoMs: metrics.uptimeMs,
+    horasSesionActualMs: metrics.currentSessionMs,
     picoCpuPct: metrics.resources.cpuPeak,
     picoRamMb: metrics.resources.ramPeak,
     jugadoresPorDia: chartMetrics.dailyPlayerActivity,
@@ -393,6 +402,7 @@ module.exports = {
   closeServerSessions,
   deleteServerStats,
   computeUptimeMs,
+  computeCurrentSessionMs,
   computeResourcePeaks,
   computeDailyPlayerActivity,
   computeConcurrentMoments,

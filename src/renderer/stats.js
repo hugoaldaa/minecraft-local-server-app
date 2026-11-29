@@ -131,6 +131,10 @@ async function loadServerStats() {
 function renderStatsSummary(data, dailyActivity) {
   const uptimeEl = document.getElementById('stats-uptime')
   uptimeEl.textContent = data.uptimeMs > 0 ? formatDuration(data.uptimeMs) : '—'
+  const sessionEl = document.getElementById('stats-uptime-session')
+  if (sessionEl) {
+    sessionEl.textContent = data.currentSessionMs > 0 ? T('stats.currentSession', { time: formatDuration(data.currentSessionMs) }) : ''
+  }
 
   const hasSamples = data.resources.samples > 0
   const cpuPeak = data.resources.cpuPeak
