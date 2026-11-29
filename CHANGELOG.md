@@ -4,6 +4,28 @@ Historial de versiones de **Minecraft Local Server Manager**, reconstruido a par
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.6.2 - Fix CI tests for email translations and website download links (2026-11-29)
+
+### Añadido
+
+- Añadidas las siete claves settings.emailSave* que faltaban en el diccionario inglés de src/i18n.js.
+
+### Corregido
+
+- Corregidos los dos fallos de test/i18n.test.js: ahora los diccionarios español e inglés tienen las mismas claves y todas las claves usadas existen en ambos.
+
+### Cambios
+
+- El test de la web acepta comillas simples o dobles y espacios alrededor de var EXE, compatible con el formato actual de web/index.html.
+
+### Otros
+
+- Verificado con npm run lint: sin errores.
+- Verificado con npm test: 98 pruebas pasadas, 0 fallos.
+- Verificado con npm run smoke: 7 pruebas pasadas, 0 fallos.
+- Verificado con npm run format:check: formato correcto.
+- Los cambios están en el working tree (src/i18n.js y test/website.test.js); hay que commitearlos y empujarlos para que el workflow de GitHub vuelva a pasar.
+
 ## v2.6.1 - Show current server session uptime in statistics (2026-11-29)
 
 ### Añadido
