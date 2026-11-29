@@ -14,7 +14,7 @@ test('los enlaces de descarga usan el artifactName configurado', () => {
   const base = pkg.build.artifactName.replace('${ext}', '')
   assert.ok(base, 'artifactName debe definir la base de los instaladores')
   const links = [...html.matchAll(/data-f="([^"]+)"/g)].map(m => m[1])
-  const exeVar = html.match(/var EXE="([^"]+)"/)
+  const exeVar = html.match(/var\s+EXE\s*=\s*['"]([^'"]+)['"]/)
   if (exeVar) links.push(exeVar[1])
   for (const ext of ['exe', 'AppImage', 'deb']) {
     assert.ok(links.includes(`${base}${ext}`), `falta el enlace a ${base}${ext}`)
