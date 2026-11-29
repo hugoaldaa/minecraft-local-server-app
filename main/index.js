@@ -288,10 +288,14 @@ if (!gotTheLock) {
     // La ventana de carga se muestra antes de tocar SQLite: si una migración
     // tarda, el usuario ve el estado en vez de una ventana negra sin respuesta.
     createWindow()
-    step('ventana de carga visible')
+    step('ventana de carga creada')
+
+    // Ceder al bucle de eventos para que el navegador empiece a cargar y
+    // pintar la ventana de carga antes de bloquear el hilo con SQLite.
+    await new Promise(resolve => setImmediate(resolve))
+    await new Promise(resolve => setTimeout(resolve, 200))
 
     try {
-      await new Promise(resolve => setTimeout(resolve, 50))
       initDb()
       step('base de datos lista')
       migrateGlobalBackupDir()
