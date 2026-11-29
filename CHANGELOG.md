@@ -4,6 +4,28 @@ Historial de versiones de **Minecraft Local Server Manager**, reconstruido a par
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.6.1 - Show current server session uptime in statistics (2026-11-29)
+
+### Añadido
+
+- Se muestra la duración de la sesión actual en la tarjeta “Horas encendido” de la pestaña Estadísticas, como subtítulo bajo el total acumulado, visible solo cuando el servidor está en marcha.
+- Nuevo campo currentSessionMs en el resumen de estadísticas (estadisticas:resumen) para exponer el tiempo de la sesión en curso.
+- Nuevos campos de exportación: horas_sesion_actual_ms en el CSV y horasSesionActualMs en el JSON.
+- Clave de traducción stats.currentSession en español e inglés.
+
+### Corregido
+
+- Sin correcciones.
+
+### Cambios
+
+- computeUptimeMs se mantiene como tiempo total acumulado; se añadió computeCurrentSessionMs para calcular únicamente la sesión actual a partir de currentSessionStart.
+- getServerMetrics, buildServerCsv y buildServerJson incluyen ahora la duración de la sesión actual.
+
+### Otros
+
+- Se verificó con node --test test/estadisticas.test.js: 25 pruebas pasadas, 0 fallos. No se ejecutó el resto de la suite de tests.
+
 ## v2.6.0 - Add email settings save button and encrypt SMTP password with safeStorage (2026-11-28)
 
 ### Añadido
