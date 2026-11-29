@@ -4,6 +4,31 @@ Historial de versiones de **Minecraft Local Server Manager**, reconstruido a par
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.6.3 - Show startup progress and log slow Linux boots (2026-11-29)
+
+### Añadido
+
+- Nueva pantalla de carga que aparece nada más abrir la app, antes de tocar la base de datos.
+- Nuevo archivo startup.log con marcas de tiempo de cada paso del arranque y de los errores.
+
+### Corregido
+
+- Se evita que el usuario vea una ventana negra sin respuesta durante migraciones lentas o bloqueos de arranque.
+- Los fallos de arranque ahora muestran un diálogo y quedan registrados en startup.log en lugar de fallar silenciosamente.
+
+### Cambios
+
+- La ventana principal se crea antes de initDb() y carga la interfaz definitiva cuando las migraciones terminan.
+- Los sondeos de estadísticas y logs se inician 1 segundo después de cargar la interfaz, para no competir con el primer pintado.
+- Las lecturas de ajustes usan valores seguros mientras la base de datos aún no está lista.
+
+### Otros
+
+- Verificado con npm run lint: sin errores.
+- Verificado con npm test: 98 pruebas pasadas, 0 fallos.
+- Verificado con npm run format:check: formato correcto.
+- Los cambios están en el working tree; hay que generar una nueva versión para probarlos en Linux.
+
 ## v2.6.2 - Fix CI tests for email translations and website download links (2026-11-29)
 
 ### Añadido
