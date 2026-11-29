@@ -8,14 +8,25 @@ const { settingsStore } = require('./stores')
 
 // Fondo nativo según el tema elegido en Ajustes (evita el flash blanco/negro)
 const THEME_BG = { dark: '#141815', light: '#efe8d2' }
+// La ventana se crea antes de abrir la base de datos para mostrar el estado de
+// arranque; mientras tanto, cualquier lectura de ajustes usa el valor seguro.
+function safeSetting(key, fallback) {
+  try {
+    const value = settingsStore.get(key)
+    return value === undefined ? fallback : value
+  } catch (_) {
+    return fallback
+  }
+}
 function currentBackgroundColor() {
-  return THEME_BG[settingsStore.get('theme')] || THEME_BG.dark
+  return THEME_BG[safeSetting('theme', 'dark')] || THEME_BG.dark
 }
 function applyWindowTheme() {
   getMainWindow()?.setBackgroundColor(currentBackgroundColor())
 }
 
 let forceClosing = false
+let startupPageLoaded = Promise.resolve()
 
 // Carga el icono de la app de forma robusta. En el build de Linux empaquetado
 // los recursos viven dentro de app.asar y nativeImage.createFromPath puede no
@@ -70,12 +81,12 @@ function createWindow() {
     frame: false
   })
   setMainWindow(mainWindow)
-  mainWindow.loadFile(path.join(__dirname, '..', 'src', 'index.html'))
+  startupPageLoaded = Promise.resolve(mainWindow.loadFile(path.join(__dirname, '..', 'src', 'loading.html')))
   mainWindow.on('close', e => {
     if (forceClosing) return
     // «Cerrar en vez de minimizar»: la ✕ oculta la ventana en la bandeja y
     // los servidores siguen corriendo; se sale desde el menú de bandeja.
-    if (settingsStore.get('closeToTray') === true) {
+    if (safeSetting('closeToTray', false) === true) {
       e.preventDefault()
       mainWindow.hide()
       return
@@ -96,13 +107,20 @@ function createWindow() {
   mainWindow.webContents.on('did-finish-load', () => {
     sendToRenderer('window:maximized', mainWindow.isMaximized())
     // Tamaño de la interfaz guardado en Ajustes → Apariencia
-    const zoom = settingsStore.get('uiScale')
+    const zoom = safeSetting('uiScale', 1)
     if ([1, 1.25, 1.5].includes(zoom)) mainWindow.webContents.setZoomFactor(zoom)
   })
   // Guardas de navegación: nada fuera del bundle de la app
   mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   mainWindow.webContents.on('will-navigate', e => e.preventDefault())
   return mainWindow
+}
+
+async function loadAppUi() {
+  const win = getMainWindow()
+  if (!win || win.isDestroyed()) return
+  await startupPageLoaded.catch(() => {})
+  await win.loadFile(path.join(__dirname, '..', 'src', 'index.html'))
 }
 
 function registerWindowIpc() {
@@ -117,7 +135,7 @@ function registerWindowIpc() {
   // oculta en la bandeja (los servidores siguen corriendo); si no, se sale.
   ipcMain.handle('window:close', () => {
     const win = getMainWindow()
-    if (settingsStore.get('closeToTray') === true && win) {
+    if (safeSetting('closeToTray', false) === true && win) {
       win.hide()
       return
     }
@@ -154,4 +172,4 @@ function registerWindowIpc() {
   })
 }
 
-module.exports = { createWindow, registerWindowIpc, quitWhenServersStopped, applyWindowTheme }
+module.exports = { createWindow, loadAppUi, registerWindowIpc, quitWhenServersStopped, applyWindowTheme }

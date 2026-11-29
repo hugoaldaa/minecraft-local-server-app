@@ -6,7 +6,8 @@ const { settingsStore, getAllServersMap } = require('./stores')
 const { getMainWindow } = require('./state')
 const { trackEvent, registerAnalyticsIpc } = require('./analytics')
 const { setupCrashReporter, registerCrashIpc } = require('./crash')
-const { createWindow, registerWindowIpc, applyWindowTheme } = require('./window')
+const { createWindow, loadAppUi, registerWindowIpc, applyWindowTheme } = require('./window')
+const { startupLog } = require('./startup-log')
 const { syncTray, updateTrayLang } = require('./tray')
 const { registerServersIpc, stopAllServers } = require('./servers')
 const { registerPropertiesIpc } = require('./properties')
@@ -271,6 +272,7 @@ if (!gotTheLock) {
   app.quit()
 } else {
   app.on('second-instance', (event, argv, cwd) => {
+    startupLog('segunda instancia: enfocando la ventana existente')
     const win = getMainWindow()
     if (win) {
       if (win.isMinimized()) win.restore()
@@ -278,17 +280,47 @@ if (!gotTheLock) {
     }
   })
 
-  app.whenReady().then(() => {
-    initDb()
-    migrateGlobalBackupDir()
-    migrateEmailPass()
+  app.whenReady().then(async () => {
+    const startedAt = Date.now()
+    const step = message => startupLog(`${message} (+${Date.now() - startedAt} ms)`)
+    startupLog(`arranque v${app.getVersion()} en ${process.platform}`)
+
+    // La ventana de carga se muestra antes de tocar SQLite: si una migración
+    // tarda, el usuario ve el estado en vez de una ventana negra sin respuesta.
     createWindow()
-    syncTray()
-    startStatsPolling()
-    startLogPolling()
-    setupAutoUpdater()
-    initMaintenance()
-    trackEvent('app_launch', { version: app.getVersion() })
+    step('ventana de carga visible')
+
+    try {
+      await new Promise(resolve => setTimeout(resolve, 50))
+      initDb()
+      step('base de datos lista')
+      migrateGlobalBackupDir()
+      step('migración de backups aplicada')
+      migrateEmailPass()
+      step('migración de correo aplicada')
+      await loadAppUi()
+      step('interfaz cargada')
+      syncTray()
+      setupAutoUpdater()
+      initMaintenance()
+      trackEvent('app_launch', { version: app.getVersion() })
+      // Primer sondeo diferido: leer logs y podar SQLite no debe competir con
+      // el primer pintado de la interfaz.
+      setTimeout(() => {
+        try {
+          startStatsPolling()
+          startLogPolling()
+          step('sondeos iniciados')
+        } catch (err) {
+          step(`ERROR en sondeos: ${err?.message || err}`)
+        }
+      }, 1000)
+      step('arranque completado')
+    } catch (err) {
+      step(`ERROR: ${err?.stack || err?.message || err}`)
+      console.error(err)
+      dialog.showErrorBox('No se pudo iniciar la aplicación', err?.message || String(err))
+    }
   })
 }
 
@@ -297,6 +329,7 @@ app.on('window-all-closed', () => {
 })
 
 app.on('will-quit', () => {
+  startupLog('cerrando aplicación')
   closeDb()
   stopUpdater()
   stopStatsPolling()

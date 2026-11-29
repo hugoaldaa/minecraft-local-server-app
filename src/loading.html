@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minecraft Local Server Manager</title>
+    <style>
+      :root {
+        color-scheme: dark light;
+        --bg: #141815;
+        --ink: #e6eadb;
+        --mute: #97a48f;
+        --grass: #6cb43f;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #efe8d2;
+          --ink: #232a22;
+          --mute: #5d6655;
+          --grass: #3f7d24;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 15px/1.6 system-ui,
+          sans-serif;
+      }
+      .mark {
+        width: 28px;
+        height: 28px;
+        background: var(--grass);
+        border-bottom: 8px solid #7a4e30;
+        animation: pulse 1.4s ease-in-out infinite;
+      }
+      .title {
+        font-weight: 700;
+        font-size: 17px;
+      }
+      .hint {
+        color: var(--mute);
+        font-size: 13px;
+      }
+      .exit {
+        margin-top: 8px;
+        background: none;
+        border: 1px solid var(--mute);
+        border-radius: 2px;
+        color: var(--mute);
+        font: inherit;
+        font-size: 12px;
+        padding: 4px 12px;
+        cursor: pointer;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.4;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mark {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mark" aria-hidden="true"></div>
+    <div class="title">Iniciando Minecraft Local Server Manager…</div>
+    <div class="hint">Preparando la base de datos y los ajustes.</div>
+    <button class="exit" type="button" onclick="window.close()">Salir</button>
+  </body>
+</html>
