@@ -1,8 +1,51 @@
+# Dependencias
 node_modules/
+
+# Build / empaquetado
 dist/
 build/
+out/
+
+# Logs
 *.log
-*.bak
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.cer
+*.crt
+*.jks
+*.mobileprovision
+electron-builder.env
+
+# Sistema / editores
 .DS_Store
 Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+
+# Herramientas / instrucciones locales (no subir al repo)
+.prettierrc
+.prettierignore
+AGENTS.md
+
+# Cobertura / temporales
+coverage/
+.tmp/
+temp/
+
+# Notas locales (no subir al repo)
 MEJORAS.md

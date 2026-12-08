@@ -49,6 +49,7 @@ contextBridge.exposeInMainWorld('api', {
   downloadUpdate: () => ipcRenderer.invoke('update:download'),
   installUpdate: () => ipcRenderer.invoke('update:install'),
   getVersion: () => ipcRenderer.invoke('app:version'),
+  getSecurityStatus: () => ipcRenderer.invoke('security:status'),
   onUpdateStatus: cb => ipcRenderer.on('update-status', (_, d) => cb(d)),
   onUpdateAvailable: cb =>
     ipcRenderer.on('update-status', (_, d) => {
@@ -93,7 +94,7 @@ contextBridge.exposeInMainWorld('api', {
   // Backup global (SQLite). Solo se usa cuando el usuario lo pide.
   exportAllData: () => ipcRenderer.invoke('data:export'),
   importAllData: payload => ipcRenderer.invoke('data:import', payload),
-  exportAllDataToFile: () => ipcRenderer.invoke('data:exportFile'),
+  exportAllDataToFile: (opts) => ipcRenderer.invoke('data:exportFile', opts),
   importAllDataFromFile: () => ipcRenderer.invoke('data:importFile'),
 
   // Dialogs

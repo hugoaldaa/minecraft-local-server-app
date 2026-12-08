@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog, shell, nativeImage } = require('electron')
+const { app, BrowserWindow, ipcMain, dialog, shell, nativeImage, session } = require('electron')
 const fs = require('fs')
 const path = require('path')
 const { activeServers, setMainWindow, getMainWindow, sendToRenderer } = require('./state')
@@ -64,7 +64,27 @@ function quitWhenServersStopped(timeoutMs = 15000) {
   }, 200)
 }
 
+function hardenWebContents(contents) {
+  contents.setWindowOpenHandler(() => ({ action: 'deny' }))
+  contents.on('will-navigate', event => event.preventDefault())
+}
+
+function configureSessionSecurity() {
+  const ses = session.defaultSession
+  if (!ses || ses.__mcSecurityConfigured) return
+  ses.__mcSecurityConfigured = true
+
+  const deny = (_webContents, permission, callback) => {
+    // No se requieren permisos de dispositivo/navegador en esta app de escritorio.
+    callback(false)
+  }
+  ses.setPermissionRequestHandler(deny)
+  ses.setPermissionCheckHandler(() => false)
+}
+
 function createWindow() {
+  configureSessionSecurity()
+
   const mainWindow = new BrowserWindow({
     width: 1280,
     height: 800,
@@ -76,11 +96,15 @@ function createWindow() {
     webPreferences: {
       preload: path.join(__dirname, '..', 'preload.js'),
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
+      sandbox: true,
+      webSecurity: true,
+      enableRemoteModule: false
     },
     frame: false
   })
   setMainWindow(mainWindow)
+  hardenWebContents(mainWindow.webContents)
   startupPageLoaded = Promise.resolve(mainWindow.loadFile(path.join(__dirname, '..', 'src', 'loading.html')))
   mainWindow.on('close', e => {
     if (forceClosing) return
@@ -111,8 +135,6 @@ function createWindow() {
     if ([1, 1.25, 1.5].includes(zoom)) mainWindow.webContents.setZoomFactor(zoom)
   })
   // Guardas de navegación: nada fuera del bundle de la app
-  mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
-  mainWindow.webContents.on('will-navigate', e => e.preventDefault())
   return mainWindow
 }
 

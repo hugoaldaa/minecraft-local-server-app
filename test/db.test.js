@@ -80,6 +80,7 @@ test('exportAll e importAll conservan los datos y rechazan formatos ajenos', () 
     assert.equal(dump.format, 'minecraft-local-server-app')
     assert.equal(dump.servers.length, 1)
     assert.equal(dump.samples.length, 1)
+    assert.equal(dump.includesSecrets, false)
 
     db.prepare('DELETE FROM servers').run()
     db.prepare('DELETE FROM samples').run()
@@ -167,6 +168,49 @@ test('si la migración falla, descarta la BD y conserva los JSON intactos', () =
     assert.throws(() => dbModule.initDb(), /No se pudo migrar/)
     assert.equal(fs.existsSync(legacy), true, 'el JSON debe conservarse')
     assert.equal(fs.existsSync(path.join(dir, 'app.db')), false, 'no debe quedar una BD a medias')
+  } finally {
+    dbModule.resetDbForTests()
+    if (oldEnv === undefined) delete process.env.MCLSM_TEST_DATA_DIR
+    else process.env.MCLSM_TEST_DATA_DIR = oldEnv
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+
+test('exportAll redacta secretos por defecto y permite incluirlos bajo opci?n expl?cita', () => {
+  const dir = tempDir()
+  const oldEnv = process.env.MCLSM_TEST_DATA_DIR
+  try {
+    process.env.MCLSM_TEST_DATA_DIR = dir
+    dbModule.resetDbForTests()
+    const db = dbModule.initDb()
+    db.prepare('INSERT INTO settings(key, value) VALUES (?, ?)').run('emailPass', JSON.stringify('super-secret'))
+
+    const redacted = dbModule.exportAll()
+    const row = redacted.settings.find(s => s.key === 'emailPass')
+    assert.equal(row.value, JSON.stringify(''))
+
+    const full = dbModule.exportAll({ includeSecrets: true })
+    const rowFull = full.settings.find(s => s.key === 'emailPass')
+    assert.equal(rowFull.value, JSON.stringify('super-secret'))
+    assert.equal(full.includesSecrets, true)
+  } finally {
+    dbModule.resetDbForTests()
+    if (oldEnv === undefined) delete process.env.MCLSM_TEST_DATA_DIR
+    else process.env.MCLSM_TEST_DATA_DIR = oldEnv
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('importAll rechaza payloads con estructura inv?lida', () => {
+  const dir = tempDir()
+  const oldEnv = process.env.MCLSM_TEST_DATA_DIR
+  try {
+    process.env.MCLSM_TEST_DATA_DIR = dir
+    dbModule.resetDbForTests()
+    dbModule.initDb()
+    assert.throws(() => dbModule.importAll({ format: 'minecraft-local-server-app', schemaVersion: 2, settings: {} }), /no compatible/)
+    assert.throws(() => dbModule.importAll({ format: 'minecraft-local-server-app', schemaVersion: 2, settings: [1] }), /no compatible/)
   } finally {
     dbModule.resetDbForTests()
     if (oldEnv === undefined) delete process.env.MCLSM_TEST_DATA_DIR

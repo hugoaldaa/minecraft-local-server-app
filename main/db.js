@@ -347,8 +347,18 @@ function resetDbForTests() {
 
 // Volcado completo para el usuario (portabilidad manual). La app nunca lo usa
 // para persistir; es solo un archivo que el usuario descarga o importa.
-function exportAll() {
+const SENSITIVE_SETTING_KEYS = new Set(['emailPass'])
+
+function redactExportValue(table, row) {
+  if (table === 'settings' && row && SENSITIVE_SETTING_KEYS.has(row.key)) {
+    return { ...row, value: JSON.stringify('') }
+  }
+  return row
+}
+
+function exportAll(options = {}) {
   const database = getDb()
+  const includeSecrets = options.includeSecrets === true
   const tables = [
     'meta',
     'servers',
@@ -361,15 +371,26 @@ function exportAll() {
     'crashes',
     'notificaciones'
   ]
-  const result = { format: 'minecraft-local-server-app', schemaVersion: SCHEMA_VERSION, exportedAt: Date.now() }
-  for (const table of tables) result[table] = database.prepare(`SELECT * FROM ${table}`).all()
+  const result = {
+    format: 'minecraft-local-server-app',
+    schemaVersion: SCHEMA_VERSION,
+    exportedAt: Date.now(),
+    includesSecrets: includeSecrets
+  }
+  for (const table of tables) {
+    const rows = database.prepare(`SELECT * FROM ${table}`).all()
+    result[table] = includeSecrets ? rows : rows.map(row => redactExportValue(table, row))
+  }
   return result
 }
 
 function importAll(payload) {
   // Se aceptan exportaciones v1 (sin tabla notificaciones): las filas ausentes
-  // simplemente se omiten y la tabla queda vacía.
-  if (!payload || payload.format !== 'minecraft-local-server-app' || ![1, SCHEMA_VERSION].includes(payload.schemaVersion)) {
+  // simplemente se omiten y la tabla queda vac?a.
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    throw new Error('Archivo de backup no compatible')
+  }
+  if (payload.format !== 'minecraft-local-server-app' || ![1, SCHEMA_VERSION].includes(payload.schemaVersion)) {
     throw new Error('Archivo de backup no compatible')
   }
   const database = getDb()
@@ -385,6 +406,18 @@ function importAll(payload) {
     'crashes',
     'notificaciones'
   ]
+  const maxRowsByTable = {
+    meta: 200,
+    servers: 500,
+    settings: 1000,
+    samples: 300000,
+    player_events: 300000,
+    player_totals: 100000,
+    server_runs: 1000,
+    analytics_events: 200000,
+    crashes: 20000,
+    notificaciones: 100000
+  }
   // Solo columnas conocidas: el payload viene de un archivo y no debe poder
   // construir SQL arbitrario a partir de sus claves.
   const columnsByTable = {
@@ -398,6 +431,15 @@ function importAll(payload) {
     analytics_events: ['id', 'payload', 'ts'],
     crashes: ['id', 'type', 'message', 'stack', 'app_version', 'platform', 'os_version', 'ts'],
     notificaciones: ['id', 'server_id', 'tipo', 'mensaje', 'ts']
+  }
+  for (const table of tables) {
+    const rows = payload[table]
+    if (rows === undefined) continue
+    if (!Array.isArray(rows)) throw new Error('Archivo de backup no compatible')
+    if (rows.length > maxRowsByTable[table]) throw new Error('Archivo de backup no compatible')
+    for (const row of rows) {
+      if (!row || typeof row !== 'object' || Array.isArray(row)) throw new Error('Archivo de backup no compatible')
+    }
   }
   const backupFile = dbPath() + '.import-backup'
   database.pragma('wal_checkpoint(TRUNCATE)')

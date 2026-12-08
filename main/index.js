@@ -2,7 +2,7 @@ const fs = require('fs')
 const { app, dialog, ipcMain } = require('electron')
 const { initDb, closeDb, exportAll, importAll } = require('./db')
 const { migrateEmailPass } = require('./stores')
-const { settingsStore, getAllServersMap } = require('./stores')
+const { settingsStore, getAllServersMap, getSensitiveSettingStatus } = require('./stores')
 const { getMainWindow } = require('./state')
 const { trackEvent, registerAnalyticsIpc } = require('./analytics')
 const { setupCrashReporter, registerCrashIpc } = require('./crash')
@@ -39,9 +39,12 @@ registerEstadisticasIpc()
 registerNotificacionesIpc()
 
 ipcMain.handle('app:version', () => app.getVersion())
+ipcMain.handle('security:status', () => ({ ok: true, secrets: getSensitiveSettingStatus() }))
 
 // Exportación/importación global: archivos que el usuario descarga o carga
 // expresamente. No intervienen en el arranque ni en la persistencia interna.
+const MAX_IMPORT_BYTES = 20 * 1024 * 1024
+
 ipcMain.handle('data:export', () => exportAll())
 ipcMain.handle('data:import', (_, payload) => {
   try {
@@ -51,7 +54,20 @@ ipcMain.handle('data:import', (_, payload) => {
     return { ok: false, error: err.message }
   }
 })
-ipcMain.handle('data:exportFile', async () => {
+ipcMain.handle('data:exportFile', async (_, opts = {}) => {
+  const includeSecrets = !!(opts && opts.includeSecrets === true)
+  if (includeSecrets) {
+    const confirm = await dialog.showMessageBox(getMainWindow(), {
+      type: 'warning',
+      buttons: ['Cancelar', 'Exportar con secretos'],
+      defaultId: 0,
+      cancelId: 0,
+      title: 'Exportar datos sensibles',
+      message: 'La exportaci?n incluir? credenciales guardadas (por ejemplo, contrase?a de correo).',
+      detail: 'Guarda el archivo en un lugar seguro y no lo compartas.'
+    })
+    if (confirm.response !== 1) return { ok: false, canceled: true }
+  }
   const stamp = new Date().toISOString().slice(0, 10)
   const { canceled, filePath } = await dialog.showSaveDialog(getMainWindow(), {
     title: 'Exportar datos de la app',
@@ -60,8 +76,8 @@ ipcMain.handle('data:exportFile', async () => {
   })
   if (canceled || !filePath) return { ok: false, canceled: true }
   try {
-    fs.writeFileSync(filePath, JSON.stringify(exportAll(), null, 2), 'utf8')
-    return { ok: true, filePath }
+    fs.writeFileSync(filePath, JSON.stringify(exportAll({ includeSecrets }), null, 2), 'utf8')
+    return { ok: true, filePath, includesSecrets: includeSecrets }
   } catch (err) {
     return { ok: false, error: err.message }
   }
@@ -74,7 +90,13 @@ ipcMain.handle('data:importFile', async () => {
   })
   if (canceled || !filePaths.length) return { ok: false, canceled: true }
   try {
-    const payload = JSON.parse(fs.readFileSync(filePaths[0], 'utf8'))
+    const filePath = filePaths[0]
+    const stat = fs.statSync(filePath)
+    if (!stat.isFile()) return { ok: false, error: 'Archivo no v?lido' }
+    if (stat.size > MAX_IMPORT_BYTES) return { ok: false, error: 'El archivo de backup es demasiado grande' }
+    const raw = fs.readFileSync(filePath, 'utf8')
+    const payload = JSON.parse(raw)
+    if (!isPlainObject(payload)) return { ok: false, error: 'Archivo de backup no compatible' }
     importAll(payload)
     return { ok: true }
   } catch (err) {

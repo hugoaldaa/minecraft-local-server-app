@@ -98,6 +98,25 @@ function getGlobalBackupDir() {
   return jsonGet('settings', 'key', 'backupDir', '')
 }
 
+function getSensitiveSettingStatus() {
+  const row = getDb().prepare('SELECT value FROM settings WHERE key = ?').get('emailPass')
+  if (!row || row.value === null || row.value === undefined) return { configured: false, encrypted: false, readable: false }
+  try {
+    const parsed = JSON.parse(row.value)
+    const decrypted = decryptSecret(parsed)
+    const ss = getSafeStorage()
+    const encryptionAvailable = !!(ss && typeof ss.isEncryptionAvailable === 'function' && ss.isEncryptionAvailable())
+    return {
+      configured: !!decrypted,
+      encrypted: !!(parsed && parsed.__safe === 'v1'),
+      encryptionAvailable,
+      readable: !!decrypted || decrypted === ''
+    }
+  } catch (_) {
+    return { configured: false, encrypted: false, readable: false }
+  }
+}
+
 // Compatibilidad con el código que usa settingsStore.get/set/delete directamente.
 const settingsStore = {
   get: (key, fallback) => {
@@ -349,6 +368,7 @@ function migrateEmailPass() {
 }
 
 module.exports = {
+  getSensitiveSettingStatus,
   settingsStore,
   analyticsStore,
   crashStore,

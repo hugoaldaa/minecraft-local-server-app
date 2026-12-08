@@ -29,3 +29,6 @@ jobs:
 
       - name: Smoke tests (proceso principal)
         run: npm run smoke
+
+      - name: Auditor?a de dependencias (alta/critica)
+        run: npm audit --omit=dev --audit-level=high

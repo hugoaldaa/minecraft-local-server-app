@@ -30,21 +30,48 @@ const FABRIC_INSTALLER = 'https://meta.fabricmc.net/v2/versions/installer'
 const FORGE_PROMOS = 'https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json'
 const FORGE_MAVEN = 'https://maven.minecraftforge.net/net/minecraftforge/forge'
 
+const ALLOWED_HOSTS = {
+  vanilla: ['launchermeta.mojang.com', 'piston-meta.mojang.com', 'piston-data.mojang.com', 'launcher.mojang.com'],
+  paper: ['fill.papermc.io', 'api.papermc.io'],
+  fabric: ['meta.fabricmc.net', 'maven.fabricmc.net'],
+  forge: ['files.minecraftforge.net', 'maven.minecraftforge.net']
+}
+const ALL_ALLOWED_HOSTS = [...new Set(Object.values(ALLOWED_HOSTS).flat())]
+const MAX_JAR_BYTES = 300 * 1024 * 1024
+const MAX_INSTALLER_BYTES = 20 * 1024 * 1024
+
+function assertAllowedProvider(provider) {
+  if (!['vanilla', 'paper', 'fabric', 'forge'].includes(provider)) throw new Error('Proveedor no v?lido')
+  return provider
+}
+
+function assertVersionId(versionId) {
+  const v = String(versionId || '').trim()
+  if (!/^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$/.test(v)) throw new Error('Versi?n no v?lida')
+  return v
+}
+
+function isSafeResolvedPath(target, baseDir) {
+  const t = path.resolve(target)
+  const b = path.resolve(baseDir)
+  return t === b || t.startsWith(b + path.sep)
+}
+
 const activeDownloads = new Map()
 
 // ─── Proveedores ─────────────────────────────────────────────────────────────
 
 async function listVanillaVersions() {
-  const json = await fetchJson(MOJANG_MANIFEST)
+  const json = await fetchJson(MOJANG_MANIFEST, undefined, { allowedHosts: ALLOWED_HOSTS.vanilla })
   const { latest, releases } = parseVersionManifest(json)
   return { latest, versions: releases }
 }
 
 async function getVanillaServerUrl(versionId) {
-  const manifest = JSON.parse(await fetchText(MOJANG_MANIFEST))
+  const manifest = JSON.parse(await fetchText(MOJANG_MANIFEST, undefined, { allowedHosts: ALLOWED_HOSTS.vanilla }))
   const version = (manifest.versions || []).find(v => v.id === versionId && v.type === 'release')
   if (!version || !isStr(version.url)) throw new Error('Versión Vanilla no encontrada')
-  const vjson = JSON.parse(await fetchText(version.url))
+  const vjson = JSON.parse(await fetchText(version.url, undefined, { allowedHosts: ALLOWED_HOSTS.vanilla }))
   const server = vjson.downloads && vjson.downloads.server
   const url = parseVersionJsonServer(vjson)
   if (!url) throw new Error('El servidor no está disponible para esta versión')
@@ -53,26 +80,26 @@ async function getVanillaServerUrl(versionId) {
 }
 
 async function listPaperVersions() {
-  const json = await fetchJson(PAPER_API)
+  const json = await fetchJson(PAPER_API, undefined, { allowedHosts: ALLOWED_HOSTS.paper })
   return { versions: parsePaperProjects(json) }
 }
 
 async function getPaperBuild(versionId) {
-  const json = JSON.parse(await fetchText(`${PAPER_API}/versions/${encodeURIComponent(versionId)}/builds`))
+  const json = JSON.parse(await fetchText(`${PAPER_API}/versions/${encodeURIComponent(versionId)}/builds`, undefined, { allowedHosts: ALLOWED_HOSTS.paper }))
   const build = parsePaperBuilds(json)
   if (!build) throw new Error('No hay builds estables para esa versión')
   return build
 }
 
 async function listFabricVersions() {
-  const json = await fetchJson(FABRIC_GAME)
+  const json = await fetchJson(FABRIC_GAME, undefined, { allowedHosts: ALLOWED_HOSTS.fabric })
   return { versions: parseFabricGameVersions(json) }
 }
 
 // El endpoint «server/jar» de Fabric genera al vuelo un lanzador ejecutable
 // (java -jar). Usa el loader y el installer estables más recientes.
 async function getFabricServerUrl(versionId) {
-  const [loaders, installers] = await Promise.all([fetchText(FABRIC_LOADER).then(JSON.parse), fetchText(FABRIC_INSTALLER).then(JSON.parse)])
+  const [loaders, installers] = await Promise.all([fetchText(FABRIC_LOADER, undefined, { allowedHosts: ALLOWED_HOSTS.fabric }).then(JSON.parse), fetchText(FABRIC_INSTALLER, undefined, { allowedHosts: ALLOWED_HOSTS.fabric }).then(JSON.parse)])
   const loader = (Array.isArray(loaders) ? loaders : []).find(l => l && l.stable) || (Array.isArray(loaders) ? loaders[0] : null)
   const installer =
     (Array.isArray(installers) ? installers : []).find(i => i && i.stable) || (Array.isArray(installers) ? installers[0] : null)
@@ -87,7 +114,7 @@ async function getFabricServerUrl(versionId) {
 }
 
 async function listForgeVersions() {
-  const json = await fetchJson(FORGE_PROMOS)
+  const json = await fetchJson(FORGE_PROMOS, undefined, { allowedHosts: ALLOWED_HOSTS.forge })
   return { versions: parseForgePromotions(json) }
 }
 
@@ -148,7 +175,7 @@ function resolveJava(cfg) {
 }
 
 async function installForge(cfg, versionId, finalDir, emit, ctrl) {
-  const entry = parseForgePromotions(JSON.parse(await fetchText(FORGE_PROMOS))).find(v => v.id === versionId)
+  const entry = parseForgePromotions(JSON.parse(await fetchText(FORGE_PROMOS, undefined, { allowedHosts: ALLOWED_HOSTS.forge }))).find(v => v.id === versionId)
   if (!entry) throw new Error('No hay Forge para esa versión (se soporta 1.17 o superior)')
   const forgeVersion = String(cfg.forgeVersion || entry.forge || '')
   if (!forgeVersion) throw new Error('No se pudo resolver la versión de Forge')
@@ -167,11 +194,13 @@ async function installForge(cfg, versionId, finalDir, emit, ctrl) {
     emit('download', { provider: 'forge' })
     await downloadToFile(installerUrl, installerPath, {
       signal: ctrl.signal,
+      allowedHosts: ALLOWED_HOSTS.forge,
+      maxBytes: MAX_INSTALLER_BYTES,
       onProgress: ({ received, total }) => emit('download', { received, total })
     })
 
     // Verificar el instalador de Forge con su .sha1 de Maven antes de ejecutarlo.
-    const expectedForgeSha1 = (await fetchText(installerUrl + '.sha1')).trim().split(/\s+/)[0]
+    const expectedForgeSha1 = (await fetchText(installerUrl + '.sha1', undefined, { allowedHosts: ALLOWED_HOSTS.forge })).trim().split(/\s+/)[0]
     const actualForgeSha1 = await sha1File(installerPath)
     if (actualForgeSha1.toLowerCase() !== expectedForgeSha1.toLowerCase()) {
       throw new Error('El instalador de Forge no superó la verificación de integridad')
@@ -218,14 +247,13 @@ async function installForge(cfg, versionId, finalDir, emit, ctrl) {
 }
 
 async function installServer(cfg) {
-  const provider = cfg.provider
-  const versionId = String(cfg.version || '')
-  if (!['vanilla', 'paper', 'fabric', 'forge'].includes(provider)) throw new Error('Proveedor no válido')
-  if (!versionId) throw new Error('Selecciona una versión')
+  const provider = assertAllowedProvider(cfg.provider)
+  const versionId = assertVersionId(cfg.version)
 
   const root = isStr(cfg.installRoot) && cfg.installRoot.trim() ? path.resolve(cfg.installRoot.trim()) : defaultServersRoot()
-  const finalDir = path.join(root, slugify(cfg.folderName || cfg.name))
-  if (!isInsideDir(finalDir, root)) throw new Error('Carpeta de destino no válida')
+  const finalDir = path.resolve(root, slugify(cfg.folderName || cfg.name))
+  if (!isInsideDir(finalDir, root) || !isSafeResolvedPath(finalDir, root)) throw new Error('Carpeta de destino no v?lida')
+  if (path.resolve(finalDir) === path.resolve(root)) throw new Error('Carpeta de destino no v?lida')
 
   const map = getAllServersMap()
   for (const s of Object.values(map)) {
@@ -261,6 +289,8 @@ async function installServer(cfg) {
       emit('download', { provider })
       const dl = await downloadToFile(target.url, destPath, {
         signal: ctrl.signal,
+        allowedHosts: ALLOWED_HOSTS[provider] || ALL_ALLOWED_HOSTS,
+        maxBytes: MAX_JAR_BYTES,
         onProgress: ({ received, total }) => emit('download', { received, total })
       })
       emit('verify', { received: dl.received, total: dl.total })
@@ -308,14 +338,14 @@ async function installServer(cfg) {
 
 function registerDownloadsIpc() {
   ipcMain.handle('downloads:versions', async (_, provider) => {
-    if (!['vanilla', 'paper', 'fabric', 'forge'].includes(provider)) return { ok: false, error: 'Proveedor no válido' }
     try {
+      const p = assertAllowedProvider(provider)
       const result =
-        provider === 'vanilla'
+        p === 'vanilla'
           ? await listVanillaVersions()
-          : provider === 'fabric'
+          : p === 'fabric'
             ? await listFabricVersions()
-            : provider === 'forge'
+            : p === 'forge'
               ? await listForgeVersions()
               : await listPaperVersions()
       return { ok: true, latest: result.latest || null, versions: normalizeVersions(result.versions) }
@@ -329,14 +359,16 @@ function registerDownloadsIpc() {
   ipcMain.handle('downloads:defaultDir', () => ({ ok: true, dir: defaultServersRoot() }))
 
   ipcMain.handle('downloads:install', async (_, input) => {
-    if (!isPlainObject(input)) return { ok: false, error: 'Datos inválidos' }
+    if (!isPlainObject(input)) return { ok: false, error: 'Datos inv?lidos' }
     try {
+      const installRoot = isStr(input.installRoot) && input.installRoot.trim() ? path.resolve(input.installRoot.trim()) : defaultServersRoot()
+      if (!path.isAbsolute(installRoot)) return { ok: false, error: 'Carpeta de destino no v?lida' }
       const cfg = {
-        provider: input.provider,
-        version: input.version,
+        provider: assertAllowedProvider(input.provider),
+        version: assertVersionId(input.version),
         name: cleanText(String(input.name || ''), 40),
         folderName: slugify(input.folderName || input.name),
-        installRoot: input.installRoot,
+        installRoot,
         color: input.color,
         minRam: input.minRam,
         maxRam: input.maxRam,
@@ -350,6 +382,7 @@ function registerDownloadsIpc() {
   })
 
   ipcMain.handle('downloads:cancel', (_, token) => {
+    if (typeof token !== 'string' || !/^[A-Za-z0-9-]{8,100}$/.test(token)) return { ok: false, error: 'Token no v?lido' }
     const ctrl = activeDownloads.get(token)
     if (!ctrl) return { ok: false, error: 'No hay descarga activa' }
     ctrl.abort()
