@@ -4,6 +4,35 @@ Historial de versiones de **Minecraft Local Server Manager**, reconstruido a par
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.7.1 - Delay dead-hours shutdown until the last player disconnects (2026-12-08)
+
+### Añadido
+
+- Detección de jugadores conectados por servidor mediante las líneas de conexión y desconexión.
+- Aviso por chat al entrar en una hora muerta con jugadores: el servidor se apagará cuando se desconecte el último.
+- Estado «esperando a que se desconecten los jugadores» en la pestaña Horas muertas.
+- Entrada en el historial de notificaciones al iniciar la espera.
+- Prueba de humo que verifica que no se apaga con jugadores y sí al irse el último.
+
+### Corregido
+
+- El servidor ya no se apaga mientras haya jugadores dentro de una hora muerta.
+- Se cancela la espera si la franja termina, se desactiva o el servidor se detiene por otra causa.
+- Se reintenta el apagado si hay un mantenimiento en curso en el momento de quedarse vacío.
+
+### Cambios
+
+- Sustituida la prórroga por «extiende» por la espera a que el servidor se quede vacío.
+- Eliminados los avisos previos de «se apagará en X minutos», que ya no aplican.
+- Actualizados los textos de ayuda en español e inglés.
+- El programador de horas muertas ya no comparte los avisos de mantenimiento.
+
+### Otros
+
+- Verificado con npm test (109 tests), npm run lint y npm run format:check, todo en verde.
+- Sigue aplicando la limitación conocida: apagado, espera y encendido automático solo ocurren mientras la app está abierta.
+- El seguimiento de jugadores usa los mensajes estándar del servidor (joined the game / left the game).
+
 ## v2.7.0 - Add per-server dead hours scheduling with auto stop and start (2026-12-08)
 
 ### Añadido
