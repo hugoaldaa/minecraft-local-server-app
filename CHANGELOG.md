@@ -4,6 +4,37 @@ Historial de versiones de **Minecraft Local Server Manager**, reconstruido a par
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.7.0 - Add per-server dead hours scheduling with auto stop and start (2026-12-08)
+
+### Añadido
+
+- Pestaña Horas muertas por servidor, situada antes de Backups, para configurar hasta 8 franjas diarias con inicio, fin y activación independiente.
+- Programador que apaga el servidor al inicio de cada franja y lo vuelve a encender al terminar, con soporte de franjas que cruzan medianoche y de franjas solapadas.
+- Avisos por chat antes del apagado reutilizando los minutos configurados en Backups (por defecto 5 y 1).
+- Notificaciones de app y email propias para el apagado y el encendido automáticos (dead_hours_stopped / dead_hours_started).
+- Tipo de historial deadhours con icono 🌙 para cada parada y arranque automáticos.
+- Estado visible en la pestaña: franja en curso y próxima franja programada.
+- Tests de lógica pura y pruebas de humo para apagado/encendido y cancelación por arranque manual.
+
+### Corregido
+
+- Los avisos de mantenimiento y los de horas muertas ya no se cancelan entre sí.
+- Se evita duplicar «Servidor detenido» / «Servidor encendido» cuando la acción la provoca horas muertas.
+- Un arranque manual fallido ya no cancela la franja activa: el override solo se aplica si el arranque se acepta.
+
+### Cambios
+
+- Los avisos por chat se extraen a main/warnings.js con claves por propietario (<id>:maintenance y <id>:deadhours).
+- startServer y stopServer aceptan un origen interno para distinguir las acciones de horas muertas.
+- settings:set normaliza y ordena deadHours, y reprograma las horas muertas al guardar.
+- La pestaña se integra con i18n (es/en), estilos y el resto de pestañas del detalle del servidor.
+
+### Otros
+
+- Verificado con npm test (108 tests), npm run lint y npm run format:check, todo en verde.
+- Limitación conocida: el encendido automático al terminar una franja solo ocurre mientras la app está abierta.
+- El override de un arranque manual se mantiene solo durante la ejecución actual de la app.
+
 ## v2.6.4 - Add startup progress screen and startup log for slow Linux boots (2026-11-29)
 
 ### Añadido
