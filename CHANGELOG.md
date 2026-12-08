@@ -4,6 +4,38 @@ Historial de versiones de **Minecraft Local Server Manager**, reconstruido a par
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.7.2 - Harden gitignore and core app security flows (2026-12-09)
+
+### Añadido
+
+- Validación de seguridad en descargas HTTP: solo HTTPS, bloqueo de hosts locales/privados, allowlist por proveedor (Mojang/Paper/Fabric/Forge), validación de redirecciones, timeouts de conexión/lectura y límites de tamaño de descarga.
+- Validaciones de entrada en instalación de servidores: proveedor/versión permitidos, token de cancelación válido y comprobación de ruta de destino segura dentro del directorio base.
+- Protecciones en importación/exportación de datos: límite de tamaño al importar, validación de estructura/tipos/filas del backup y confirmación explícita antes de exportar incluyendo secretos.
+- API interna de estado de seguridad (security:status) y opción para exportar con/sin secretos desde preload (exportAllDataToFile(opts)).
+- Tests de seguridad para URL/hosts permitidos y para redacción/validación de backups; auditoría de dependencias (npm audit --omit=dev --audit-level=high) en CI.
+
+### Corregido
+
+- Riesgo de filtración al repositorio por .gitignore incompleto y por archivos locales/herramientas trackeados.
+- Exposición innecesaria de permisos/navegación del renderer en Electron.
+- Riesgo de descargas desde destinos no confiables o redirecciones no controladas en el flujo de instalación de servidores.
+- Riesgo de importar backups malformados/excesivos y de exportar secretos sin advertencia.
+
+### Cambios
+
+- .gitignore reorganizado y ampliado para excluir secretos/entorno, certificados/llaves, build/logs, temporales, cobertura y carpetas de editor/SO.
+- MEJORAS.md se mantiene ignorado como nota local; AGENTS.md, .prettierrc y .prettierignore se añadieron al .gitignore y se retiraron del seguimiento de Git (siguen en local).
+- Endurecimiento de Electron: BrowserWindow con sandbox, contextIsolation, webSecurity y sin integración Node; bloqueo por defecto de permisos de sesión y de navegación/window.open.
+- CSP reforzada en src/index.html (base-uri, object-src, frame-ancestors, form-action, connect-src).
+- Exportación de datos (exportAll) ahora redacta secretos por defecto (emailPass); la inclusión de secretos queda limitada a una acción explícita.
+
+### Otros
+
+- Verificación: npm run lint OK.
+- Verificación: node --test test/http.test.js test/db.test.js OK (11/11).
+- Verificación: npm test OK (113/113).
+- Verificación: git status confirma AGENTS.md, .prettierrc y .prettierignore retirados del índice (D) y .gitignore actualizado; MEJORAS.md sigue ignorado.
+
 ## v2.7.1 - Delay dead-hours shutdown until the last player disconnects (2026-12-08)
 
 ### Añadido
