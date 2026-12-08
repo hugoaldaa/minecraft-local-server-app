@@ -1,7 +1,8 @@
 // Horas muertas por servidor: franjas diarias en las que el servidor se apaga
 // al empezar y se vuelve a encender al terminar.
 // - Varias franjas por servidor, con soporte de cruce de medianoche.
-// - Avisos por chat reutilizando los minutos de mantenimiento.
+// - Si hay jugadores conectados al empezar la franja, avisa por chat y espera a
+//   que se desconecte el último antes de apagar.
 // - Un encendido manual durante una franja cancela esa franja solo por hoy.
 'use strict'
 
@@ -14,20 +15,18 @@ const { insertNotificacion } = require('./db')
 const { isStr } = require('./validate')
 const { notify } = require('./notifications')
 const { logCrash } = require('./crash')
-const { cancelWarnings, scheduleChatWarnings } = require('./warnings')
-const { isMaintenancePending, warningMinutes } = require('./maintenance')
+const { chatSay } = require('./warnings')
+const { isMaintenancePending } = require('./maintenance')
 const { normalizeDeadHours, windowAt, activeWindows, nextBoundary, dateKey } = require('./deadhours-core')
 
 const STOP_DEADLINE_MS = 12000
 
 const jobs = {}
 const deferredTimers = {}
+const waitTimers = {} // reintentos de apagado mientras hay mantenimiento en curso
 const pending = new Set()
 const overrides = new Map() // serverId -> Set('winId@YYYY-MM-DD')
-
-function warningsKey(serverId) {
-  return `${serverId}:deadhours`
-}
+const waiting = new Set() // servidores esperando a que se vacíe el servidor
 
 function line(serverId, text, type) {
   sendToRenderer('console-line', { serverId, text, type })
@@ -47,6 +46,12 @@ function waitUntilStopped(serverId) {
 
 function settingsOf(serverId) {
   return settingsStore.get(`server_${serverId}`) || {}
+}
+
+function playerCountOf(serverId) {
+  const running = activeServers[serverId]
+  if (!running || !running.players) return 0
+  return running.players.size
 }
 
 function enabledWindows(serverId) {
@@ -91,6 +96,13 @@ function noteManualStart(serverId) {
   return true
 }
 
+function clearWaitTimer(serverId) {
+  if (waitTimers[serverId]) {
+    clearTimeout(waitTimers[serverId])
+    delete waitTimers[serverId]
+  }
+}
+
 function cancelServerDeadHours(serverId) {
   const job = jobs[serverId]
   if (job) {
@@ -103,7 +115,6 @@ function cancelServerDeadHours(serverId) {
     clearTimeout(deferredTimers[serverId])
     delete deferredTimers[serverId]
   }
-  cancelWarnings(warningsKey(serverId))
 }
 
 function cancelAllDeadHours() {
@@ -112,13 +123,17 @@ function cancelAllDeadHours() {
     clearTimeout(deferredTimers[id])
     delete deferredTimers[id]
   })
+  Object.keys(waitTimers).forEach(clearWaitTimer)
   overrides.clear()
+  waiting.clear()
 }
 
 function forgetServer(serverId) {
   cancelServerDeadHours(serverId)
+  clearWaitTimer(serverId)
   overrides.delete(serverId)
   pending.delete(serverId)
+  waiting.delete(serverId)
 }
 
 function rescheduleLater(serverId, ms) {
@@ -129,26 +144,69 @@ function rescheduleLater(serverId, ms) {
   }, ms)
 }
 
-function scheduleWarningsFor(serverId, boundary, settings) {
-  scheduleChatWarnings({
-    key: warningsKey(serverId),
-    serverId,
-    dueAt: boundary.at,
-    minutes: warningMinutes(settings),
-    message: (min, isLast) => {
-      const word = min === 1 ? 'minuto' : 'minutos'
-      const reminder = isLast ? ' ¡Guardad vuestro progreso!' : ''
-      return `§e[Horas muertas] El servidor se apagará en ${min} ${word}.${reminder}`
-    },
-    onResult: (min, sent) => {
-      const word = min === 1 ? 'minuto' : 'minutos'
-      line(
-        serverId,
-        sent ? `Aviso enviado al chat: apagado en ${min} ${word}` : `No se pudo enviar el aviso de ${min} ${word} (servidor apagado)`,
-        sent ? 'info' : 'warn'
-      )
+// Avisa de que ha empezado una hora muerta con jugadores dentro: el apagado no
+// se hará hasta que se desconecte el último.
+function announceWaiting(serverId, players) {
+  const count = players === 1 ? '1 jugador conectado' : `${players} jugadores conectados`
+  chatSay(serverId, '§e[Horas muertas] Ha comenzado una hora muerta. El servidor se apagará cuando se desconecte el último jugador.')
+  line(serverId, `Hora muerta iniciada: ${count}. El servidor se apagará al desconectarse el último jugador.`, 'info')
+  insertNotificacion(serverId, 'deadhours', 'Hora muerta iniciada: el servidor se apagará al desconectarse el último jugador')
+}
+
+// Entra en hora muerta con el servidor encendido: si hay jugadores espera, si no
+// apaga de inmediato.
+async function beginDeadHours(serverId) {
+  const players = playerCountOf(serverId)
+  if (players > 0) {
+    if (!waiting.has(serverId)) {
+      waiting.add(serverId)
+      announceWaiting(serverId, players)
     }
-  })
+    return
+  }
+  clearWaitTimer(serverId)
+  await stopForDeadHours(serverId)
+}
+
+// Se llama al desconectarse un jugador. Si estábamos esperando a que el servidor
+// se quedara vacío y ya no queda nadie, apaga.
+function handlePlayerLeave(serverId) {
+  if (!waiting.has(serverId)) return false
+  if (!activeServers[serverId]) {
+    waiting.delete(serverId)
+    return false
+  }
+  if (playerCountOf(serverId) > 0) return false
+
+  const windows = enabledWindows(serverId)
+  const now = Date.now()
+  const inside = windowAt(windows, now, (win, at, key) => isOverridden(serverId, win, at, key))
+  if (!inside) {
+    waiting.delete(serverId)
+    clearWaitTimer(serverId)
+    return false
+  }
+  if (isMaintenancePending(serverId)) {
+    // Reintenta cuando el mantenimiento termine; el servidor sigue vacío.
+    if (!waitTimers[serverId]) {
+      waitTimers[serverId] = setTimeout(() => {
+        delete waitTimers[serverId]
+        handlePlayerLeave(serverId)
+      }, 60000)
+    }
+    return false
+  }
+
+  waiting.delete(serverId)
+  clearWaitTimer(serverId)
+  stopForDeadHours(serverId).catch(err => logCrash('deadhours_stop_error', err))
+  return true
+}
+
+// El proceso terminó (parada normal, crash o cierre de la app): deja de esperar.
+function handleServerStopped(serverId) {
+  waiting.delete(serverId)
+  clearWaitTimer(serverId)
 }
 
 async function stopForDeadHours(serverId) {
@@ -192,11 +250,14 @@ async function runBoundary(serverId, boundary) {
         line(serverId, 'Hora muerta: el servidor ya estaba apagado.', 'info')
         return
       }
-      await stopForDeadHours(serverId)
+      await beginDeadHours(serverId)
       return
     }
 
-    // Fin de franja: si otra franja solapada sigue activa, esperar a que acabe.
+    // Fin de franja: ya no hay que esperar a que se vacíe.
+    waiting.delete(serverId)
+
+    // Si otra franja solapada sigue activa, esperar a que acabe.
     const stillActive = activeWindows(windows, now, (w, at, key) => isOverridden(serverId, w, at, key))
     const other = stillActive.find(w => w.id !== win.id || w.startAt !== boundary.startAt)
     if (other) {
@@ -230,24 +291,37 @@ function scheduleServerDeadHours(serverId) {
   cancelServerDeadHours(serverId)
   if (!isStr(serverId)) return
   const server = getAllServersMap()[serverId]
-  if (!server || !isStr(server.jarPath)) return
+  if (!server || !isStr(server.jarPath)) {
+    waiting.delete(serverId)
+    clearWaitTimer(serverId)
+    return
+  }
 
   const settings = settingsOf(serverId)
   const windows = normalizeDeadHours(settings.deadHours).filter(w => w.enabled)
-  if (!windows.length) return
+  if (!windows.length) {
+    waiting.delete(serverId)
+    clearWaitTimer(serverId)
+    return
+  }
 
   const now = Date.now()
   pruneOverrides()
   const isOv = (win, at, key) => isOverridden(serverId, win, at, key)
+  const inside = windowAt(windows, now, isOv)
 
-  // Si la app arranca o se guardan ajustes dentro de una franja, apagar ya.
-  if (windowAt(windows, now, isOv) && activeServers[serverId] && !isMaintenancePending(serverId)) {
-    stopForDeadHours(serverId).catch(err => logCrash('deadhours_stop_error', err))
+  // Si la app arranca o se guardan ajustes dentro de una franja, aplica la hora
+  // muerta ahora: con jugadores espera, sin jugadores apaga.
+  if (inside && activeServers[serverId] && !isMaintenancePending(serverId)) {
+    beginDeadHours(serverId).catch(err => logCrash('deadhours_stop_error', err))
+  }
+  if (waiting.has(serverId) && (!inside || !activeServers[serverId])) {
+    waiting.delete(serverId)
+    clearWaitTimer(serverId)
   }
 
   const next = nextBoundary(windows, now, isOv)
   if (!next) return
-  if (next.type === 'start') scheduleWarningsFor(serverId, next, settings)
   jobs[serverId] = schedule.scheduleJob(new Date(next.at), () =>
     runBoundary(serverId, next).catch(err => logCrash('deadhours_boundary_error', err))
   )
@@ -267,6 +341,7 @@ function getDeadHoursStatus(serverId) {
     ok: true,
     enabled: enabled.length > 0,
     windows,
+    waiting: waiting.has(serverId),
     inside: inside ? { id: inside.id, start: inside.start, end: inside.end, startAt: inside.startAt, endAt: inside.endAt } : null,
     next: next ? { type: next.type, at: next.at, start: next.win.start, end: next.win.end } : null
   }
@@ -297,5 +372,7 @@ module.exports = {
   cancelAllDeadHours,
   getDeadHoursStatus,
   noteManualStart,
+  handlePlayerLeave,
+  handleServerStopped,
   runDeadHoursBoundary
 }

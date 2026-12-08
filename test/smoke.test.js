@@ -346,6 +346,54 @@ test('smoke: un arranque manual dentro de la franja cancela el apagado', async (
   fs.rmSync(dir, { recursive: true, force: true })
 })
 
+test('smoke: con jugadores conectados la hora muerta espera a que se desconecten', async () => {
+  const dir = tempServerDir()
+  const created = await handlers['servers:create'](null, { name: 'Smoke hora muerta con jugadores', jarPath: path.join(dir, 'server.jar') })
+  const id = created.server.id
+
+  assert.equal((await handlers['server:start'](null, { serverId: id, acceptEula: true })).ok, true)
+  const proc = spawnedProcesses[spawnedProcesses.length - 1]
+  await tick()
+
+  // Dos jugadores dentro cuando empieza la franja.
+  proc.stdout.emit('data', 'Steve joined the game\nAlex joined the game\n')
+  await tick()
+
+  const now = Date.now()
+  settingsStore.set(`server_${id}`, {
+    deadHours: [{ id: 'con-jugadores', enabled: true, start: hhmm(now - 60000), end: hhmm(now + 2 * 60000) }]
+  })
+  scheduleMock.jobs.length = 0
+  scheduleServerDeadHours(id)
+  await tick()
+
+  assert.ok(!proc.stdin.writes.includes('stop\n'), 'no debe apagar mientras haya jugadores')
+  assert.ok(proc.stdin.writes.some(w => w.startsWith('say ') && /hora muerta/i.test(w)))
+  assert.ok(proc.stdin.writes.some(w => /último jugador/.test(w)))
+  const waitingStatus = (await handlers['deadhours:status'](null, id)).waiting
+  assert.equal(waitingStatus, true, 'debe quedar en espera de que se vacíe')
+
+  const notifs = (await handlers['notificaciones:list'](null, { serverId: id })).notificaciones
+  assert.ok(notifs.some(n => n.tipo === 'deadhours' && /último jugador/.test(n.mensaje)))
+
+  // Se va uno: sigue esperando.
+  proc.stdout.emit('data', 'Steve left the game\n')
+  await tick()
+  assert.ok(!proc.stdin.writes.includes('stop\n'), 'con un jugador aún conectado no debe apagar')
+
+  // Se va el último: ahora sí se apaga.
+  proc.stdout.emit('data', 'Alex left the game\n')
+  await tick()
+  assert.ok(proc.stdin.writes.includes('stop\n'), 'debe apagar al desconectarse el último jugador')
+
+  proc.emit('exit', 0)
+  await tick()
+
+  cancelServerDeadHours(id)
+  assert.equal((await handlers['servers:delete'](null, id)).ok, true)
+  fs.rmSync(dir, { recursive: true, force: true })
+})
+
 test('smoke: la notificacion por email respeta sus preferencias', () => {
   const { shouldEmailNotify } = require('../main/notifications')
   assert.equal(shouldEmailNotify('server_started', { emailNotifyServer: true }), true)

@@ -21,6 +21,13 @@ const { notify } = require('./notifications')
 const JOIN_RE = /(\w+) joined the game/
 const LEAVE_RE = /(\w+) left the game/
 
+// Carga diferida para evitar el ciclo servers.js <-> deadhours.js.
+let deadHoursModule = null
+function deadHours() {
+  if (!deadHoursModule) deadHoursModule = require('./deadhours')
+  return deadHoursModule
+}
+
 // Auto-reinicio (2.1): máximo de reintentos consecutivos y espera entre ellos.
 // Un arranque manual o una parada voluntary resetean el contador.
 const RESTART_LIMIT = 3
@@ -229,9 +236,22 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
             }
           }
           const join = JOIN_RE.exec(line)
-          if (join) notify('player_join', { name: join[1] })
+          if (join) {
+            const running = activeServers[serverId]
+            if (running && running.players) running.players.add(join[1])
+            notify('player_join', { name: join[1] })
+          }
           const leave = LEAVE_RE.exec(line)
-          if (leave) notify('player_leave', { name: leave[1] })
+          if (leave) {
+            const running = activeServers[serverId]
+            if (running && running.players) running.players.delete(leave[1])
+            notify('player_leave', { name: leave[1] })
+            try {
+              deadHours().handlePlayerLeave(serverId)
+            } catch (err) {
+              logCrash('deadhours_player_leave_error', err)
+            }
+          }
         })
     })
     proc.stderr.on('data', data => {
@@ -251,6 +271,12 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
         running.stopTimer = null
       }
       if (running) running.stopTime = stopTime
+      // Si estábamos esperando a que se vaciara la hora muerta, deja de esperar.
+      try {
+        deadHours().handleServerStopped(serverId)
+      } catch (err) {
+        logCrash('deadhours_server_stopped_error', err)
+      }
       // Acumula el tiempo de esta sesión y guarda la parada (Fase 2).
       const run = getRunTime(serverId)
       const sessionStart = run && run.currentSessionStart ? run.currentSessionStart : stopTime
@@ -333,7 +359,7 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
       logCrash('server_process_error', err)
     })
 
-    activeServers[serverId] = { process: proc, startTime: Date.now() }
+    activeServers[serverId] = { process: proc, startTime: Date.now(), players: new Set() }
     // Guarda el inicio de la sesión actual sin borrar el tiempo acumulado.
     saveRunTime(serverId, {
       startedAt: Date.now(),

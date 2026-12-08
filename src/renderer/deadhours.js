@@ -82,8 +82,11 @@ async function refreshDeadHoursStatus(serverId) {
     el.textContent = T('deadhours.none')
     return
   }
-  if (st.inside) el.textContent = T('deadhours.active', { at: formatDeadHoursMoment(st.inside.endAt) })
-  else if (st.next) el.textContent = T('deadhours.next', { at: formatDeadHoursMoment(st.next.at) })
+  if (st.inside) {
+    el.textContent = st.waiting
+      ? T('deadhours.waiting', { at: formatDeadHoursMoment(st.inside.endAt) })
+      : T('deadhours.active', { at: formatDeadHoursMoment(st.inside.endAt) })
+  } else if (st.next) el.textContent = T('deadhours.next', { at: formatDeadHoursMoment(st.next.at) })
   else el.textContent = T('deadhours.none')
 }
 

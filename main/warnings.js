@@ -1,6 +1,6 @@
-// Avisos por chat compartidos por los programadores de mantenimiento y horas
-// muertas. Cada programador usa una clave propia para que cancelar sus avisos
-// no afecte a los del otro.
+// Avisos por chat compartidos por el mantenimiento programado y otras funciones
+// (p. ej. las horas muertas). Cada programador usa una clave propia para que
+// cancelar sus avisos no afecte a los del otro.
 'use strict'
 
 const schedule = require('node-schedule')
