@@ -60,6 +60,7 @@ const MESSAGES = {
     'tab.lists': 'Listas',
     'tab.backups': 'Backups',
     'tab.notificaciones': 'Notificaciones',
+    'tab.deadhours': 'Horas muertas',
     'tab.properties': 'Propiedades',
     'tab.config': 'Configuración',
 
@@ -150,6 +151,21 @@ const MESSAGES = {
     'backups.warnPlaceholder': '5, 1',
     'backups.warnInvalid': 'Introduce al menos un minuto válido (entre 1 y 120).',
 
+    'deadhours.title': 'Horas muertas',
+    'deadhours.add': 'Añadir franja',
+    'deadhours.remove': 'Eliminar franja',
+    'deadhours.hint': 'El servidor se apagará al inicio de cada franja y se encenderá al terminar. Se avisa por el chat antes de apagar.',
+    'deadhours.enabled': 'Activa',
+    'deadhours.start': 'Inicio',
+    'deadhours.end': 'Fin',
+    'deadhours.empty': 'Sin horas muertas configuradas',
+    'deadhours.next': 'Próxima hora muerta: {at}',
+    'deadhours.active': 'En curso hasta {at}',
+    'deadhours.none': 'Sin horas muertas programadas',
+    'deadhours.saved': 'Horas muertas guardadas.',
+    'deadhours.invalid': 'Cada franja necesita una hora de inicio y otra de fin distintas.',
+    'deadhours.max': 'Puedes configurar como máximo 8 franjas.',
+
     'notificaciones.title': 'Notificaciones del servidor',
     'notificaciones.hint': 'Encendido, apagado, reinicios y backups de este servidor.',
     'notificaciones.clear': 'Limpiar',
@@ -162,6 +178,7 @@ const MESSAGES = {
     'notificaciones.type.stop': 'Servidor apagado',
     'notificaciones.type.restart': 'Reinicio programado',
     'notificaciones.type.backup': 'Backup creado',
+    'notificaciones.type.deadhours': 'Horas muertas',
 
     'config.title': 'Configuración del servidor',
     'config.nameLabel': 'Nombre del servidor',
@@ -502,6 +519,7 @@ const MESSAGES = {
     'tab.properties': 'Properties',
     'tab.backups': 'Backups',
     'tab.notificaciones': 'Notifications',
+    'tab.deadhours': 'Dead hours',
     'tab.config': 'Configuration',
 
     'console.placeholder': 'Type a Minecraft command...',
@@ -591,6 +609,22 @@ const MESSAGES = {
     'backups.warnPlaceholder': '5, 1',
     'backups.warnInvalid': 'Enter at least one valid minute (between 1 and 120).',
 
+    'deadhours.title': 'Dead hours',
+    'deadhours.add': 'Add time window',
+    'deadhours.remove': 'Remove time window',
+    'deadhours.hint':
+      'The server shuts down at the start of each window and starts again when it ends. Players are warned in chat before shutdown.',
+    'deadhours.enabled': 'Enabled',
+    'deadhours.start': 'Start',
+    'deadhours.end': 'End',
+    'deadhours.empty': 'No dead hours configured',
+    'deadhours.next': 'Next dead hours: {at}',
+    'deadhours.active': 'In progress until {at}',
+    'deadhours.none': 'No dead hours scheduled',
+    'deadhours.saved': 'Dead hours saved.',
+    'deadhours.invalid': 'Each window needs different start and end times.',
+    'deadhours.max': 'You can configure up to 8 windows.',
+
     'notificaciones.title': 'Server notifications',
     'notificaciones.hint': 'Start, stop, restarts and backups for this server.',
     'notificaciones.clear': 'Clear',
@@ -603,6 +637,7 @@ const MESSAGES = {
     'notificaciones.type.stop': 'Server stopped',
     'notificaciones.type.restart': 'Scheduled restart',
     'notificaciones.type.backup': 'Backup created',
+    'notificaciones.type.deadhours': 'Dead hours',
 
     'config.title': 'Server settings',
     'config.nameLabel': 'Server name',

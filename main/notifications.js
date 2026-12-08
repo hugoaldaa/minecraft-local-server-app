@@ -12,6 +12,8 @@ const PREF_BY_TYPE = {
   server_stopped: 'notifyServer',
   server_crash: 'notifyServer',
   server_restart: 'notifyServer',
+  dead_hours_stopped: 'notifyServer',
+  dead_hours_started: 'notifyServer',
   backup_done: 'notifyBackups',
   player_join: 'notifyPlayers',
   player_leave: 'notifyPlayers'
@@ -22,6 +24,8 @@ const EMAIL_PREF_BY_TYPE = {
   server_stopped: 'emailNotifyServer',
   server_crash: 'emailNotifyServer',
   server_restart: 'emailNotifyServer',
+  dead_hours_stopped: 'emailNotifyServer',
+  dead_hours_started: 'emailNotifyServer',
   backup_done: 'emailNotifyBackups',
   player_join: 'emailNotifyPlayers',
   player_leave: 'emailNotifyPlayers'
@@ -33,6 +37,8 @@ const TEXTS = {
     server_stopped: ['Servidor detenido', '{{name}} se ha detenido.'],
     server_crash: ['Servidor caído', '{{name}} se ha caído. {{detail}}'],
     server_restart: ['Servidor reiniciado', '{{name}} se ha reiniciado correctamente.'],
+    dead_hours_stopped: ['Horas muertas', '{{name}} se ha apagado por horas muertas.'],
+    dead_hours_started: ['Horas muertas', '{{name}} se ha encendido al terminar las horas muertas.'],
     backup_done: ['Backup creado', 'Copia de seguridad de {{name}} completada.'],
     player_join: ['Jugador conectado', '{{name}} se ha unido al servidor.'],
     player_leave: ['Jugador desconectado', '{{name}} ha salido del servidor.']
@@ -42,6 +48,8 @@ const TEXTS = {
     server_stopped: ['Server stopped', '{{name}} has stopped.'],
     server_crash: ['Server crashed', '{{name}} crashed. {{detail}}'],
     server_restart: ['Server restarted', '{{name}} restarted successfully.'],
+    dead_hours_stopped: ['Dead hours', '{{name}} was shut down for dead hours.'],
+    dead_hours_started: ['Dead hours', '{{name}} started when dead hours ended.'],
     backup_done: ['Backup created', 'Backup of {{name}} completed.'],
     player_join: ['Player joined', '{{name}} joined the server.'],
     player_leave: ['Player left', '{{name}} left the server.']

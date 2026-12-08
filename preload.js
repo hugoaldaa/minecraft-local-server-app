@@ -29,6 +29,7 @@ contextBridge.exposeInMainWorld('api', {
   restoreBackup: (bf, sd, sid) => ipcRenderer.invoke('backup:restore', { backupFile: bf, serverDir: sd, serverId: sid }),
   getBackupDir: serverId => ipcRenderer.invoke('backup:dir', serverId),
   getRestartStatus: serverId => ipcRenderer.invoke('restart:status', serverId),
+  getDeadHoursStatus: serverId => ipcRenderer.invoke('deadhours:status', serverId),
 
   // Notificaciones guardadas por servidor (encendido, apagado, reinicio, backup)
   listNotificaciones: (serverId, limit) => ipcRenderer.invoke('notificaciones:list', { serverId, limit }),

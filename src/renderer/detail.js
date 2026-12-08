@@ -12,6 +12,7 @@ function initDetailNav() {
       } else {
         stopStatsRefresh()
         if (btn.dataset.tab === 'notificaciones') loadNotificacionesTab()
+        if (btn.dataset.tab === 'deadhours') refreshDeadHoursStatus(state.currentServerId)
       }
     }
   })

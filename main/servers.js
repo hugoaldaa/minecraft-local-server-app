@@ -104,8 +104,11 @@ function detectJavaVersion(javaPath) {
 }
 
 // ─── Server process ──────────────────────────────────────────────────────────
-async function startServer(serverId, acceptEula = false, isRestart = false) {
+async function startServer(serverId, acceptEula = false, isRestart = false, options = {}) {
   if (activeServers[serverId]) return { ok: false, error: 'Ya está en ejecución' }
+  // Origen del arranque: los arranques internos de horas muertas usan una
+  // notificación propia en lugar de la genérica.
+  const startOrigin = options && options.origin === 'deadhours' ? 'deadhours' : 'manual'
   // Cancela un reinicio pendiente; un arranque manual reinicia el contador.
   if (restartTimers[serverId]) {
     clearTimeout(restartTimers[serverId])
@@ -216,8 +219,13 @@ async function startServer(serverId, acceptEula = false, isRestart = false) {
             trackEvent('server_started', { startupMs: Date.now() - startTime })
             if (!notifiedReady) {
               notifiedReady = true
-              notify('server_started', { name: config.name })
-              insertNotificacion(serverId, 'start', 'Servidor encendido')
+              if (startOrigin === 'deadhours') {
+                notify('dead_hours_started', { name: config.name })
+                insertNotificacion(serverId, 'deadhours', 'Encendido al terminar las horas muertas')
+              } else {
+                notify('server_started', { name: config.name })
+                insertNotificacion(serverId, 'start', 'Servidor encendido')
+              }
             }
           }
           const join = JOIN_RE.exec(line)
@@ -261,12 +269,18 @@ async function startServer(serverId, acceptEula = false, isRestart = false) {
     proc.on('exit', code => {
       const running = activeServers[serverId]
       const voluntary = !!(running && running.stopping)
+      const stopOrigin = running && running.stopOrigin
       closeRun(Date.now(), code, null)
 
       // Parada voluntaria o salida limpia: nada de reinicios.
       if (voluntary || code === 0) {
         delete restartAttempts[serverId]
-        notify('server_stopped', { name: config.name })
+        if (stopOrigin === 'deadhours') {
+          notify('dead_hours_stopped', { name: config.name })
+          insertNotificacion(serverId, 'deadhours', 'Apagado por horas muertas')
+        } else {
+          notify('server_stopped', { name: config.name })
+        }
         return
       }
 
@@ -333,7 +347,7 @@ async function startServer(serverId, acceptEula = false, isRestart = false) {
   }
 }
 
-async function stopServer(serverId) {
+async function stopServer(serverId, options = {}) {
   // Una parada manual cancela cualquier reinicio pendiente y resetea reintentos.
   if (restartTimers[serverId]) {
     clearTimeout(restartTimers[serverId])
@@ -350,8 +364,12 @@ async function stopServer(serverId) {
     }
     return { ok: false, error: 'No está en ejecución' }
   }
+  const stopOrigin = options && options.origin === 'deadhours' ? 'deadhours' : 'manual'
   s.stopping = true
-  insertNotificacion(serverId, 'stop', 'Servidor detenido')
+  s.stopOrigin = stopOrigin
+  // El apagado por horas muertas registra su propia notificación al salir el
+  // proceso, para no duplicar el «Servidor detenido» genérico.
+  if (stopOrigin !== 'deadhours') insertNotificacion(serverId, 'stop', 'Servidor detenido')
   try {
     writeStdin(s.process, 'stop\n')
   } catch (err) {
@@ -510,9 +528,17 @@ function registerServersIpc() {
 
   ipcMain.handle('servers:get', (_, serverId) => (isStr(serverId) ? getAllServersMap()[serverId] || null : null))
 
-  ipcMain.handle('server:start', (_, { serverId, acceptEula } = {}) =>
-    isStr(serverId) ? startServer(serverId, acceptEula === true) : { ok: false, error: 'Datos inválidos' }
-  )
+  ipcMain.handle('server:start', async (_, { serverId, acceptEula } = {}) => {
+    if (!isStr(serverId)) return { ok: false, error: 'Datos inválidos' }
+    const res = await startServer(serverId, acceptEula === true)
+    // Un encendido manual dentro de una hora muerta cancela esa franja por hoy.
+    if (res && res.ok) {
+      try {
+        require('./deadhours').noteManualStart(serverId)
+      } catch (_) {}
+    }
+    return res
+  })
   ipcMain.handle('server:stop', (_, serverId) => (isStr(serverId) ? stopServer(serverId) : { ok: false, error: 'Datos inválidos' }))
   ipcMain.handle('server:command', (_, { serverId, cmd } = {}) => {
     if (!isStr(serverId) || typeof cmd !== 'string' || !cmd.trim()) return { ok: false, error: 'Comando inválido' }

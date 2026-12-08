@@ -92,7 +92,15 @@ test('los scripts del renderer se cargan en orden y comparten el ámbito global'
     vm.runInContext(code, context, { filename: src })
   }
 
-  for (const name of ['initEvents', 'initSettings', 'loadBackupsTab', 'showToast', 'renderUpdateState', 'loadServerStats']) {
+  for (const name of [
+    'initEvents',
+    'initSettings',
+    'loadBackupsTab',
+    'loadDeadHoursTab',
+    'showToast',
+    'renderUpdateState',
+    'loadServerStats'
+  ]) {
     assert.equal(typeof context[name], 'function', `${name} debe estar disponible tras cargar los scripts`)
   }
 

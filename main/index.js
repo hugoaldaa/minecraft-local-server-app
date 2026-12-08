@@ -13,6 +13,8 @@ const { registerServersIpc, stopAllServers } = require('./servers')
 const { registerPropertiesIpc } = require('./properties')
 const { registerBackupsIpc } = require('./backups')
 const { registerRestartIpc, initMaintenance, scheduleServerMaintenance, cancelAllServerMaintenance } = require('./maintenance')
+const { registerDeadHoursIpc, initDeadHours, scheduleServerDeadHours, cancelAllDeadHours } = require('./deadhours')
+const { normalizeDeadHours } = require('./deadhours-core')
 const { setupAutoUpdater, stopUpdater, registerUpdaterIpc } = require('./updater')
 const { registerDownloadsIpc } = require('./downloader')
 const { startStatsPolling, stopStatsPolling } = require('./stats')
@@ -27,6 +29,7 @@ registerServersIpc()
 registerPropertiesIpc()
 registerBackupsIpc()
 registerRestartIpc()
+registerDeadHoursIpc()
 registerAnalyticsIpc()
 registerCrashIpc()
 registerWindowIpc()
@@ -234,10 +237,13 @@ ipcMain.handle('settings:get', (_, serverId) => {
 ipcMain.handle('settings:set', (_, { serverId, data } = {}) => {
   if (!isStr(serverId) || !isPlainObject(data)) return { ok: false, error: 'Datos inválidos' }
   try {
+    const payload = { ...data }
+    if ('deadHours' in payload) payload.deadHours = normalizeDeadHours(payload.deadHours)
     // Límite de seguridad: los settings por servidor son objetos pequeños
-    if (JSON.stringify(data).length > 100 * 1024) return { ok: false, error: 'Datos demasiado grandes' }
-    settingsStore.set(`server_${serverId}`, data)
+    if (JSON.stringify(payload).length > 100 * 1024) return { ok: false, error: 'Datos demasiado grandes' }
+    settingsStore.set(`server_${serverId}`, payload)
     scheduleServerMaintenance(serverId) // reprograma el mantenimiento del servidor
+    scheduleServerDeadHours(serverId) // y las horas muertas
     return { ok: true }
   } catch (err) {
     return { ok: false, error: err.message }
@@ -307,6 +313,7 @@ if (!gotTheLock) {
       syncTray()
       setupAutoUpdater()
       initMaintenance()
+      initDeadHours()
       trackEvent('app_launch', { version: app.getVersion() })
       // Primer sondeo diferido: leer logs y podar SQLite no debe competir con
       // el primer pintado de la interfaz.
@@ -339,5 +346,6 @@ app.on('will-quit', () => {
   stopStatsPolling()
   stopLogPolling()
   cancelAllServerMaintenance()
+  cancelAllDeadHours()
   stopAllServers()
 })

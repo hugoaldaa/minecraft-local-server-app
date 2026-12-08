@@ -81,6 +81,7 @@ async function openServer(serverId) {
   loadPropertiesTab(server)
   loadListsTab(server)
   loadBackupsTab(server, settings || {})
+  loadDeadHoursTab(server, settings || {})
   loadNotificacionesTab()
   renderPlayers()
   loadServerStats()

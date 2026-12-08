@@ -899,6 +899,58 @@
   color: var(--accent);
 }
 
+/* ═══ Horas muertas ═══════════════════════════════════════════════════ */
+#tab-deadhours {
+  overflow-y: auto;
+}
+
+#tab-deadhours .field-hint {
+  margin: 14px 20px 4px;
+}
+
+.deadhours-list {
+  padding: 12px 20px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.deadhours-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--bg2);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.deadhours-row .time-label {
+  font-size: 12px;
+  color: var(--text2);
+  white-space: nowrap;
+}
+
+.deadhours-row .daily-time {
+  background: var(--bg0);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 13px;
+  min-width: 90px;
+  outline: none;
+}
+
+.deadhours-row .daily-time:focus {
+  border-color: var(--accent);
+}
+
+.deadhours-actions {
+  padding: 8px 20px 20px;
+}
+
 /* ═══ Notificaciones ══════════════════════════════════════════════════ */
 #tab-notificaciones {
   overflow-y: auto;
@@ -937,6 +989,9 @@
 }
 .notificacion-backup {
   border-left-color: #8fd1ff;
+}
+.notificacion-deadhours {
+  border-left-color: #9b8cff;
 }
 
 .notificacion-icon {

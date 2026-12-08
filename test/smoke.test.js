@@ -96,6 +96,7 @@ const { registerBackupsIpc } = require('../main/backups')
 const { registerRestartIpc } = require('../main/restart')
 const { registerNotificacionesIpc } = require('../main/notificaciones')
 const { scheduleServerMaintenance, cancelServerMaintenance, getRestartStatus, warningMinutes } = require('../main/maintenance')
+const { registerDeadHoursIpc, scheduleServerDeadHours, cancelServerDeadHours } = require('../main/deadhours')
 const { buildNotification, shouldNotify } = require('../main/notifications')
 
 setMainWindow({
@@ -108,6 +109,7 @@ setMainWindow({
 registerServersIpc()
 registerBackupsIpc()
 registerRestartIpc()
+registerDeadHoursIpc()
 registerNotificacionesIpc()
 
 const tick = () => new Promise(r => setImmediate(r))
@@ -118,6 +120,11 @@ function tempServerDir() {
   // Puerto alto para no interferir con un servidor real en 25565.
   fs.writeFileSync(path.join(dir, 'server.properties'), `server-port=${31000 + Math.floor(Math.random() * 1000)}\n`, 'utf8')
   return dir
+}
+
+function hhmm(ts) {
+  const d = new Date(ts)
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
 }
 
 test('smoke: crear, arrancar, parar y eliminar un servidor por IPC', async () => {
@@ -259,16 +266,91 @@ test('smoke: normaliza y permite varios minutos de aviso por servidor', async ()
 test('smoke: las notificaciones respetan las preferencias', () => {
   assert.equal(shouldNotify('server_started', { notifyServer: true }), true)
   assert.equal(shouldNotify('server_started', { notifyServer: false }), false)
+  assert.equal(shouldNotify('dead_hours_started', { notifyServer: true }), true)
   assert.equal(shouldNotify('unknown', {}), false)
   const n = buildNotification('server_crash', { name: 'Mundo', detail: 'sin memoria' }, 'es')
   assert.equal(n.title, 'Servidor caído')
   assert.equal(n.body, 'Mundo se ha caído. sin memoria')
+  const dead = buildNotification('dead_hours_stopped', { name: 'Mundo' }, 'es')
+  assert.equal(dead.title, 'Horas muertas')
+  assert.equal(dead.body, 'Mundo se ha apagado por horas muertas.')
+})
+
+test('smoke: las horas muertas apagan y vuelven a encender el servidor', async () => {
+  const dir = tempServerDir()
+  const created = await handlers['servers:create'](null, { name: 'Smoke horas muertas', jarPath: path.join(dir, 'server.jar') })
+  const id = created.server.id
+
+  assert.equal((await handlers['server:start'](null, { serverId: id, acceptEula: true })).ok, true)
+  const proc = spawnedProcesses[spawnedProcesses.length - 1]
+  await tick()
+
+  const now = Date.now()
+  settingsStore.set(`server_${id}`, {
+    deadHours: [{ id: 'activa', enabled: true, start: hhmm(now - 60000), end: hhmm(now + 2 * 60000) }],
+    maintenanceWarnMinutes: [5, 1]
+  })
+  scheduleMock.jobs.length = 0
+  scheduleServerDeadHours(id)
+  await tick()
+
+  assert.ok(proc.stdin.writes.includes('stop\n'), 'debe pedir la parada al empezar la franja')
+  assert.equal(scheduleMock.jobs.length, 1, 'solo debe quedar programado el fin de la franja')
+
+  proc.emit('exit', 0)
+  await tick()
+  const afterStop = (await handlers['notificaciones:list'](null, { serverId: id })).notificaciones
+  assert.ok(afterStop.some(n => n.tipo === 'deadhours' && /Apagado/.test(n.mensaje)))
+
+  const endJob = scheduleMock.jobs[0]
+  await endJob._run()
+  await tick()
+
+  const restarted = spawnedProcesses[spawnedProcesses.length - 1]
+  assert.notEqual(restarted, proc, 'debe lanzar un proceso nuevo al terminar la franja')
+  const afterStart = (await handlers['notificaciones:list'](null, { serverId: id })).notificaciones
+  assert.ok(afterStart.some(n => n.tipo === 'deadhours' && /Encendido/.test(n.mensaje)))
+
+  cancelServerDeadHours(id)
+  assert.equal((await handlers['server:stop'](null, id)).ok, true)
+  restarted.emit('exit', 0)
+  await tick()
+  assert.equal((await handlers['servers:delete'](null, id)).ok, true)
+  fs.rmSync(dir, { recursive: true, force: true })
+})
+
+test('smoke: un arranque manual dentro de la franja cancela el apagado', async () => {
+  const dir = tempServerDir()
+  const created = await handlers['servers:create'](null, { name: 'Smoke override', jarPath: path.join(dir, 'server.jar') })
+  const id = created.server.id
+
+  const now = Date.now()
+  settingsStore.set(`server_${id}`, {
+    deadHours: [{ id: 'activa', enabled: true, start: hhmm(now - 60000), end: hhmm(now + 2 * 60000) }]
+  })
+  scheduleMock.jobs.length = 0
+
+  assert.equal((await handlers['server:start'](null, { serverId: id, acceptEula: true })).ok, true)
+  const proc = spawnedProcesses[spawnedProcesses.length - 1]
+  await tick()
+
+  assert.ok(!proc.stdin.writes.includes('stop\n'), 'el arranque manual no debe apagarse por la franja activa')
+  const future = scheduleMock.jobs.filter(j => j.nextInvocation() > Date.now() + 3600e3)
+  assert.ok(future.length >= 1, 'debe reprogramarse para la franja del día siguiente')
+
+  cancelServerDeadHours(id)
+  assert.equal((await handlers['server:stop'](null, id)).ok, true)
+  proc.emit('exit', 0)
+  await tick()
+  assert.equal((await handlers['servers:delete'](null, id)).ok, true)
+  fs.rmSync(dir, { recursive: true, force: true })
 })
 
 test('smoke: la notificacion por email respeta sus preferencias', () => {
   const { shouldEmailNotify } = require('../main/notifications')
   assert.equal(shouldEmailNotify('server_started', { emailNotifyServer: true }), true)
   assert.equal(shouldEmailNotify('server_started', { emailNotifyServer: false }), false)
+  assert.equal(shouldEmailNotify('dead_hours_stopped', { emailNotifyServer: true }), true)
   assert.equal(shouldEmailNotify('backup_done', { emailNotifyBackups: true }), true)
   assert.equal(shouldEmailNotify('player_join', { emailNotifyPlayers: false }), false)
 })

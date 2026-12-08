@@ -1,5 +1,5 @@
 // ─── Notificaciones por servidor ──────────────────────────────────────────────
-const NOTIFICACION_ICONS = { start: '▶️', stop: '⏹️', restart: '🔄', backup: '💾' }
+const NOTIFICACION_ICONS = { start: '▶️', stop: '⏹️', restart: '🔄', backup: '💾', deadhours: '🌙' }
 
 async function loadNotificacionesTab() {
   const serverId = state.currentServerId

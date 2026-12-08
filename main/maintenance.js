@@ -9,8 +9,9 @@ const { ipcMain } = require('electron')
 const path = require('path')
 const schedule = require('node-schedule')
 const { getAllServersMap, settingsStore } = require('./stores')
-const { activeServers, sendToRenderer, serverMapEvents, writeStdin } = require('./state')
+const { activeServers, sendToRenderer, serverMapEvents } = require('./state')
 const { stopServer, startServer } = require('./servers')
+const { cancelWarnings, scheduleChatWarnings } = require('./warnings')
 const { createBackup, resolveBackupDir } = require('./backups')
 const { insertNotificacion } = require('./db')
 const { isStr } = require('./validate')
@@ -28,8 +29,11 @@ const MIN_WARN_MINUTES = 1
 const MAX_WARN_MINUTES = 120
 
 const jobs = {}
-const warnJobs = {} // listas de trabajos de avisos por chat
 const pending = {} // evita solapar un mantenimiento con otro
+
+function warningsKey(serverId) {
+  return `${serverId}:maintenance`
+}
 
 // Minutos de aviso configurados por servidor. Se normaliza porque el valor
 // viene de un JSON editable por el usuario (y de exportaciones antiguas).
@@ -48,32 +52,22 @@ function minuteWord(n) {
   return n === 1 ? 'minuto' : 'minutos'
 }
 
-function cancelWarnings(serverId) {
-  const list = warnJobs[serverId]
-  if (!Array.isArray(list)) return
-  list.forEach(job => {
-    try {
-      job.cancel()
-    } catch (_) {}
-  })
-  delete warnJobs[serverId]
-}
-
 function cancelServerMaintenance(serverId) {
   const job = jobs[serverId]
   if (job) {
     job.cancel()
     delete jobs[serverId]
   }
-  cancelWarnings(serverId)
+  cancelWarnings(warningsKey(serverId))
 }
 
 function cancelAllServerMaintenance() {
-  Object.keys(jobs).forEach(id => {
+  const ids = Object.keys(jobs)
+  ids.forEach(id => {
     jobs[id].cancel()
     delete jobs[id]
   })
-  Object.keys(warnJobs).forEach(id => cancelWarnings(id))
+  ids.forEach(id => cancelWarnings(warningsKey(id)))
   Object.keys(pending).forEach(id => {
     delete pending[id]
   })
@@ -134,43 +128,35 @@ function waitUntilStopped(serverId) {
   })
 }
 
-function chatSay(serverId, message) {
-  const s = activeServers[serverId]
-  if (!s) return false
-  return writeStdin(s.process, `say ${message}\n`)
-}
-
 // Avisos en el chat del servidor en los minutos configurados antes del
 // mantenimiento (por defecto 5 y 1).
 function scheduleWarnings(serverId, dueAt, { stop, backup, restart }, minutes) {
-  const now = Date.now()
-  cancelWarnings(serverId)
-
   const phrase = stop
     ? backup && restart
       ? 'El servidor se apagará para backup y reinicio'
       : 'El servidor se apagará para el reinicio programado'
     : 'Se creará una copia de seguridad del mundo (el servidor seguirá en línea)'
   const short = stop ? 'apagado' : 'backup'
-  const list = []
-  const last = minutes[minutes.length - 1]
 
-  for (const min of minutes) {
-    const at = dueAt - min * 60000
-    if (at <= now) continue
-    const word = minuteWord(min)
-    const job = schedule.scheduleJob(new Date(at), () => {
-      const reminder = min === last ? ' ¡Guardad vuestro progreso!' : ''
-      const sent = chatSay(serverId, `§e[Mantenimiento] ${phrase} en ${min} ${word}.${reminder}`)
+  scheduleChatWarnings({
+    key: warningsKey(serverId),
+    serverId,
+    dueAt,
+    minutes,
+    message: (min, isLast) => {
+      const word = minuteWord(min)
+      const reminder = isLast ? ' ¡Guardad vuestro progreso!' : ''
+      return `§e[Mantenimiento] ${phrase} en ${min} ${word}.${reminder}`
+    },
+    onResult: (min, sent) => {
+      const word = minuteWord(min)
       line(
         serverId,
         sent ? `Aviso enviado al chat: ${short} en ${min} ${word}` : `No se pudo enviar el aviso de ${min} ${word} (servidor apagado)`,
         sent ? 'info' : 'warn'
       )
-    })
-    if (job) list.push(job)
-  }
-  if (list.length) warnJobs[serverId] = list
+    }
+  })
 }
 
 function scheduleServerMaintenance(serverId) {
@@ -281,6 +267,10 @@ function getRestartStatus(serverId) {
   }
 }
 
+function isMaintenancePending(serverId) {
+  return !!pending[serverId]
+}
+
 function registerRestartIpc() {
   ipcMain.handle('restart:status', (_, serverId) => getRestartStatus(serverId))
 }
@@ -293,5 +283,6 @@ module.exports = {
   initMaintenance,
   nextMaintenanceAt,
   getRestartStatus,
+  isMaintenancePending,
   warningMinutes
 }
