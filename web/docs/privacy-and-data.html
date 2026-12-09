@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Privacy and data · Minecraft Local Server Manager Docs</title>
-    <meta name="description" content="What is stored locally, what is sent and when, and how to export or import your data." />
+    <title data-en="Privacy and data · Minecraft Local Server Manager Docs" data-es="Privacidad y datos · Documentación de Minecraft Local Server Manager">Privacy and data · Minecraft Local Server Manager Docs</title>
+    <meta
+      name="description"
+      content="What is stored locally, what is sent and when, and how to export or import your data."
+      data-en="What is stored locally, what is sent and when, and how to export or import your data."
+      data-es="Qué se guarda en local, qué se envía y cuándo, y cómo exportar o importar tus datos."
+    />
     <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/privacy-and-data.html" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -18,57 +23,79 @@
     <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
     <meta name="twitter:card" content="summary" />
     <link rel="stylesheet" href="/docs/docs.css" />
+    <script>
+      ;(function () {
+        var lang
+        try {
+          var theme = localStorage.getItem('site-theme')
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', theme)
+          }
+          lang = localStorage.getItem('lang')
+        } catch (error) {}
+        if (lang !== 'en' && lang !== 'es') {
+          lang = (navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en'
+        }
+        var root = document.documentElement
+        root.lang = lang
+        root.dataset.lang = lang
+        var title = document.querySelector('title')
+        if (title && title.dataset[lang]) title.textContent = title.dataset[lang]
+        var meta = document.querySelector('meta[name="description"]')
+        if (meta && meta.dataset[lang]) meta.content = meta.dataset[lang]
+      })()
+    </script>
   </head>
   <body>
     <header class="top">
       <div class="wrap">
         <a class="logo" href="/"><i></i>Server Manager</a>
-        <nav aria-label="Main">
-          <a href="/">Home</a>
-          <a class="active" href="/docs/" aria-current="page">Docs</a>
-          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
-          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-            ◐
-          </button>
+        <nav aria-label="Main navigation" data-aria-en="Main navigation" data-aria-es="Navegación principal">
+          <a href="/#funciones"><span data-lang-block="en">Features</span><span data-lang-block="es">Funciones</span></a>
+          <a href="/#compatibilidad"><span data-lang-block="en">Compatibility</span><span data-lang-block="es">Compatibilidad</span></a>
+          <a class="keep active" href="/docs/" aria-current="page"><span data-lang-block="en">Docs</span><span data-lang-block="es">Guía</span></a>
+          <a class="keep github" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="navbtn" type="button" aria-label="Toggle light/dark mode">◐</button>
+          <button id="lang" class="navbtn" type="button" aria-label="Cambiar a español">ES</button>
         </nav>
       </div>
     </header>
 
     <div class="wrap docs-layout">
       <aside class="side">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
-        <nav id="docnav" class="docnav" aria-label="Documentation">
-        <p class="navgroup">Get started</p>
-        <a href="index.html">Home</a>
-        <a href="installation.html">Installation</a>
-        <a href="quick-start.html">Quick start</a>
-        <p class="navgroup">Using the app</p>
-        <a href="server-management.html">Server management</a>
-        <a href="backups.html">Backups and restores</a>
-        <a href="statistics.html">Statistics</a>
-        <a href="notifications.html">Notifications</a>
-        <p class="navgroup">Reference</p>
-        <a href="settings.html">Settings</a>
-        <a href="updates.html">Updates</a>
-        <a href="privacy-and-data.html" class="active" aria-current="page">Privacy and data</a>
-        <a href="troubleshooting.html">Troubleshooting</a>
-        <p class="navgroup">Project</p>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav"><span data-lang-block="en">Documentation menu</span><span data-lang-block="es">Menú de documentación</span></button>
+        <nav id="docnav" class="docnav" aria-label="Documentation" data-aria-en="Documentation" data-aria-es="Documentación">
+        <p class="navgroup"><span data-lang-block="en">Get started</span><span data-lang-block="es">Primeros pasos</span></p>
+        <a href="index.html"><span data-lang-block="en">Home</span><span data-lang-block="es">Inicio</span></a>
+        <a href="installation.html"><span data-lang-block="en">Installation</span><span data-lang-block="es">Instalación</span></a>
+        <a href="quick-start.html"><span data-lang-block="en">Quick start</span><span data-lang-block="es">Inicio rápido</span></a>
+        <p class="navgroup"><span data-lang-block="en">Using the app</span><span data-lang-block="es">Usar la app</span></p>
+        <a href="server-management.html"><span data-lang-block="en">Server management</span><span data-lang-block="es">Gestión del servidor</span></a>
+        <a href="backups.html"><span data-lang-block="en">Backups and restores</span><span data-lang-block="es">Copias de seguridad</span></a>
+        <a href="statistics.html"><span data-lang-block="en">Statistics</span><span data-lang-block="es">Estadísticas</span></a>
+        <a href="notifications.html"><span data-lang-block="en">Notifications</span><span data-lang-block="es">Notificaciones</span></a>
+        <p class="navgroup"><span data-lang-block="en">Reference</span><span data-lang-block="es">Referencia</span></p>
+        <a href="settings.html"><span data-lang-block="en">Settings</span><span data-lang-block="es">Ajustes</span></a>
+        <a href="updates.html"><span data-lang-block="en">Updates</span><span data-lang-block="es">Actualizaciones</span></a>
+        <a href="privacy-and-data.html" class="active" aria-current="page"><span data-lang-block="en">Privacy and data</span><span data-lang-block="es">Privacidad y datos</span></a>
+        <a href="troubleshooting.html"><span data-lang-block="en">Troubleshooting</span><span data-lang-block="es">Solución de problemas</span></a>
+        <p class="navgroup"><span data-lang-block="en">Project</span><span data-lang-block="es">Proyecto</span></p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases"><span data-lang-block="en">Releases</span><span data-lang-block="es">Versiones</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues"><span data-lang-block="en">Report an issue</span><span data-lang-block="es">Reportar un problema</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md"><span data-lang-block="en">Contributing</span><span data-lang-block="es">Contribuir</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md"><span data-lang-block="en">Security policy</span><span data-lang-block="es">Política de seguridad</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md"><span data-lang-block="en">Privacy policy</span><span data-lang-block="es">Política de privacidad</span></a>
         </nav>
       </aside>
 
       <main class="doc">
-        <p class="kicker">Documentation</p>
-        <article class="markdown">
-<h1 id="privacy-and-data">Privacy and data<a class="anchor" href="#privacy-and-data" aria-hidden="true">#</a></h1>
+        <p class="kicker"><span data-lang-block="en">Documentation</span><span data-lang-block="es">Documentación</span></p>
+        <article class="markdown" data-lang-block="en" lang="en">
+<h1 id="en-privacy-and-data">Privacy and data<a class="anchor" href="#en-privacy-and-data" aria-hidden="true">#</a></h1>
 <p>The app is <strong>local-first</strong>: there are no accounts, no cloud storage and no
 server data uploaded anywhere. The full policy is in
 <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md"><code>PRIVACY.md</code></a>.</p>
-<h2 id="what-is-stored-on-your-device">What is stored on your device<a class="anchor" href="#what-is-stored-on-your-device" aria-hidden="true">#</a></h2>
+<h2 id="en-what-is-stored-on-your-device">What is stored on your device<a class="anchor" href="#en-what-is-stored-on-your-device" aria-hidden="true">#</a></h2>
 <p><code>app.db</code> (SQLite) in the app-data folder contains:</p>
 <ul>
 <li>Servers: name, absolute paths to the JAR and Java, RAM, JVM arguments,
@@ -103,7 +130,7 @@ banlist, ops) live in the folders you choose. The app never uploads them.</p>
 </tr>
 </tbody></table>
 <p>Samples and events retention can be changed in <strong>Settings → Servers</strong>.</p>
-<h2 id="what-is-sent-and-when">What is sent, and when<a class="anchor" href="#what-is-sent-and-when" aria-hidden="true">#</a></h2>
+<h2 id="en-what-is-sent-and-when">What is sent, and when<a class="anchor" href="#en-what-is-sent-and-when" aria-hidden="true">#</a></h2>
 <p><strong>By default nothing is sent.</strong> The app ships with no analytics or crash
 endpoint.</p>
 <p>Data leaves your device only in these cases:</p>
@@ -121,7 +148,7 @@ address, but they do not receive your server or player data.</li>
 </ul>
 <p>Player names, IPs, passwords and server data are never sent to the
 analytics/crash endpoints.</p>
-<h2 id="telemetry-consent">Telemetry consent<a class="anchor" href="#telemetry-consent" aria-hidden="true">#</a></h2>
+<h2 id="en-telemetry-consent">Telemetry consent<a class="anchor" href="#en-telemetry-consent" aria-hidden="true">#</a></h2>
 <ul>
 <li>Telemetry is <strong>off by default</strong>. A consent screen appears on first run.</li>
 <li>No event is recorded, stored or sent before you opt in.</li>
@@ -130,7 +157,7 @@ analytics/crash endpoints.</p>
 <li>With no endpoint configured, events stay in <code>app.db</code> (up to 500) and are
 never transmitted.</li>
 </ul>
-<h2 id="your-controls">Your controls<a class="anchor" href="#your-controls" aria-hidden="true">#</a></h2>
+<h2 id="en-your-controls">Your controls<a class="anchor" href="#en-your-controls" aria-hidden="true">#</a></h2>
 <p>In <strong>Settings → Privacy &amp; data</strong>:</p>
 <ul>
 <li><strong>Send anonymous data</strong>: turn telemetry on or off.</li>
@@ -144,11 +171,11 @@ backups are rejected.</li>
 </ul>
 <p>Deleting a server also deletes its statistics. Clear errors in <strong>Settings →
 Information → Errors</strong>.</p>
-<h2 id="crash-reports">Crash reports<a class="anchor" href="#crash-reports" aria-hidden="true">#</a></h2>
+<h2 id="en-crash-reports">Crash reports<a class="anchor" href="#en-crash-reports" aria-hidden="true">#</a></h2>
 <p>Crash reports are always written <strong>locally</strong> so you can diagnose problems. They
 are only sent if a separate <code>crashEndpoint</code> is configured, and the app provides
 no UI for that setting. Clear them from <strong>Settings → Information</strong>.</p>
-<h2 id="moving-to-another-machine">Moving to another machine<a class="anchor" href="#moving-to-another-machine" aria-hidden="true">#</a></h2>
+<h2 id="en-moving-to-another-machine">Moving to another machine<a class="anchor" href="#en-moving-to-another-machine" aria-hidden="true">#</a></h2>
 <ol>
 <li><strong>Settings → Privacy &amp; data → Export all data</strong>.</li>
 <li>Move the JSON file and your server folders.</li>
@@ -157,19 +184,122 @@ no UI for that setting. Clear them from <strong>Settings → Information</strong
 </ol>
 
         </article>
+        <article class="markdown" data-lang-block="es" lang="es">
+<h1 id="es-privacidad-y-datos">Privacidad y datos<a class="anchor" href="#es-privacidad-y-datos" aria-hidden="true">#</a></h1>
+<p>La app es <strong>local-first</strong>: no hay cuentas, ni almacenamiento en la nube, ni datos
+de servidores subidos a ningún sitio. La política completa está en
+<a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md"><code>PRIVACY.md</code></a>.</p>
+<h2 id="es-qué-se-guarda-en-tu-dispositivo">Qué se guarda en tu dispositivo<a class="anchor" href="#es-qué-se-guarda-en-tu-dispositivo" aria-hidden="true">#</a></h2>
+<p><code>app.db</code> (SQLite) en la carpeta de datos de la app contiene:</p>
+<ul>
+<li>Servidores: nombre, rutas absolutas al JAR y a Java, RAM, argumentos JVM,
+versión de Minecraft, color y fecha de creación.</li>
+<li>Preferencias: idioma, tema, escala, notificaciones, carpetas y retención.</li>
+<li>Ajustes por servidor, muestras de CPU/RAM, eventos de entrada y salida con
+<strong>nombre de jugador</strong> y marca de tiempo, tiempo en línea y tiempo jugado por
+jugador.</li>
+<li>Eventos técnicos y hasta <strong>100 errores</strong> con mensaje y traza de pila. Una traza
+puede incluir rutas de archivos locales.</li>
+</ul>
+<p>Las copias de seguridad y los archivos de configuración de Minecraft
+(<code>server.properties</code>, whitelist, banlist, ops) viven en las carpetas que elijas.
+La app nunca los sube.</p>
+<p>Retención predeterminada:</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor por defecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Muestras de CPU/RAM</td>
+<td>30 días</td>
+</tr>
+<tr>
+<td>Eventos y totales de jugadores</td>
+<td>730 días</td>
+</tr>
+<tr>
+<td>Errores</td>
+<td>100 entradas</td>
+</tr>
+</tbody></table>
+<p>La retención de muestras y eventos se puede cambiar en <strong>Ajustes → Servidores</strong>.</p>
+<h2 id="es-qué-se-envía-y-cuándo">Qué se envía y cuándo<a class="anchor" href="#es-qué-se-envía-y-cuándo" aria-hidden="true">#</a></h2>
+<p><strong>Por defecto no se envía nada.</strong> La app no incluye analítica ni un endpoint de
+caídas.</p>
+<p>Los datos salen de tu dispositivo solo en estos casos:</p>
+<ul>
+<li>Si se configura manualmente un <code>analyticsEndpoint</code>, se envían por HTTPS los
+eventos técnicos aceptados: <code>app_launch</code>, <code>server_created</code>, <code>server_started</code>,
+<code>server_stopped</code>, <code>backup_created</code>, <code>backup_restored</code>, <code>server_downloaded</code> y
+<code>analytics_enabled</code>, con valores pequeños como tiempo de arranque, tiempo en
+línea, tamaño de la copia, proveedor/versión o nombre del archivo de copia.</li>
+<li>Si se configura manualmente un <code>crashEndpoint</code>, se envían informes de caídas.
+La app no tiene interfaz para configurarlo.</li>
+<li>La app contacta con <strong>GitHub</strong> para comprobar actualizaciones y con <strong>Mojang,
+PaperMC, FabricMC o Forge</strong> para descargar servidores. Esos servicios pueden ver
+tu dirección IP, pero no reciben tus datos de servidores ni de jugadores.</li>
+</ul>
+<p>Los nombres de jugadores, las IP, las contraseñas y los datos de los servidores
+nunca se envían a los endpoints de analítica o de caídas.</p>
+<h2 id="es-consentimiento-de-telemetría">Consentimiento de telemetría<a class="anchor" href="#es-consentimiento-de-telemetría" aria-hidden="true">#</a></h2>
+<ul>
+<li>La telemetría está <strong>desactivada por defecto</strong>. En el primer arranque aparece
+una pantalla de consentimiento.</li>
+<li>No se registra, guarda ni envía ningún evento antes de que la aceptes.</li>
+<li>Si la rechazas, se borran los eventos de analítica guardados en local.</li>
+<li>Puedes cambiar tu elección en cualquier momento en <strong>Ajustes → Privacidad y
+datos</strong>.</li>
+<li>Sin un endpoint configurado, los eventos se quedan en <code>app.db</code> (hasta 500) y
+nunca se transmiten.</li>
+</ul>
+<h2 id="es-tus-controles">Tus controles<a class="anchor" href="#es-tus-controles" aria-hidden="true">#</a></h2>
+<p>En <strong>Ajustes → Privacidad y datos</strong>:</p>
+<ul>
+<li><strong>Enviar datos anónimos</strong>: activa o desactiva la telemetría.</li>
+<li><strong>Borrar eventos de uso</strong>: elimina los eventos guardados sin cambiar el
+interruptor.</li>
+<li><strong>Exportar todos los datos</strong>: escribe servidores, ajustes y estadísticas en un
+archivo JSON. Los secretos como la contraseña SMTP se <strong>ocultan por defecto</strong>;
+incluirlos requiere una confirmación explícita.</li>
+<li><strong>Importar datos</strong>: sustituye los datos actuales por una copia exportada por
+esta app. El archivo se valida, primero se crea una copia y se rechazan las
+copias demasiado grandes o mal formadas.</li>
+</ul>
+<p>Eliminar un servidor también borra sus estadísticas. Borra los errores en
+<strong>Ajustes → Información → Errores</strong>.</p>
+<h2 id="es-informes-de-caídas">Informes de caídas<a class="anchor" href="#es-informes-de-caídas" aria-hidden="true">#</a></h2>
+<p>Los informes de caídas siempre se escriben <strong>en local</strong> para que puedas
+diagnosticar problemas. Solo se envían si hay configurado un <code>crashEndpoint</code>
+aparte, y la app no ofrece interfaz para ese ajuste. Bórralos desde <strong>Ajustes →
+Información</strong>.</p>
+<h2 id="es-cambiar-de-equipo">Cambiar de equipo<a class="anchor" href="#es-cambiar-de-equipo" aria-hidden="true">#</a></h2>
+<ol>
+<li><strong>Ajustes → Privacidad y datos → Exportar todos los datos</strong>.</li>
+<li>Mueve el archivo JSON y tus carpetas de servidores.</li>
+<li>En el equipo nuevo, instala la app y usa <strong>Importar datos</strong>.</li>
+<li>Corrige las rutas de los servidores en la <strong>Configuración</strong> de cada uno si las
+carpetas se han movido.</li>
+</ol>
+
+        </article>
         <p class="edit">
-          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Privacy-and-Data.md">Edit this page on GitHub</a>
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Privacy-and-Data.md" data-lang-block="en">Edit this page on GitHub</a>
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/es/Privacy-and-Data.md" data-lang-block="es">Editar esta página en GitHub</a>
         </p>
-        <nav class="pager" aria-label="Documentation pages">
-      <a class="prev" href="updates.html"><span class="lbl">Previous</span>Updates</a>
-      <a class="next" href="troubleshooting.html"><span class="lbl">Next</span>Troubleshooting</a>
+        <nav class="pager" aria-label="Documentation pages" data-aria-en="Documentation pages" data-aria-es="Páginas de documentación">
+      <a class="prev" href="updates.html"><span class="lbl"><span data-lang-block="en">Previous</span><span data-lang-block="es">Anterior</span></span><span data-lang-block="en">Updates</span><span data-lang-block="es">Actualizaciones</span></a>
+      <a class="next" href="troubleshooting.html"><span class="lbl"><span data-lang-block="en">Next</span><span data-lang-block="es">Siguiente</span></span><span data-lang-block="en">Troubleshooting</span><span data-lang-block="es">Solución de problemas</span></a>
     </nav>
       </main>
     </div>
 
     <footer>
       <div class="wrap">
-        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+        <span><span data-lang-block="en">Minecraft Local Server Manager · by hugoaldaa</span><span data-lang-block="es">Minecraft Local Server Manager · por hugoaldaa</span></span
+        ><span><span data-lang-block="en">Independent project, not affiliated with Mojang or Microsoft.</span><span data-lang-block="es">Proyecto independiente, no afiliado a Mojang ni a Microsoft.</span></span>
       </div>
     </footer>
 

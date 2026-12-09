@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Updates · Minecraft Local Server Manager Docs</title>
-    <meta name="description" content="How update checks work and how to install a new version on Windows, AppImage and .deb." />
+    <title data-en="Updates · Minecraft Local Server Manager Docs" data-es="Actualizaciones · Documentación de Minecraft Local Server Manager">Updates · Minecraft Local Server Manager Docs</title>
+    <meta
+      name="description"
+      content="How update checks work and how to install a new version on Windows, AppImage and .deb."
+      data-en="How update checks work and how to install a new version on Windows, AppImage and .deb."
+      data-es="Cómo funcionan las comprobaciones de actualizaciones y cómo instalar una versión nueva en Windows, AppImage y .deb."
+    />
     <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/updates.html" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -18,66 +23,88 @@
     <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
     <meta name="twitter:card" content="summary" />
     <link rel="stylesheet" href="/docs/docs.css" />
+    <script>
+      ;(function () {
+        var lang
+        try {
+          var theme = localStorage.getItem('site-theme')
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', theme)
+          }
+          lang = localStorage.getItem('lang')
+        } catch (error) {}
+        if (lang !== 'en' && lang !== 'es') {
+          lang = (navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en'
+        }
+        var root = document.documentElement
+        root.lang = lang
+        root.dataset.lang = lang
+        var title = document.querySelector('title')
+        if (title && title.dataset[lang]) title.textContent = title.dataset[lang]
+        var meta = document.querySelector('meta[name="description"]')
+        if (meta && meta.dataset[lang]) meta.content = meta.dataset[lang]
+      })()
+    </script>
   </head>
   <body>
     <header class="top">
       <div class="wrap">
         <a class="logo" href="/"><i></i>Server Manager</a>
-        <nav aria-label="Main">
-          <a href="/">Home</a>
-          <a class="active" href="/docs/" aria-current="page">Docs</a>
-          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
-          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-            ◐
-          </button>
+        <nav aria-label="Main navigation" data-aria-en="Main navigation" data-aria-es="Navegación principal">
+          <a href="/#funciones"><span data-lang-block="en">Features</span><span data-lang-block="es">Funciones</span></a>
+          <a href="/#compatibilidad"><span data-lang-block="en">Compatibility</span><span data-lang-block="es">Compatibilidad</span></a>
+          <a class="keep active" href="/docs/" aria-current="page"><span data-lang-block="en">Docs</span><span data-lang-block="es">Guía</span></a>
+          <a class="keep github" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="navbtn" type="button" aria-label="Toggle light/dark mode">◐</button>
+          <button id="lang" class="navbtn" type="button" aria-label="Cambiar a español">ES</button>
         </nav>
       </div>
     </header>
 
     <div class="wrap docs-layout">
       <aside class="side">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
-        <nav id="docnav" class="docnav" aria-label="Documentation">
-        <p class="navgroup">Get started</p>
-        <a href="index.html">Home</a>
-        <a href="installation.html">Installation</a>
-        <a href="quick-start.html">Quick start</a>
-        <p class="navgroup">Using the app</p>
-        <a href="server-management.html">Server management</a>
-        <a href="backups.html">Backups and restores</a>
-        <a href="statistics.html">Statistics</a>
-        <a href="notifications.html">Notifications</a>
-        <p class="navgroup">Reference</p>
-        <a href="settings.html">Settings</a>
-        <a href="updates.html" class="active" aria-current="page">Updates</a>
-        <a href="privacy-and-data.html">Privacy and data</a>
-        <a href="troubleshooting.html">Troubleshooting</a>
-        <p class="navgroup">Project</p>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav"><span data-lang-block="en">Documentation menu</span><span data-lang-block="es">Menú de documentación</span></button>
+        <nav id="docnav" class="docnav" aria-label="Documentation" data-aria-en="Documentation" data-aria-es="Documentación">
+        <p class="navgroup"><span data-lang-block="en">Get started</span><span data-lang-block="es">Primeros pasos</span></p>
+        <a href="index.html"><span data-lang-block="en">Home</span><span data-lang-block="es">Inicio</span></a>
+        <a href="installation.html"><span data-lang-block="en">Installation</span><span data-lang-block="es">Instalación</span></a>
+        <a href="quick-start.html"><span data-lang-block="en">Quick start</span><span data-lang-block="es">Inicio rápido</span></a>
+        <p class="navgroup"><span data-lang-block="en">Using the app</span><span data-lang-block="es">Usar la app</span></p>
+        <a href="server-management.html"><span data-lang-block="en">Server management</span><span data-lang-block="es">Gestión del servidor</span></a>
+        <a href="backups.html"><span data-lang-block="en">Backups and restores</span><span data-lang-block="es">Copias de seguridad</span></a>
+        <a href="statistics.html"><span data-lang-block="en">Statistics</span><span data-lang-block="es">Estadísticas</span></a>
+        <a href="notifications.html"><span data-lang-block="en">Notifications</span><span data-lang-block="es">Notificaciones</span></a>
+        <p class="navgroup"><span data-lang-block="en">Reference</span><span data-lang-block="es">Referencia</span></p>
+        <a href="settings.html"><span data-lang-block="en">Settings</span><span data-lang-block="es">Ajustes</span></a>
+        <a href="updates.html" class="active" aria-current="page"><span data-lang-block="en">Updates</span><span data-lang-block="es">Actualizaciones</span></a>
+        <a href="privacy-and-data.html"><span data-lang-block="en">Privacy and data</span><span data-lang-block="es">Privacidad y datos</span></a>
+        <a href="troubleshooting.html"><span data-lang-block="en">Troubleshooting</span><span data-lang-block="es">Solución de problemas</span></a>
+        <p class="navgroup"><span data-lang-block="en">Project</span><span data-lang-block="es">Proyecto</span></p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases"><span data-lang-block="en">Releases</span><span data-lang-block="es">Versiones</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues"><span data-lang-block="en">Report an issue</span><span data-lang-block="es">Reportar un problema</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md"><span data-lang-block="en">Contributing</span><span data-lang-block="es">Contribuir</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md"><span data-lang-block="en">Security policy</span><span data-lang-block="es">Política de seguridad</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md"><span data-lang-block="en">Privacy policy</span><span data-lang-block="es">Política de privacidad</span></a>
         </nav>
       </aside>
 
       <main class="doc">
-        <p class="kicker">Documentation</p>
-        <article class="markdown">
-<h1 id="updates">Updates<a class="anchor" href="#updates" aria-hidden="true">#</a></h1>
-<h2 id="automatic-checks">Automatic checks<a class="anchor" href="#automatic-checks" aria-hidden="true">#</a></h2>
+        <p class="kicker"><span data-lang-block="en">Documentation</span><span data-lang-block="es">Documentación</span></p>
+        <article class="markdown" data-lang-block="en" lang="en">
+<h1 id="en-updates">Updates<a class="anchor" href="#en-updates" aria-hidden="true">#</a></h1>
+<h2 id="en-automatic-checks">Automatic checks<a class="anchor" href="#en-automatic-checks" aria-hidden="true">#</a></h2>
 <p>Packaged builds check for updates shortly after launch and then every <strong>4
 hours</strong>. When a new version exists, a download icon appears in the title bar and
 <strong>Settings → Updates</strong> shows the new version and its release notes.</p>
 <p>The app <strong>does not download or install anything by itself</strong>. You decide when.</p>
-<h2 id="install-an-update">Install an update<a class="anchor" href="#install-an-update" aria-hidden="true">#</a></h2>
+<h2 id="en-install-an-update">Install an update<a class="anchor" href="#en-install-an-update" aria-hidden="true">#</a></h2>
 <ol>
 <li>Open <strong>Settings → Updates</strong> (or click the download icon).</li>
 <li>Press <strong>Download</strong> and wait for the progress bar.</li>
 <li>Press <strong>Install and restart</strong> to apply it.</li>
 </ol>
 <p>The app closes, installs the new version and starts again.</p>
-<h2 id="which-builds-can-self-update">Which builds can self-update?<a class="anchor" href="#which-builds-can-self-update" aria-hidden="true">#</a></h2>
+<h2 id="en-which-builds-can-self-update">Which builds can self-update?<a class="anchor" href="#en-which-builds-can-self-update" aria-hidden="true">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -102,12 +129,12 @@ hours</strong>. When a new version exists, a download icon appears in the title 
 <td>No: the check reports “only works in the installed app”</td>
 </tr>
 </tbody></table>
-<h2 id="manual-installation">Manual installation<a class="anchor" href="#manual-installation" aria-hidden="true">#</a></h2>
+<h2 id="en-manual-installation">Manual installation<a class="anchor" href="#en-manual-installation" aria-hidden="true">#</a></h2>
 <p>Download the newest installer from the
 <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest">releases page</a>
 and install it over the current version. Your servers, settings and statistics
 stay in the app-data folder.</p>
-<h2 id="verifying-an-update">Verifying an update<a class="anchor" href="#verifying-an-update" aria-hidden="true">#</a></h2>
+<h2 id="en-verifying-an-update">Verifying an update<a class="anchor" href="#en-verifying-an-update" aria-hidden="true">#</a></h2>
 <p>Every release publishes <code>SHA256SUMS</code> with the hashes of the installers. Verify
 the file before running it, especially while the Windows build is not
 code-signed:</p>
@@ -115,9 +142,9 @@ code-signed:</p>
 </code></pre>
 <pre><code class="language-powershell">Get-FileHash .\Minecraft-Local-Server-Manager.exe -Algorithm SHA256
 </code></pre>
-<p>See <a href="installation.html#verifying-the-download">Installation → Verifying the download</a>
+<p>See <a href="installation.html#en-verifying-the-download">Installation → Verifying the download</a>
 for the full procedure.</p>
-<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" aria-hidden="true">#</a></h2>
+<h2 id="en-troubleshooting">Troubleshooting<a class="anchor" href="#en-troubleshooting" aria-hidden="true">#</a></h2>
 <ul>
 <li><strong>“Not checked yet”</strong>: press <strong>Check for updates</strong>. Some builds only check
 automatically when packaged.</li>
@@ -130,19 +157,90 @@ the SHA-256 hash before running it.</li>
 </ul>
 
         </article>
+        <article class="markdown" data-lang-block="es" lang="es">
+<h1 id="es-actualizaciones">Actualizaciones<a class="anchor" href="#es-actualizaciones" aria-hidden="true">#</a></h1>
+<h2 id="es-comprobaciones-automáticas">Comprobaciones automáticas<a class="anchor" href="#es-comprobaciones-automáticas" aria-hidden="true">#</a></h2>
+<p>Las compilaciones empaquetadas buscan actualizaciones poco después de arrancar y
+después cada <strong>4 horas</strong>. Cuando existe una versión nueva, aparece un icono de
+descarga en la barra de título y <strong>Ajustes → Actualizaciones</strong> muestra la versión
+nueva y sus notas.</p>
+<p>La app <strong>no descarga ni instala nada por sí sola</strong>. Tú decides cuándo.</p>
+<h2 id="es-instalar-una-actualización">Instalar una actualización<a class="anchor" href="#es-instalar-una-actualización" aria-hidden="true">#</a></h2>
+<ol>
+<li>Abre <strong>Ajustes → Actualizaciones</strong> (o pulsa el icono de descarga).</li>
+<li>Pulsa <strong>Descargar</strong> y espera a la barra de progreso.</li>
+<li>Pulsa <strong>Instalar y reiniciar</strong> para aplicarla.</li>
+</ol>
+<p>La app se cierra, instala la versión nueva y vuelve a arrancar.</p>
+<h2 id="es-qué-compilaciones-pueden-actualizarse-solas">¿Qué compilaciones pueden actualizarse solas?<a class="anchor" href="#es-qué-compilaciones-pueden-actualizarse-solas" aria-hidden="true">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Compilación</th>
+<th>Actualizaciones desde la app</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Instalador de Windows (<code>.exe</code>)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>AppImage de Linux</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Debian / Ubuntu <code>.deb</code></td>
+<td>No: actualiza con <code>sudo apt update &amp;&amp; sudo apt upgrade</code></td>
+</tr>
+<tr>
+<td>Compilación de desarrollo (<code>npm start</code>)</td>
+<td>No: la comprobación indica «solo funciona en la app instalada»</td>
+</tr>
+</tbody></table>
+<h2 id="es-instalación-manual">Instalación manual<a class="anchor" href="#es-instalación-manual" aria-hidden="true">#</a></h2>
+<p>Descarga el instalador más reciente desde la
+<a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest">página de versiones</a>
+e instálalo sobre la versión actual. Tus servidores, ajustes y estadísticas
+siguen en la carpeta de datos de la app.</p>
+<h2 id="es-verificar-una-actualización">Verificar una actualización<a class="anchor" href="#es-verificar-una-actualización" aria-hidden="true">#</a></h2>
+<p>Cada versión publica <code>SHA256SUMS</code> con los hashes de los instaladores. Verifica el
+archivo antes de ejecutarlo, especialmente mientras la compilación de Windows no
+esté firmada digitalmente:</p>
+<pre><code class="language-bash">sha256sum -c SHA256SUMS --ignore-missing
+</code></pre>
+<pre><code class="language-powershell">Get-FileHash .\Minecraft-Local-Server-Manager.exe -Algorithm SHA256
+</code></pre>
+<p>Consulta <a href="installation.html#es-verificar-la-descarga">Instalación → Verificar la descarga</a>
+para ver el procedimiento completo.</p>
+<h2 id="es-solución-de-problemas">Solución de problemas<a class="anchor" href="#es-solución-de-problemas" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>«Aún no comprobado»</strong>: pulsa <strong>Buscar actualizaciones</strong>. Algunas
+compilaciones solo comprueban automáticamente cuando están empaquetadas.</li>
+<li><strong>La comprobación falla</strong>: revisa tu conexión a internet e inténtalo de nuevo.
+Una comprobación automática fallida es silenciosa por diseño; una manual
+muestra un error.</li>
+<li><strong>La descarga falla</strong>: vuelve a intentar la descarga. Siempre puedes instalar
+la versión manualmente desde la página de versiones.</li>
+<li><strong>Aviso de Windows SmartScreen</strong>: el instalador aún no está firmado
+digitalmente. Verifica el hash SHA-256 antes de ejecutarlo.</li>
+</ul>
+
+        </article>
         <p class="edit">
-          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Updates.md">Edit this page on GitHub</a>
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Updates.md" data-lang-block="en">Edit this page on GitHub</a>
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/es/Updates.md" data-lang-block="es">Editar esta página en GitHub</a>
         </p>
-        <nav class="pager" aria-label="Documentation pages">
-      <a class="prev" href="settings.html"><span class="lbl">Previous</span>Settings</a>
-      <a class="next" href="privacy-and-data.html"><span class="lbl">Next</span>Privacy and data</a>
+        <nav class="pager" aria-label="Documentation pages" data-aria-en="Documentation pages" data-aria-es="Páginas de documentación">
+      <a class="prev" href="settings.html"><span class="lbl"><span data-lang-block="en">Previous</span><span data-lang-block="es">Anterior</span></span><span data-lang-block="en">Settings</span><span data-lang-block="es">Ajustes</span></a>
+      <a class="next" href="privacy-and-data.html"><span class="lbl"><span data-lang-block="en">Next</span><span data-lang-block="es">Siguiente</span></span><span data-lang-block="en">Privacy and data</span><span data-lang-block="es">Privacidad y datos</span></a>
     </nav>
       </main>
     </div>
 
     <footer>
       <div class="wrap">
-        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+        <span><span data-lang-block="en">Minecraft Local Server Manager · by hugoaldaa</span><span data-lang-block="es">Minecraft Local Server Manager · por hugoaldaa</span></span
+        ><span><span data-lang-block="en">Independent project, not affiliated with Mojang or Microsoft.</span><span data-lang-block="es">Proyecto independiente, no afiliado a Mojang ni a Microsoft.</span></span>
       </div>
     </footer>
 

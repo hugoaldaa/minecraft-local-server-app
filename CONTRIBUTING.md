@@ -55,11 +55,16 @@ are cut with `npm run release` — see [RELEASE_GUIDE.md](RELEASE_GUIDE.md).
 
 The user guide is published at
 <https://minecraft-local-server-app.vercel.app/docs/>. Its source of truth is
-`docs/guide/` in this repository:
+`docs/guide/` (English) and `docs/guide/es/` (Spanish):
 
 ```bash
-npm run docs:build   # regenerates web/docs/ from docs/guide/*.md
+npm run docs:build   # regenerates web/docs/ from docs/guide/**/*.md
 ```
+
+Both languages are rendered into the same page, so `/docs/` stays a single URL
+and the ES/EN button only toggles which blocks are visible. Keep the file names
+in sync between `docs/guide/` and `docs/guide/es/`; `scripts/build-docs.mjs`
+fails when a translation is missing.
 
 `web/docs/` is committed because Vercel deploys the `web/` folder as a static
 site. Edit the Markdown, run the build, and commit both the source and the
@@ -75,9 +80,10 @@ The GitHub wiki is deprecated: it only contains a link to the new guide.
   Prettier (`.prettierrc`: single quotes, no semicolons, print width 140,
   no trailing commas, arrow function params without parentheses). Let the
   tools decide the style instead of hand-formatting.
-- **Language**: the app UI and in-app strings are in **Spanish**;
-  documentation (`README.md`, this file, guides) is in **English**. Release
-  notes and the changelog keep the language they already use.
+- **Language**: the app UI and in-app strings are in **Spanish**; the landing
+  and user guide are bilingual (Spanish default, English switch), and
+  `README.md`, this file and the other repository docs are in **English**.
+  Release notes and the changelog keep the language they already use.
 - **Trust boundary**: the renderer is never trusted. Anything arriving over
   IPC must be validated in the main process (`main/validate.js`), and file
   paths must go through the existing allow-lists instead of being joined

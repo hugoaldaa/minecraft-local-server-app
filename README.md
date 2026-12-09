@@ -3,7 +3,8 @@
 A desktop application for managing local Minecraft servers.  
 Compatible with Vanilla, Paper, Spigot, Bukkit, Fabric and Forge.
 
-User documentation lives in the [user guide](https://minecraft-local-server-app.vercel.app/docs/).
+User documentation lives in the [user guide](https://minecraft-local-server-app.vercel.app/docs/),
+available in Spanish and English.
 
 ![Minecraft Local Server Manager landing page preview](docs/screenshots/landing-hero.png)
 
@@ -187,7 +188,8 @@ Releases are cut with `npm run release`; see [RELEASE_GUIDE.md](RELEASE_GUIDE.md
 | `assets/`           | App icons and fonts used by the builds                                     |
 | `web/`              | Static landing page and user guide, deployed separately on Vercel          |
 | `web/docs/`         | Generated user guide (`npm run docs:build`); do not edit by hand           |
-| `docs/guide/`       | Markdown source of the user guide                                          |
+| `docs/guide/`       | Markdown source of the user guide (English)                               |
+| `docs/guide/es/`    | Spanish translation of the user guide Markdown sources                    |
 | `docs/wiki/`        | Deprecated GitHub wiki notice; points readers to the new guide             |
 | `scripts/`          | `release.mjs`, `build-docs.mjs` and `publish-wiki.mjs` helpers             |
 | `.github/workflows/`| Lint and build/release CI                                                  |

@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Notifications · Minecraft Local Server Manager Docs</title>
-    <meta name="description" content="Desktop and email notifications for servers, players and backups." />
+    <title data-en="Notifications · Minecraft Local Server Manager Docs" data-es="Notificaciones · Documentación de Minecraft Local Server Manager">Notifications · Minecraft Local Server Manager Docs</title>
+    <meta
+      name="description"
+      content="Desktop and email notifications for servers, players and backups."
+      data-en="Desktop and email notifications for servers, players and backups."
+      data-es="Avisos de escritorio y por correo para servidores, jugadores y copias de seguridad."
+    />
     <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/notifications.html" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -18,56 +23,78 @@
     <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
     <meta name="twitter:card" content="summary" />
     <link rel="stylesheet" href="/docs/docs.css" />
+    <script>
+      ;(function () {
+        var lang
+        try {
+          var theme = localStorage.getItem('site-theme')
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', theme)
+          }
+          lang = localStorage.getItem('lang')
+        } catch (error) {}
+        if (lang !== 'en' && lang !== 'es') {
+          lang = (navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en'
+        }
+        var root = document.documentElement
+        root.lang = lang
+        root.dataset.lang = lang
+        var title = document.querySelector('title')
+        if (title && title.dataset[lang]) title.textContent = title.dataset[lang]
+        var meta = document.querySelector('meta[name="description"]')
+        if (meta && meta.dataset[lang]) meta.content = meta.dataset[lang]
+      })()
+    </script>
   </head>
   <body>
     <header class="top">
       <div class="wrap">
         <a class="logo" href="/"><i></i>Server Manager</a>
-        <nav aria-label="Main">
-          <a href="/">Home</a>
-          <a class="active" href="/docs/" aria-current="page">Docs</a>
-          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
-          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-            ◐
-          </button>
+        <nav aria-label="Main navigation" data-aria-en="Main navigation" data-aria-es="Navegación principal">
+          <a href="/#funciones"><span data-lang-block="en">Features</span><span data-lang-block="es">Funciones</span></a>
+          <a href="/#compatibilidad"><span data-lang-block="en">Compatibility</span><span data-lang-block="es">Compatibilidad</span></a>
+          <a class="keep active" href="/docs/" aria-current="page"><span data-lang-block="en">Docs</span><span data-lang-block="es">Guía</span></a>
+          <a class="keep github" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="navbtn" type="button" aria-label="Toggle light/dark mode">◐</button>
+          <button id="lang" class="navbtn" type="button" aria-label="Cambiar a español">ES</button>
         </nav>
       </div>
     </header>
 
     <div class="wrap docs-layout">
       <aside class="side">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
-        <nav id="docnav" class="docnav" aria-label="Documentation">
-        <p class="navgroup">Get started</p>
-        <a href="index.html">Home</a>
-        <a href="installation.html">Installation</a>
-        <a href="quick-start.html">Quick start</a>
-        <p class="navgroup">Using the app</p>
-        <a href="server-management.html">Server management</a>
-        <a href="backups.html">Backups and restores</a>
-        <a href="statistics.html">Statistics</a>
-        <a href="notifications.html" class="active" aria-current="page">Notifications</a>
-        <p class="navgroup">Reference</p>
-        <a href="settings.html">Settings</a>
-        <a href="updates.html">Updates</a>
-        <a href="privacy-and-data.html">Privacy and data</a>
-        <a href="troubleshooting.html">Troubleshooting</a>
-        <p class="navgroup">Project</p>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav"><span data-lang-block="en">Documentation menu</span><span data-lang-block="es">Menú de documentación</span></button>
+        <nav id="docnav" class="docnav" aria-label="Documentation" data-aria-en="Documentation" data-aria-es="Documentación">
+        <p class="navgroup"><span data-lang-block="en">Get started</span><span data-lang-block="es">Primeros pasos</span></p>
+        <a href="index.html"><span data-lang-block="en">Home</span><span data-lang-block="es">Inicio</span></a>
+        <a href="installation.html"><span data-lang-block="en">Installation</span><span data-lang-block="es">Instalación</span></a>
+        <a href="quick-start.html"><span data-lang-block="en">Quick start</span><span data-lang-block="es">Inicio rápido</span></a>
+        <p class="navgroup"><span data-lang-block="en">Using the app</span><span data-lang-block="es">Usar la app</span></p>
+        <a href="server-management.html"><span data-lang-block="en">Server management</span><span data-lang-block="es">Gestión del servidor</span></a>
+        <a href="backups.html"><span data-lang-block="en">Backups and restores</span><span data-lang-block="es">Copias de seguridad</span></a>
+        <a href="statistics.html"><span data-lang-block="en">Statistics</span><span data-lang-block="es">Estadísticas</span></a>
+        <a href="notifications.html" class="active" aria-current="page"><span data-lang-block="en">Notifications</span><span data-lang-block="es">Notificaciones</span></a>
+        <p class="navgroup"><span data-lang-block="en">Reference</span><span data-lang-block="es">Referencia</span></p>
+        <a href="settings.html"><span data-lang-block="en">Settings</span><span data-lang-block="es">Ajustes</span></a>
+        <a href="updates.html"><span data-lang-block="en">Updates</span><span data-lang-block="es">Actualizaciones</span></a>
+        <a href="privacy-and-data.html"><span data-lang-block="en">Privacy and data</span><span data-lang-block="es">Privacidad y datos</span></a>
+        <a href="troubleshooting.html"><span data-lang-block="en">Troubleshooting</span><span data-lang-block="es">Solución de problemas</span></a>
+        <p class="navgroup"><span data-lang-block="en">Project</span><span data-lang-block="es">Proyecto</span></p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases"><span data-lang-block="en">Releases</span><span data-lang-block="es">Versiones</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues"><span data-lang-block="en">Report an issue</span><span data-lang-block="es">Reportar un problema</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md"><span data-lang-block="en">Contributing</span><span data-lang-block="es">Contribuir</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md"><span data-lang-block="en">Security policy</span><span data-lang-block="es">Política de seguridad</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md"><span data-lang-block="en">Privacy policy</span><span data-lang-block="es">Política de privacidad</span></a>
         </nav>
       </aside>
 
       <main class="doc">
-        <p class="kicker">Documentation</p>
-        <article class="markdown">
-<h1 id="notifications">Notifications<a class="anchor" href="#notifications" aria-hidden="true">#</a></h1>
+        <p class="kicker"><span data-lang-block="en">Documentation</span><span data-lang-block="es">Documentación</span></p>
+        <article class="markdown" data-lang-block="en" lang="en">
+<h1 id="en-notifications">Notifications<a class="anchor" href="#en-notifications" aria-hidden="true">#</a></h1>
 <p>The app can notify you on the desktop and by email about what happens to your
 servers.</p>
-<h2 id="desktop-notifications">Desktop notifications<a class="anchor" href="#desktop-notifications" aria-hidden="true">#</a></h2>
+<h2 id="en-desktop-notifications">Desktop notifications<a class="anchor" href="#en-desktop-notifications" aria-hidden="true">#</a></h2>
 <p>Global switches live in <strong>Settings → General → Notifications</strong>:</p>
 <ul>
 <li><strong>Servers</strong>: started, stopped, crashed or restarted.</li>
@@ -78,7 +105,7 @@ servers.</p>
 clear that history without affecting the global settings.</p>
 <p>On Linux, desktop notifications need a notification daemon. The <code>.deb</code> package
 declares <code>libnotify4</code>; most desktop environments already provide one.</p>
-<h2 id="email-notifications">Email notifications<a class="anchor" href="#email-notifications" aria-hidden="true">#</a></h2>
+<h2 id="en-email-notifications">Email notifications<a class="anchor" href="#en-email-notifications" aria-hidden="true">#</a></h2>
 <p>Email is configured in <strong>Settings → General → Notifications → Email
 notifications</strong>.</p>
 <ol>
@@ -98,14 +125,14 @@ or <code>465</code> with SSL/TLS.</li>
 </ol>
 <p>If the test fails, check the host, port, TLS option and credentials. Some
 providers block SMTP from unknown apps or require an app password.</p>
-<h3 id="security-note">Security note<a class="anchor" href="#security-note" aria-hidden="true">#</a></h3>
+<h3 id="en-security-note">Security note<a class="anchor" href="#en-security-note" aria-hidden="true">#</a></h3>
 <p>The SMTP password is stored in your local <code>app.db</code>, next to the rest of the app
 data. It is not uploaded anywhere. Treat a copy of that file as sensitive, and
 use an app-specific password you can revoke.</p>
 <p>Exports created from <strong>Settings → Privacy &amp; data → Export all data</strong> redact
 secrets such as the SMTP password by default. Including them requires an
 explicit confirmation.</p>
-<h2 id="events-you-will-see">Events you will see<a class="anchor" href="#events-you-will-see" aria-hidden="true">#</a></h2>
+<h2 id="en-events-you-will-see">Events you will see<a class="anchor" href="#en-events-you-will-see" aria-hidden="true">#</a></h2>
 <ul>
 <li>Server started, stopped, crashed or restarted.</li>
 <li>A player joined or left (if enabled).</li>
@@ -114,19 +141,77 @@ explicit confirmation.</p>
 </ul>
 
         </article>
+        <article class="markdown" data-lang-block="es" lang="es">
+<h1 id="es-notificaciones">Notificaciones<a class="anchor" href="#es-notificaciones" aria-hidden="true">#</a></h1>
+<p>La app puede avisarte en el escritorio y por correo de lo que ocurre en tus
+servidores.</p>
+<h2 id="es-notificaciones-de-escritorio">Notificaciones de escritorio<a class="anchor" href="#es-notificaciones-de-escritorio" aria-hidden="true">#</a></h2>
+<p>Los interruptores globales están en <strong>Ajustes → General → Notificaciones</strong>:</p>
+<ul>
+<li><strong>Servidores</strong>: arrancado, detenido, caído o reiniciado.</li>
+<li><strong>Jugadores</strong>: un jugador entra o sale.</li>
+<li><strong>Copias de seguridad</strong>: se crea una copia.</li>
+</ul>
+<p>Cada servidor también tiene una pestaña <strong>Notificaciones</strong> con su historial
+reciente. Puedes borrar ese historial sin afectar a los ajustes globales.</p>
+<p>En Linux, las notificaciones de escritorio necesitan un servicio de
+notificaciones. El paquete <code>.deb</code> declara <code>libnotify4</code>; la mayoría de entornos de
+escritorio ya incluyen uno.</p>
+<h2 id="es-notificaciones-por-correo">Notificaciones por correo<a class="anchor" href="#es-notificaciones-por-correo" aria-hidden="true">#</a></h2>
+<p>El correo se configura en <strong>Ajustes → General → Notificaciones → Notificaciones
+por correo</strong>.</p>
+<ol>
+<li>Activa <strong>Enviar por correo</strong>.</li>
+<li>Rellena los ajustes SMTP:<ul>
+<li><strong>Servidor SMTP</strong> y <strong>Puerto SMTP</strong>. Los valores habituales son <code>587</code> con
+STARTTLS o <code>465</code> con SSL/TLS.</li>
+<li><strong>SSL/TLS seguro</strong>: actívalo para el puerto <code>465</code> y desactívalo para el
+<code>587</code>.</li>
+<li><strong>Usuario SMTP</strong> y <strong>Contraseña SMTP</strong>. Muchos proveedores exigen una
+<strong>contraseña específica de la aplicación</strong> en lugar de la contraseña normal
+de tu cuenta.</li>
+<li><strong>De</strong> y <strong>Para</strong>. Separa varios destinatarios con comas.</li>
+</ul>
+</li>
+<li>Elige qué eventos se envían por correo: servidores, jugadores y/o copias de
+seguridad.</li>
+<li>Pulsa <strong>Guardar ajustes</strong>.</li>
+<li>Pulsa <strong>Enviar prueba</strong> para verificar la configuración.</li>
+</ol>
+<p>Si la prueba falla, revisa el host, el puerto, la opción TLS y las credenciales.
+Algunos proveedores bloquean el SMTP de aplicaciones desconocidas o exigen una
+contraseña específica de la aplicación.</p>
+<h3 id="es-nota-de-seguridad">Nota de seguridad<a class="anchor" href="#es-nota-de-seguridad" aria-hidden="true">#</a></h3>
+<p>La contraseña SMTP se guarda en tu <code>app.db</code> local, junto al resto de datos de la
+app. No se sube a ningún sitio. Trata una copia de ese archivo como información
+sensible y usa una contraseña específica de la aplicación que puedas revocar.</p>
+<p>Las exportaciones creadas desde <strong>Ajustes → Privacidad y datos → Exportar todos
+los datos</strong> ocultan por defecto secretos como la contraseña SMTP. Incluirlos
+requiere una confirmación explícita.</p>
+<h2 id="es-eventos-que-verás">Eventos que verás<a class="anchor" href="#es-eventos-que-verás" aria-hidden="true">#</a></h2>
+<ul>
+<li>Servidor arrancado, detenido, caído o reiniciado.</li>
+<li>Un jugador entra o sale (si está activado).</li>
+<li>Se ha creado una copia de seguridad.</li>
+<li>Inicio y fin de las horas muertas (se muestra en el historial del servidor).</li>
+</ul>
+
+        </article>
         <p class="edit">
-          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Notifications.md">Edit this page on GitHub</a>
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Notifications.md" data-lang-block="en">Edit this page on GitHub</a>
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/es/Notifications.md" data-lang-block="es">Editar esta página en GitHub</a>
         </p>
-        <nav class="pager" aria-label="Documentation pages">
-      <a class="prev" href="statistics.html"><span class="lbl">Previous</span>Statistics</a>
-      <a class="next" href="settings.html"><span class="lbl">Next</span>Settings</a>
+        <nav class="pager" aria-label="Documentation pages" data-aria-en="Documentation pages" data-aria-es="Páginas de documentación">
+      <a class="prev" href="statistics.html"><span class="lbl"><span data-lang-block="en">Previous</span><span data-lang-block="es">Anterior</span></span><span data-lang-block="en">Statistics</span><span data-lang-block="es">Estadísticas</span></a>
+      <a class="next" href="settings.html"><span class="lbl"><span data-lang-block="en">Next</span><span data-lang-block="es">Siguiente</span></span><span data-lang-block="en">Settings</span><span data-lang-block="es">Ajustes</span></a>
     </nav>
       </main>
     </div>
 
     <footer>
       <div class="wrap">
-        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+        <span><span data-lang-block="en">Minecraft Local Server Manager · by hugoaldaa</span><span data-lang-block="es">Minecraft Local Server Manager · por hugoaldaa</span></span
+        ><span><span data-lang-block="en">Independent project, not affiliated with Mojang or Microsoft.</span><span data-lang-block="es">Proyecto independiente, no afiliado a Mojang ni a Microsoft.</span></span>
       </div>
     </footer>
 

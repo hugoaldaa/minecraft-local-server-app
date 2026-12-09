@@ -12,17 +12,21 @@ const docsDir = path.join(root, 'web', 'docs')
 const guideDir = path.join(root, 'docs', 'guide')
 const buildScript = pathToFileURL(path.join(root, 'scripts', 'build-docs.mjs')).href
 
-test('cada página de docs/guide tiene su HTML generado', async () => {
+test('cada página de docs/guide tiene su HTML generado en los dos idiomas', async () => {
   const { PAGES } = await import(buildScript)
   assert.ok(PAGES.length >= 10, 'la guía debería tener al menos 10 páginas')
   for (const page of PAGES) {
-    assert.ok(fs.existsSync(path.join(guideDir, page.file)), `falta docs/guide/${page.file}`)
+    for (const source of [page.en, page.es]) {
+      assert.ok(fs.existsSync(path.join(guideDir, source)), `falta docs/guide/${source}`)
+    }
     const file = page.slug === 'index' ? 'index.html' : `${page.slug}.html`
     const target = path.join(docsDir, file)
     assert.ok(fs.existsSync(target), `falta web/docs/${file}: ejecuta npm run docs:build`)
     const html = fs.readFileSync(target, 'utf8')
-    assert.match(html, /<article class="markdown">/, `${file} no tiene el contenido generado`)
-    assert.ok(html.includes(page.nav), `${file} no incluye el título "${page.nav}"`)
+    assert.match(html, /<article class="markdown" data-lang-block="en"/, `${file} no tiene el contenido en inglés`)
+    assert.match(html, /<article class="markdown" data-lang-block="es"/, `${file} no tiene el contenido en español`)
+    assert.ok(html.includes(page.nav.en), `${file} no incluye el título "${page.nav.en}"`)
+    assert.ok(html.includes(page.nav.es), `${file} no incluye el título "${page.nav.es}"`)
     assert.match(html, /<link rel="canonical" href="https:\/\/[^"]+\/docs\//, `${file} no tiene canonical`)
   }
 })
@@ -54,4 +58,21 @@ test('la landing enlaza la guía y los enlaces no usan el usuario antiguo', () =
   const html = fs.readFileSync(path.join(root, 'web', 'index.html'), 'utf8')
   assert.ok(html.includes('href="/docs/"'), 'la landing no enlaza /docs/')
   assert.equal(html.includes('hugoaldaHD'), false, 'quedan enlaces con el usuario antiguo de GitHub')
+})
+
+test('la navbar de la guía comparte enlaces, tema e idioma con la landing', async () => {
+  const { PAGES } = await import(buildScript)
+  const landing = fs.readFileSync(path.join(root, 'web', 'index.html'), 'utf8')
+  const html = fs.readFileSync(path.join(docsDir, 'index.html'), 'utf8')
+  assert.ok(html.includes('id="theme"'), 'la navbar de la guía no tiene el botón de tema')
+  assert.ok(html.includes('id="lang"'), 'la navbar de la guía no tiene el botón de idioma')
+  assert.ok(html.includes('href="/docs/"'), 'la navbar de la guía no enlaza /docs/')
+  for (const section of ['funciones', 'compatibilidad']) {
+    assert.ok(landing.includes(`href="#${section}"`), `la landing no enlaza #${section}`)
+    assert.ok(html.includes(`href="/#${section}"`), `la navbar de la guía no enlaza /#${section}`)
+  }
+  assert.ok(
+    PAGES.every(page => page.en && page.es),
+    'todas las páginas necesitan fuente en y es'
+  )
 })

@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Server management · Minecraft Local Server Manager Docs</title>
-    <meta name="description" content="Console, players, lists, server.properties, scheduled restarts and dead hours." />
+    <title data-en="Server management · Minecraft Local Server Manager Docs" data-es="Gestión del servidor · Documentación de Minecraft Local Server Manager">Server management · Minecraft Local Server Manager Docs</title>
+    <meta
+      name="description"
+      content="Console, players, lists, server.properties, scheduled restarts and dead hours."
+      data-en="Console, players, lists, server.properties, scheduled restarts and dead hours."
+      data-es="Consola, jugadores, listas, server.properties, reinicios programados y horas muertas."
+    />
     <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/server-management.html" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -18,56 +23,78 @@
     <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
     <meta name="twitter:card" content="summary" />
     <link rel="stylesheet" href="/docs/docs.css" />
+    <script>
+      ;(function () {
+        var lang
+        try {
+          var theme = localStorage.getItem('site-theme')
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', theme)
+          }
+          lang = localStorage.getItem('lang')
+        } catch (error) {}
+        if (lang !== 'en' && lang !== 'es') {
+          lang = (navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en'
+        }
+        var root = document.documentElement
+        root.lang = lang
+        root.dataset.lang = lang
+        var title = document.querySelector('title')
+        if (title && title.dataset[lang]) title.textContent = title.dataset[lang]
+        var meta = document.querySelector('meta[name="description"]')
+        if (meta && meta.dataset[lang]) meta.content = meta.dataset[lang]
+      })()
+    </script>
   </head>
   <body>
     <header class="top">
       <div class="wrap">
         <a class="logo" href="/"><i></i>Server Manager</a>
-        <nav aria-label="Main">
-          <a href="/">Home</a>
-          <a class="active" href="/docs/" aria-current="page">Docs</a>
-          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
-          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-            ◐
-          </button>
+        <nav aria-label="Main navigation" data-aria-en="Main navigation" data-aria-es="Navegación principal">
+          <a href="/#funciones"><span data-lang-block="en">Features</span><span data-lang-block="es">Funciones</span></a>
+          <a href="/#compatibilidad"><span data-lang-block="en">Compatibility</span><span data-lang-block="es">Compatibilidad</span></a>
+          <a class="keep active" href="/docs/" aria-current="page"><span data-lang-block="en">Docs</span><span data-lang-block="es">Guía</span></a>
+          <a class="keep github" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="navbtn" type="button" aria-label="Toggle light/dark mode">◐</button>
+          <button id="lang" class="navbtn" type="button" aria-label="Cambiar a español">ES</button>
         </nav>
       </div>
     </header>
 
     <div class="wrap docs-layout">
       <aside class="side">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
-        <nav id="docnav" class="docnav" aria-label="Documentation">
-        <p class="navgroup">Get started</p>
-        <a href="index.html">Home</a>
-        <a href="installation.html">Installation</a>
-        <a href="quick-start.html">Quick start</a>
-        <p class="navgroup">Using the app</p>
-        <a href="server-management.html" class="active" aria-current="page">Server management</a>
-        <a href="backups.html">Backups and restores</a>
-        <a href="statistics.html">Statistics</a>
-        <a href="notifications.html">Notifications</a>
-        <p class="navgroup">Reference</p>
-        <a href="settings.html">Settings</a>
-        <a href="updates.html">Updates</a>
-        <a href="privacy-and-data.html">Privacy and data</a>
-        <a href="troubleshooting.html">Troubleshooting</a>
-        <p class="navgroup">Project</p>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav"><span data-lang-block="en">Documentation menu</span><span data-lang-block="es">Menú de documentación</span></button>
+        <nav id="docnav" class="docnav" aria-label="Documentation" data-aria-en="Documentation" data-aria-es="Documentación">
+        <p class="navgroup"><span data-lang-block="en">Get started</span><span data-lang-block="es">Primeros pasos</span></p>
+        <a href="index.html"><span data-lang-block="en">Home</span><span data-lang-block="es">Inicio</span></a>
+        <a href="installation.html"><span data-lang-block="en">Installation</span><span data-lang-block="es">Instalación</span></a>
+        <a href="quick-start.html"><span data-lang-block="en">Quick start</span><span data-lang-block="es">Inicio rápido</span></a>
+        <p class="navgroup"><span data-lang-block="en">Using the app</span><span data-lang-block="es">Usar la app</span></p>
+        <a href="server-management.html" class="active" aria-current="page"><span data-lang-block="en">Server management</span><span data-lang-block="es">Gestión del servidor</span></a>
+        <a href="backups.html"><span data-lang-block="en">Backups and restores</span><span data-lang-block="es">Copias de seguridad</span></a>
+        <a href="statistics.html"><span data-lang-block="en">Statistics</span><span data-lang-block="es">Estadísticas</span></a>
+        <a href="notifications.html"><span data-lang-block="en">Notifications</span><span data-lang-block="es">Notificaciones</span></a>
+        <p class="navgroup"><span data-lang-block="en">Reference</span><span data-lang-block="es">Referencia</span></p>
+        <a href="settings.html"><span data-lang-block="en">Settings</span><span data-lang-block="es">Ajustes</span></a>
+        <a href="updates.html"><span data-lang-block="en">Updates</span><span data-lang-block="es">Actualizaciones</span></a>
+        <a href="privacy-and-data.html"><span data-lang-block="en">Privacy and data</span><span data-lang-block="es">Privacidad y datos</span></a>
+        <a href="troubleshooting.html"><span data-lang-block="en">Troubleshooting</span><span data-lang-block="es">Solución de problemas</span></a>
+        <p class="navgroup"><span data-lang-block="en">Project</span><span data-lang-block="es">Proyecto</span></p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases"><span data-lang-block="en">Releases</span><span data-lang-block="es">Versiones</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues"><span data-lang-block="en">Report an issue</span><span data-lang-block="es">Reportar un problema</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md"><span data-lang-block="en">Contributing</span><span data-lang-block="es">Contribuir</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md"><span data-lang-block="en">Security policy</span><span data-lang-block="es">Política de seguridad</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md"><span data-lang-block="en">Privacy policy</span><span data-lang-block="es">Política de privacidad</span></a>
         </nav>
       </aside>
 
       <main class="doc">
-        <p class="kicker">Documentation</p>
-        <article class="markdown">
-<h1 id="server-management">Server management<a class="anchor" href="#server-management" aria-hidden="true">#</a></h1>
+        <p class="kicker"><span data-lang-block="en">Documentation</span><span data-lang-block="es">Documentación</span></p>
+        <article class="markdown" data-lang-block="en" lang="en">
+<h1 id="en-server-management">Server management<a class="anchor" href="#en-server-management" aria-hidden="true">#</a></h1>
 <p>Open a server from <strong>My servers</strong> to reach its tabs: Console, Players, Lists,
 Statistics, Backups, Notifications, Dead hours, Properties and Configuration.</p>
-<h2 id="console">Console<a class="anchor" href="#console" aria-hidden="true">#</a></h2>
+<h2 id="en-console">Console<a class="anchor" href="#en-console" aria-hidden="true">#</a></h2>
 <ul>
 <li>Shows the live server output and lets you type Minecraft commands.</li>
 <li>Keeps a command history you can recall.</li>
@@ -76,11 +103,11 @@ Statistics, Backups, Notifications, Dead hours, Properties and Configuration.</p
 the console is not connected. Stop it from its terminal or restart it from the
 app to manage it again.</li>
 </ul>
-<h2 id="players">Players<a class="anchor" href="#players" aria-hidden="true">#</a></h2>
+<h2 id="en-players">Players<a class="anchor" href="#en-players" aria-hidden="true">#</a></h2>
 <p>The <strong>Players</strong> tab lists connected players and quick actions such as <strong>kick</strong>,
 <strong>ban</strong>, <strong>op</strong> and <strong>gamemode</strong>. Actions are sent through the server console, so
 the server must be running.</p>
-<h2 id="lists">Lists<a class="anchor" href="#lists" aria-hidden="true">#</a></h2>
+<h2 id="en-lists">Lists<a class="anchor" href="#en-lists" aria-hidden="true">#</a></h2>
 <p>The <strong>Lists</strong> tab edits the whitelist, banlist and ops list.</p>
 <ul>
 <li>When the server is <strong>running</strong>, changes go through console commands so
@@ -89,7 +116,7 @@ Vanilla resolves UUIDs and persists them itself.</li>
 completes offline UUIDs when needed.</li>
 <li>Entries are identified by name/UUID, not by their position in the list.</li>
 </ul>
-<h2 id="properties">Properties<a class="anchor" href="#properties" aria-hidden="true">#</a></h2>
+<h2 id="en-properties">Properties<a class="anchor" href="#en-properties" aria-hidden="true">#</a></h2>
 <p><strong>Properties</strong> edits <code>server.properties</code> with a form. The app preserves
 comments, key order and unknown keys, and only replaces the values you change.
 Restart the server to apply changes.</p>
@@ -126,7 +153,7 @@ Restart the server to apply changes.</p>
 <td><code>peaceful</code>, <code>easy</code>, <code>normal</code> or <code>hard</code>.</td>
 </tr>
 </tbody></table>
-<h2 id="configuration">Configuration<a class="anchor" href="#configuration" aria-hidden="true">#</a></h2>
+<h2 id="en-configuration">Configuration<a class="anchor" href="#en-configuration" aria-hidden="true">#</a></h2>
 <p><strong>Configuration</strong> changes the server itself:</p>
 <ul>
 <li>Name, JAR file and Java path.</li>
@@ -136,7 +163,7 @@ Restart the server to apply changes.</p>
 deleted.</strong> Delete the folder yourself if you want to reclaim the space.</li>
 </ul>
 <p>Stop the server before deleting it from the app.</p>
-<h2 id="scheduled-restarts">Scheduled restarts<a class="anchor" href="#scheduled-restarts" aria-hidden="true">#</a></h2>
+<h2 id="en-scheduled-restarts">Scheduled restarts<a class="anchor" href="#en-scheduled-restarts" aria-hidden="true">#</a></h2>
 <p>Scheduled restarts live in the <strong>Backups</strong> tab and are per server.</p>
 <ul>
 <li>Enable <strong>Restart automatically</strong>.</li>
@@ -149,7 +176,7 @@ maintenance.</li>
 <p>If a backup and a restart are due at the same time, the app stops the server,
 creates the backup with the server offline and starts it again. This is the
 safest order for your world.</p>
-<h2 id="dead-hours">Dead hours<a class="anchor" href="#dead-hours" aria-hidden="true">#</a></h2>
+<h2 id="en-dead-hours">Dead hours<a class="anchor" href="#en-dead-hours" aria-hidden="true">#</a></h2>
 <p><strong>Dead hours</strong> defines time windows when the server should be off (for example
 <code>02:00</code>–<code>08:00</code>).</p>
 <ul>
@@ -163,7 +190,7 @@ players.</li>
 </ul>
 <p>The server still needs to be running for dead hours to apply; the app does not
 start a server just to shut it down.</p>
-<h2 id="port-checks-and-crash-diagnosis">Port checks and crash diagnosis<a class="anchor" href="#port-checks-and-crash-diagnosis" aria-hidden="true">#</a></h2>
+<h2 id="en-port-checks-and-crash-diagnosis">Port checks and crash diagnosis<a class="anchor" href="#en-port-checks-and-crash-diagnosis" aria-hidden="true">#</a></h2>
 <ul>
 <li>Before starting, the app checks whether the configured port is already in
 use and refuses to start if another process owns it.</li>
@@ -173,26 +200,148 @@ not enough memory or a missing EULA acceptance.</li>
 <li>Crash details and recent errors are kept locally and visible in <strong>Settings →
 Information → Errors</strong>.</li>
 </ul>
-<h2 id="closing-the-app">Closing the app<a class="anchor" href="#closing-the-app" aria-hidden="true">#</a></h2>
+<h2 id="en-closing-the-app">Closing the app<a class="anchor" href="#en-closing-the-app" aria-hidden="true">#</a></h2>
 <p>If servers are running, closing the app asks for confirmation and stops them
 first so the worlds are saved cleanly. If <strong>Close instead of minimizing</strong> is
 enabled in <strong>Settings → General</strong>, the ✕ button hides the app to the system tray
 instead; use <strong>Quit</strong> from the tray menu to exit.</p>
 
         </article>
+        <article class="markdown" data-lang-block="es" lang="es">
+<h1 id="es-gestión-del-servidor">Gestión del servidor<a class="anchor" href="#es-gestión-del-servidor" aria-hidden="true">#</a></h1>
+<p>Abre un servidor desde <strong>Mis servidores</strong> para acceder a sus pestañas: Consola,
+Jugadores, Listas, Estadísticas, Copias de seguridad, Notificaciones, Horas
+muertas, Propiedades y Configuración.</p>
+<h2 id="es-consola">Consola<a class="anchor" href="#es-consola" aria-hidden="true">#</a></h2>
+<ul>
+<li>Muestra la salida del servidor en vivo y te permite escribir comandos de
+Minecraft.</li>
+<li>Guarda un historial de comandos que puedes recuperar.</li>
+<li>El arranque y la parada del servidor también se registran aquí.</li>
+<li>Si un servidor se arrancó <strong>fuera de la app</strong>, la tarjeta muestra <strong>Externo</strong> y
+la consola no está conectada. Detenlo desde su terminal o reinícialo desde la
+app para volver a gestionarlo.</li>
+</ul>
+<h2 id="es-jugadores">Jugadores<a class="anchor" href="#es-jugadores" aria-hidden="true">#</a></h2>
+<p>La pestaña <strong>Jugadores</strong> lista los jugadores conectados y acciones rápidas como
+<strong>expulsar</strong>, <strong>banear</strong>, <strong>op</strong> y <strong>modo de juego</strong>. Las acciones se envían a
+través de la consola del servidor, así que el servidor debe estar en marcha.</p>
+<h2 id="es-listas">Listas<a class="anchor" href="#es-listas" aria-hidden="true">#</a></h2>
+<p>La pestaña <strong>Listas</strong> edita la whitelist, la banlist y la lista de ops.</p>
+<ul>
+<li>Cuando el servidor está <strong>en marcha</strong>, los cambios se envían mediante comandos
+de consola para que Vanilla resuelva los UUID y los guarde él mismo.</li>
+<li>Cuando el servidor está <strong>detenido</strong>, la app edita los archivos de lista
+directamente y completa los UUID sin conexión cuando hace falta.</li>
+<li>Las entradas se identifican por nombre/UUID, no por su posición en la lista.</li>
+</ul>
+<h2 id="es-propiedades">Propiedades<a class="anchor" href="#es-propiedades" aria-hidden="true">#</a></h2>
+<p><strong>Propiedades</strong> edita <code>server.properties</code> con un formulario. La app conserva los
+comentarios, el orden de las claves y las claves desconocidas, y solo sustituye
+los valores que cambias. Reinicia el servidor para aplicar los cambios.</p>
+<p>Algunas propiedades útiles:</p>
+<table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>server-port</code></td>
+<td>Puerto en el que escucha el servidor (por defecto <code>25565</code>).</td>
+</tr>
+<tr>
+<td><code>motd</code></td>
+<td>Mensaje que se muestra en la lista multijugador.</td>
+</tr>
+<tr>
+<td><code>max-players</code></td>
+<td>Número máximo de jugadores.</td>
+</tr>
+<tr>
+<td><code>online-mode</code></td>
+<td>Verifica las cuentas con Mojang. Déjalo en <code>true</code> salvo que sepas por qué.</td>
+</tr>
+<tr>
+<td><code>view-distance</code></td>
+<td>Distancia de chunks que se envía a los clientes; afecta a la CPU y la RAM.</td>
+</tr>
+<tr>
+<td><code>difficulty</code></td>
+<td><code>peaceful</code>, <code>easy</code>, <code>normal</code> o <code>hard</code>.</td>
+</tr>
+</tbody></table>
+<h2 id="es-configuración">Configuración<a class="anchor" href="#es-configuración" aria-hidden="true">#</a></h2>
+<p><strong>Configuración</strong> cambia el propio servidor:</p>
+<ul>
+<li>Nombre, archivo JAR y ruta de Java.</li>
+<li>RAM mínima y máxima.</li>
+<li>Argumentos JVM adicionales.</li>
+<li><strong>Eliminar servidor</strong>: lo quita de la app únicamente. <strong>Los archivos del
+servidor no se borran.</strong> Elimina la carpeta tú mismo si quieres recuperar el
+espacio.</li>
+</ul>
+<p>Detén el servidor antes de eliminarlo de la app.</p>
+<h2 id="es-reinicios-programados">Reinicios programados<a class="anchor" href="#es-reinicios-programados" aria-hidden="true">#</a></h2>
+<p>Los reinicios programados están en la pestaña <strong>Copias de seguridad</strong> y se
+configuran por servidor.</p>
+<ul>
+<li>Activa <strong>Reiniciar automáticamente</strong>.</li>
+<li>Elige cada <strong>6 horas</strong>, <strong>12 horas</strong> o <strong>una vez al día</strong>, con una hora para la
+opción diaria.</li>
+<li>Configura los avisos por chat en <strong>Minutos de aviso</strong> (por defecto <code>5, 1</code>,
+hasta 6 valores entre 1 y 120). Los avisos se envían al chat del servidor antes
+del mantenimiento.</li>
+</ul>
+<p>Si coinciden una copia de seguridad y un reinicio, la app detiene el servidor,
+crea la copia con el servidor apagado y lo vuelve a arrancar. Es el orden más
+seguro para tu mundo.</p>
+<h2 id="es-horas-muertas">Horas muertas<a class="anchor" href="#es-horas-muertas" aria-hidden="true">#</a></h2>
+<p><strong>Horas muertas</strong> define franjas horarias en las que el servidor debe estar
+apagado (por ejemplo, de <code>02:00</code> a <code>08:00</code>).</p>
+<ul>
+<li>Añade hasta <strong>8 franjas</strong> por servidor.</li>
+<li>El servidor se apaga al empezar cada franja y se vuelve a arrancar cuando
+termina.</li>
+<li>Si hay jugadores conectados cuando empieza una franja, el servidor <strong>espera a
+que se desconecte el último jugador</strong> y entonces se apaga.</li>
+<li>La pestaña muestra la próxima franja y si está en curso o esperando jugadores.</li>
+</ul>
+<p>El servidor debe seguir en marcha para que se apliquen las horas muertas; la app
+no arranca un servidor solo para apagarlo.</p>
+<h2 id="es-comprobación-de-puertos-y-diagnóstico-de-caídas">Comprobación de puertos y diagnóstico de caídas<a class="anchor" href="#es-comprobación-de-puertos-y-diagnóstico-de-caídas" aria-hidden="true">#</a></h2>
+<ul>
+<li>Antes de arrancar, la app comprueba si el puerto configurado ya está en uso y
+se niega a arrancar si otro proceso lo ocupa.</li>
+<li>Si un servidor se cae, la app intenta reiniciarlo hasta <strong>3 veces</strong> y ofrece un
+diagnóstico en lenguaje claro de las causas habituales: versión de Java
+incorrecta, puerto ocupado, memoria insuficiente o EULA no aceptado.</li>
+<li>Los detalles de la caída y los errores recientes se guardan en local y se ven
+en <strong>Ajustes → Información → Errores</strong>.</li>
+</ul>
+<h2 id="es-cerrar-la-app">Cerrar la app<a class="anchor" href="#es-cerrar-la-app" aria-hidden="true">#</a></h2>
+<p>Si hay servidores en marcha, al cerrar la app se pide confirmación y se detienen
+primero para guardar los mundos correctamente. Si <strong>Cerrar en lugar de minimizar</strong>
+está activado en <strong>Ajustes → General</strong>, el botón ✕ oculta la app en la bandeja
+del sistema; usa <strong>Salir</strong> en el menú de la bandeja para cerrarla.</p>
+
+        </article>
         <p class="edit">
-          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Server-Management.md">Edit this page on GitHub</a>
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Server-Management.md" data-lang-block="en">Edit this page on GitHub</a>
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/es/Server-Management.md" data-lang-block="es">Editar esta página en GitHub</a>
         </p>
-        <nav class="pager" aria-label="Documentation pages">
-      <a class="prev" href="quick-start.html"><span class="lbl">Previous</span>Quick start</a>
-      <a class="next" href="backups.html"><span class="lbl">Next</span>Backups and restores</a>
+        <nav class="pager" aria-label="Documentation pages" data-aria-en="Documentation pages" data-aria-es="Páginas de documentación">
+      <a class="prev" href="quick-start.html"><span class="lbl"><span data-lang-block="en">Previous</span><span data-lang-block="es">Anterior</span></span><span data-lang-block="en">Quick start</span><span data-lang-block="es">Inicio rápido</span></a>
+      <a class="next" href="backups.html"><span class="lbl"><span data-lang-block="en">Next</span><span data-lang-block="es">Siguiente</span></span><span data-lang-block="en">Backups and restores</span><span data-lang-block="es">Copias de seguridad</span></a>
     </nav>
       </main>
     </div>
 
     <footer>
       <div class="wrap">
-        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+        <span><span data-lang-block="en">Minecraft Local Server Manager · by hugoaldaa</span><span data-lang-block="es">Minecraft Local Server Manager · por hugoaldaa</span></span
+        ><span><span data-lang-block="en">Independent project, not affiliated with Mojang or Microsoft.</span><span data-lang-block="es">Proyecto independiente, no afiliado a Mojang ni a Microsoft.</span></span>
       </div>
     </footer>
 

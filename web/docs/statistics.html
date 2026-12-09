@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Statistics · Minecraft Local Server Manager Docs</title>
-    <meta name="description" content="Uptime, CPU and RAM peaks, players per day and time played, with CSV and JSON export." />
+    <title data-en="Statistics · Minecraft Local Server Manager Docs" data-es="Estadísticas · Documentación de Minecraft Local Server Manager">Statistics · Minecraft Local Server Manager Docs</title>
+    <meta
+      name="description"
+      content="Uptime, CPU and RAM peaks, players per day and time played, with CSV and JSON export."
+      data-en="Uptime, CPU and RAM peaks, players per day and time played, with CSV and JSON export."
+      data-es="Tiempo en línea, picos de CPU y RAM, jugadores por día y tiempo jugado, con exportación a CSV y JSON."
+    />
     <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/statistics.html" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -18,56 +23,78 @@
     <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
     <meta name="twitter:card" content="summary" />
     <link rel="stylesheet" href="/docs/docs.css" />
+    <script>
+      ;(function () {
+        var lang
+        try {
+          var theme = localStorage.getItem('site-theme')
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', theme)
+          }
+          lang = localStorage.getItem('lang')
+        } catch (error) {}
+        if (lang !== 'en' && lang !== 'es') {
+          lang = (navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en'
+        }
+        var root = document.documentElement
+        root.lang = lang
+        root.dataset.lang = lang
+        var title = document.querySelector('title')
+        if (title && title.dataset[lang]) title.textContent = title.dataset[lang]
+        var meta = document.querySelector('meta[name="description"]')
+        if (meta && meta.dataset[lang]) meta.content = meta.dataset[lang]
+      })()
+    </script>
   </head>
   <body>
     <header class="top">
       <div class="wrap">
         <a class="logo" href="/"><i></i>Server Manager</a>
-        <nav aria-label="Main">
-          <a href="/">Home</a>
-          <a class="active" href="/docs/" aria-current="page">Docs</a>
-          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
-          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-            ◐
-          </button>
+        <nav aria-label="Main navigation" data-aria-en="Main navigation" data-aria-es="Navegación principal">
+          <a href="/#funciones"><span data-lang-block="en">Features</span><span data-lang-block="es">Funciones</span></a>
+          <a href="/#compatibilidad"><span data-lang-block="en">Compatibility</span><span data-lang-block="es">Compatibilidad</span></a>
+          <a class="keep active" href="/docs/" aria-current="page"><span data-lang-block="en">Docs</span><span data-lang-block="es">Guía</span></a>
+          <a class="keep github" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="navbtn" type="button" aria-label="Toggle light/dark mode">◐</button>
+          <button id="lang" class="navbtn" type="button" aria-label="Cambiar a español">ES</button>
         </nav>
       </div>
     </header>
 
     <div class="wrap docs-layout">
       <aside class="side">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
-        <nav id="docnav" class="docnav" aria-label="Documentation">
-        <p class="navgroup">Get started</p>
-        <a href="index.html">Home</a>
-        <a href="installation.html">Installation</a>
-        <a href="quick-start.html">Quick start</a>
-        <p class="navgroup">Using the app</p>
-        <a href="server-management.html">Server management</a>
-        <a href="backups.html">Backups and restores</a>
-        <a href="statistics.html" class="active" aria-current="page">Statistics</a>
-        <a href="notifications.html">Notifications</a>
-        <p class="navgroup">Reference</p>
-        <a href="settings.html">Settings</a>
-        <a href="updates.html">Updates</a>
-        <a href="privacy-and-data.html">Privacy and data</a>
-        <a href="troubleshooting.html">Troubleshooting</a>
-        <p class="navgroup">Project</p>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
-        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav"><span data-lang-block="en">Documentation menu</span><span data-lang-block="es">Menú de documentación</span></button>
+        <nav id="docnav" class="docnav" aria-label="Documentation" data-aria-en="Documentation" data-aria-es="Documentación">
+        <p class="navgroup"><span data-lang-block="en">Get started</span><span data-lang-block="es">Primeros pasos</span></p>
+        <a href="index.html"><span data-lang-block="en">Home</span><span data-lang-block="es">Inicio</span></a>
+        <a href="installation.html"><span data-lang-block="en">Installation</span><span data-lang-block="es">Instalación</span></a>
+        <a href="quick-start.html"><span data-lang-block="en">Quick start</span><span data-lang-block="es">Inicio rápido</span></a>
+        <p class="navgroup"><span data-lang-block="en">Using the app</span><span data-lang-block="es">Usar la app</span></p>
+        <a href="server-management.html"><span data-lang-block="en">Server management</span><span data-lang-block="es">Gestión del servidor</span></a>
+        <a href="backups.html"><span data-lang-block="en">Backups and restores</span><span data-lang-block="es">Copias de seguridad</span></a>
+        <a href="statistics.html" class="active" aria-current="page"><span data-lang-block="en">Statistics</span><span data-lang-block="es">Estadísticas</span></a>
+        <a href="notifications.html"><span data-lang-block="en">Notifications</span><span data-lang-block="es">Notificaciones</span></a>
+        <p class="navgroup"><span data-lang-block="en">Reference</span><span data-lang-block="es">Referencia</span></p>
+        <a href="settings.html"><span data-lang-block="en">Settings</span><span data-lang-block="es">Ajustes</span></a>
+        <a href="updates.html"><span data-lang-block="en">Updates</span><span data-lang-block="es">Actualizaciones</span></a>
+        <a href="privacy-and-data.html"><span data-lang-block="en">Privacy and data</span><span data-lang-block="es">Privacidad y datos</span></a>
+        <a href="troubleshooting.html"><span data-lang-block="en">Troubleshooting</span><span data-lang-block="es">Solución de problemas</span></a>
+        <p class="navgroup"><span data-lang-block="en">Project</span><span data-lang-block="es">Proyecto</span></p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases"><span data-lang-block="en">Releases</span><span data-lang-block="es">Versiones</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues"><span data-lang-block="en">Report an issue</span><span data-lang-block="es">Reportar un problema</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md"><span data-lang-block="en">Contributing</span><span data-lang-block="es">Contribuir</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md"><span data-lang-block="en">Security policy</span><span data-lang-block="es">Política de seguridad</span></a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md"><span data-lang-block="en">Privacy policy</span><span data-lang-block="es">Política de privacidad</span></a>
         </nav>
       </aside>
 
       <main class="doc">
-        <p class="kicker">Documentation</p>
-        <article class="markdown">
-<h1 id="statistics">Statistics<a class="anchor" href="#statistics" aria-hidden="true">#</a></h1>
+        <p class="kicker"><span data-lang-block="en">Documentation</span><span data-lang-block="es">Documentación</span></p>
+        <article class="markdown" data-lang-block="en" lang="en">
+<h1 id="en-statistics">Statistics<a class="anchor" href="#en-statistics" aria-hidden="true">#</a></h1>
 <p>The <strong>Statistics</strong> tab shows what happened on each server over time. Everything
 is stored locally in <code>app.db</code>; nothing is uploaded.</p>
-<h2 id="what-is-measured">What is measured<a class="anchor" href="#what-is-measured" aria-hidden="true">#</a></h2>
+<h2 id="en-what-is-measured">What is measured<a class="anchor" href="#en-what-is-measured" aria-hidden="true">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -103,7 +130,7 @@ is stored locally in <code>app.db</code>; nothing is uploaded.</p>
 <p>CPU and RAM are sampled every 2 seconds and persisted periodically (about every
 15 seconds). Player join/leave events are parsed from the server log
 (<code>logs/latest.log</code>) with their timestamps.</p>
-<h2 id="period-filters">Period filters<a class="anchor" href="#period-filters" aria-hidden="true">#</a></h2>
+<h2 id="en-period-filters">Period filters<a class="anchor" href="#en-period-filters" aria-hidden="true">#</a></h2>
 <p>Use the period selector to limit the charts and player tables:</p>
 <ul>
 <li>All</li>
@@ -115,7 +142,7 @@ is stored locally in <code>app.db</code>; nothing is uploaded.</p>
 <li>Last year</li>
 </ul>
 <p>The chart period and the players period can be chosen independently.</p>
-<h2 id="retention">Retention<a class="anchor" href="#retention" aria-hidden="true">#</a></h2>
+<h2 id="en-retention">Retention<a class="anchor" href="#en-retention" aria-hidden="true">#</a></h2>
 <p>Two settings control how much history is kept:</p>
 <ul>
 <li><strong>Settings → Servers → Samples retention (days)</strong>: CPU/RAM samples. Default
@@ -125,7 +152,7 @@ Default <strong>730 days</strong>.</li>
 </ul>
 <p>Pruning runs automatically. Lower values keep the database small; higher values
 keep a longer history.</p>
-<h2 id="export">Export<a class="anchor" href="#export" aria-hidden="true">#</a></h2>
+<h2 id="en-export">Export<a class="anchor" href="#en-export" aria-hidden="true">#</a></h2>
 <p>The tab can export the data as <strong>CSV</strong> or <strong>JSON</strong>:</p>
 <ul>
 <li><strong>CSV</strong> is convenient for spreadsheets.</li>
@@ -133,7 +160,7 @@ keep a longer history.</p>
 </ul>
 <p>Deleting a server also deletes its statistics. Export first if you want to keep
 the history.</p>
-<h2 id="tips">Tips<a class="anchor" href="#tips" aria-hidden="true">#</a></h2>
+<h2 id="en-tips">Tips<a class="anchor" href="#en-tips" aria-hidden="true">#</a></h2>
 <ul>
 <li>Statistics only exist for time the server was started <strong>through the app</strong>.
 Servers started externally are detected, but their console and logs are not
@@ -145,19 +172,104 @@ run since the app was installed.</li>
 </ul>
 
         </article>
+        <article class="markdown" data-lang-block="es" lang="es">
+<h1 id="es-estadísticas">Estadísticas<a class="anchor" href="#es-estadísticas" aria-hidden="true">#</a></h1>
+<p>La pestaña <strong>Estadísticas</strong> muestra qué ha pasado en cada servidor a lo largo del
+tiempo. Todo se guarda en local en <code>app.db</code>; no se sube nada.</p>
+<h2 id="es-qué-se-mide">Qué se mide<a class="anchor" href="#es-qué-se-mide" aria-hidden="true">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Horas en línea</td>
+<td>Tiempo total de actividad, más la sesión actual.</td>
+</tr>
+<tr>
+<td>Pico de CPU</td>
+<td>Mayor uso de CPU de los procesos del servidor y cuándo ocurrió.</td>
+</tr>
+<tr>
+<td>Pico de RAM</td>
+<td>Mayor uso de memoria y cuándo ocurrió.</td>
+</tr>
+<tr>
+<td>Jugadores por día</td>
+<td>Conexiones por día y cuántos jugadores distintos entraron.</td>
+</tr>
+<tr>
+<td>Momentos de más actividad</td>
+<td>Momentos con más jugadores conectados a la vez.</td>
+</tr>
+<tr>
+<td>Totales por jugador</td>
+<td>Tiempo jugado, días activos y última conexión de cada jugador.</td>
+</tr>
+</tbody></table>
+<p>La CPU y la RAM se muestrean cada 2 segundos y se guardan periódicamente (cada
+15 segundos aproximadamente). Los eventos de entrada y salida de jugadores se
+extraen del registro del servidor (<code>logs/latest.log</code>) con sus marcas de tiempo.</p>
+<h2 id="es-filtros-de-periodo">Filtros de periodo<a class="anchor" href="#es-filtros-de-periodo" aria-hidden="true">#</a></h2>
+<p>Usa el selector de periodo para limitar las gráficas y las tablas de jugadores:</p>
+<ul>
+<li>Todo</li>
+<li>Últimos 7 días</li>
+<li>Últimos 14 días</li>
+<li>Últimos 30 días</li>
+<li>Últimos 90 días</li>
+<li>Últimos 6 meses</li>
+<li>Último año</li>
+</ul>
+<p>El periodo de las gráficas y el de los jugadores se pueden elegir por separado.</p>
+<h2 id="es-retención">Retención<a class="anchor" href="#es-retención" aria-hidden="true">#</a></h2>
+<p>Dos ajustes controlan cuánto historial se conserva:</p>
+<ul>
+<li><strong>Ajustes → Servidores → Retención de muestras (días)</strong>: muestras de CPU/RAM.
+Por defecto, <strong>30 días</strong>.</li>
+<li><strong>Ajustes → Servidores → Retención de eventos (días)</strong>: eventos y totales de
+jugadores. Por defecto, <strong>730 días</strong>.</li>
+</ul>
+<p>La limpieza se ejecuta automáticamente. Los valores bajos mantienen la base de
+datos pequeña; los altos conservan un historial más largo.</p>
+<h2 id="es-exportar">Exportar<a class="anchor" href="#es-exportar" aria-hidden="true">#</a></h2>
+<p>La pestaña puede exportar los datos como <strong>CSV</strong> o <strong>JSON</strong>:</p>
+<ul>
+<li><strong>CSV</strong> es cómodo para hojas de cálculo.</li>
+<li><strong>JSON</strong> conserva toda la estructura para copias de seguridad o análisis
+posteriores.</li>
+</ul>
+<p>Eliminar un servidor también borra sus estadísticas. Exporta antes si quieres
+conservar el historial.</p>
+<h2 id="es-consejos">Consejos<a class="anchor" href="#es-consejos" aria-hidden="true">#</a></h2>
+<ul>
+<li>Las estadísticas solo existen para el tiempo en que el servidor estuvo
+arrancado <strong>desde la app</strong>. Los servidores arrancados externamente se detectan,
+pero la app no gestiona su consola ni sus registros.</li>
+<li>Un servidor que está parado durante días mostrará huecos en las gráficas; es
+lo esperado.</li>
+<li>Si una gráfica parece vacía, revisa el periodo seleccionado y si el servidor ha
+estado en marcha desde que instalaste la app.</li>
+</ul>
+
+        </article>
         <p class="edit">
-          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Statistics.md">Edit this page on GitHub</a>
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Statistics.md" data-lang-block="en">Edit this page on GitHub</a>
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/es/Statistics.md" data-lang-block="es">Editar esta página en GitHub</a>
         </p>
-        <nav class="pager" aria-label="Documentation pages">
-      <a class="prev" href="backups.html"><span class="lbl">Previous</span>Backups and restores</a>
-      <a class="next" href="notifications.html"><span class="lbl">Next</span>Notifications</a>
+        <nav class="pager" aria-label="Documentation pages" data-aria-en="Documentation pages" data-aria-es="Páginas de documentación">
+      <a class="prev" href="backups.html"><span class="lbl"><span data-lang-block="en">Previous</span><span data-lang-block="es">Anterior</span></span><span data-lang-block="en">Backups and restores</span><span data-lang-block="es">Copias de seguridad</span></a>
+      <a class="next" href="notifications.html"><span class="lbl"><span data-lang-block="en">Next</span><span data-lang-block="es">Siguiente</span></span><span data-lang-block="en">Notifications</span><span data-lang-block="es">Notificaciones</span></a>
     </nav>
       </main>
     </div>
 
     <footer>
       <div class="wrap">
-        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+        <span><span data-lang-block="en">Minecraft Local Server Manager · by hugoaldaa</span><span data-lang-block="es">Minecraft Local Server Manager · por hugoaldaa</span></span
+        ><span><span data-lang-block="en">Independent project, not affiliated with Mojang or Microsoft.</span><span data-lang-block="es">Proyecto independiente, no afiliado a Mojang ni a Microsoft.</span></span>
       </div>
     </footer>
 

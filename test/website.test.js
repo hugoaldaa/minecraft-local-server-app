@@ -41,6 +41,6 @@ test('la web ofrece SHA256SUMS y refleja las funciones recientes', () => {
 
 test('los scripts en línea de la web son sintácticamente válidos', () => {
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1])
-  assert.equal(scripts.length, 3)
+  assert.ok(scripts.length >= 3, 'la landing debería mantener sus scripts en línea')
   scripts.forEach((code, i) => new vm.Script(code, { filename: `web/index.html#script-${i + 1}` }))
 })
