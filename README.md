@@ -5,6 +5,8 @@ Compatible with Vanilla, Paper, Spigot, Bukkit, Fabric and Forge.
 
 User documentation lives in the [wiki](https://github.com/hugoaldaa/minecraft-local-server-app/wiki).
 
+![Minecraft Local Server Manager landing page preview](docs/screenshots/landing-hero.png)
+
 ## Features
 
 - Start/stop the server.
