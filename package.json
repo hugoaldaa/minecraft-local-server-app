@@ -36,6 +36,7 @@
     "upload:release": "node scripts/upload-release-assets.mjs",
     "release": "node scripts/release.mjs",
     "release:notes": "node scripts/release.mjs --backfill",
+    "docs:build": "node scripts/build-docs.mjs",
     "wiki:publish": "node scripts/publish-wiki.mjs"
   },
   "build": {
@@ -126,6 +127,7 @@
     "electron": "^45.4.1",
     "electron-builder": "^26.18.0",
     "eslint": "^9.39.5",
+    "marked": "^15.0.12",
     "prettier": "^3.9.9"
   },
   "overrides": {

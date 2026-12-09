@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 'use strict'
 
-// Publishes docs/wiki/*.md to the GitHub wiki repository.
+// Publishes the deprecation notice in docs/wiki/ to the GitHub wiki.
+//
+// The real documentation lives in docs/guide/ and is published to
+// https://minecraft-local-server-app.vercel.app/docs/ by scripts/build-docs.mjs.
+// The wiki is kept only as a signpost, so this script mirrors docs/wiki/
+// exactly: any page that is not in the source folder is deleted from the wiki.
 //
 // GitHub does not create the hidden <repo>.wiki.git repository until the first
 // page is saved from the browser. If the clone fails with "Repository not
@@ -20,6 +25,13 @@ const WIKI_REPO = 'https://github.com/hugoaldaa/minecraft-local-server-app.wiki.
 
 function git(args, cwd) {
   execFileSync('git', args, { cwd, stdio: 'inherit' })
+}
+
+function clearWiki(workDir) {
+  for (const entry of readdirSync(workDir)) {
+    if (entry === '.git') continue
+    rmSync(join(workDir, entry), { recursive: true, force: true })
+  }
 }
 
 function main() {
@@ -42,6 +54,7 @@ function main() {
       return 1
     }
 
+    clearWiki(workDir)
     for (const file of readdirSync(SOURCE)) {
       cpSync(join(SOURCE, file), join(workDir, file))
     }
@@ -57,7 +70,7 @@ function main() {
       return 0
     }
 
-    git(['commit', '-m', 'Sync wiki from docs/wiki'], workDir)
+    git(['commit', '-m', 'Point the wiki to the documentation site'], workDir)
 
     try {
       git(['push'], workDir)

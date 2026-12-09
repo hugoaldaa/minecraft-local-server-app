@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Troubleshooting · Minecraft Local Server Manager Docs</title>
+    <meta name="description" content="Fix a server that does not start, connection problems, failed backups and email issues." />
+    <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/troubleshooting.html" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#efe8d2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141815" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Troubleshooting · Minecraft Local Server Manager Docs" />
+    <meta property="og:description" content="Fix a server that does not start, connection problems, failed backups and email issues." />
+    <meta property="og:url" content="https://minecraft-local-server-app.vercel.app/docs/troubleshooting.html" />
+    <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/"><i></i>Server Manager</a>
+        <nav aria-label="Main">
+          <a href="/">Home</a>
+          <a class="active" href="/docs/" aria-current="page">Docs</a>
+          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap docs-layout">
+      <aside class="side">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
+        <nav id="docnav" class="docnav" aria-label="Documentation">
+        <p class="navgroup">Get started</p>
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation</a>
+        <a href="quick-start.html">Quick start</a>
+        <p class="navgroup">Using the app</p>
+        <a href="server-management.html">Server management</a>
+        <a href="backups.html">Backups and restores</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="notifications.html">Notifications</a>
+        <p class="navgroup">Reference</p>
+        <a href="settings.html">Settings</a>
+        <a href="updates.html">Updates</a>
+        <a href="privacy-and-data.html">Privacy and data</a>
+        <a href="troubleshooting.html" class="active" aria-current="page">Troubleshooting</a>
+        <p class="navgroup">Project</p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        </nav>
+      </aside>
+
+      <main class="doc">
+        <p class="kicker">Documentation</p>
+        <article class="markdown">
+<h1 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" aria-hidden="true">#</a></h1>
+<h2 id="the-server-does-not-start">The server does not start<a class="anchor" href="#the-server-does-not-start" aria-hidden="true">#</a></h2>
+<p>Check, in this order:</p>
+<ol>
+<li><strong>Java</strong>: the version must match the Minecraft version — Java 8 for 1.16.5
+and older, Java 17 for 1.17–1.20.4, Java 21 for 1.20.5 and newer. Install the
+right JRE and, if needed, set its path in <strong>Configuration → Java path</strong>.</li>
+<li><strong>EULA</strong>: Vanilla and Paper refuse to start until <code>eula.txt</code> exists. Accept
+the prompt on first start, or enable <strong>Settings → Servers → Accept the EULA
+automatically</strong>.</li>
+<li><strong>Port in use</strong>: another server or program already owns the port. Change
+<code>server-port</code> in <strong>Properties</strong> or stop the other process. The app checks
+this before starting and refuses with a clear message.</li>
+<li><strong>Memory</strong>: if the server crashes immediately with an out-of-memory error,
+raise <strong>Max RAM</strong> in <strong>Configuration</strong> (and make sure the machine has enough
+free memory).</li>
+<li><strong>JAR path</strong>: the file may have been moved or deleted. Update it in
+<strong>Configuration</strong>.</li>
+</ol>
+<p>The app writes a plain-language diagnosis for common crashes and tries up to 3
+automatic restarts.</p>
+<h2 id="the-server-card-says-external">The server card says “External”<a class="anchor" href="#the-server-card-says-external" aria-hidden="true">#</a></h2>
+<p>The JAR was started outside the app, so the app can see the process but cannot
+attach to its console. Stop it from its terminal, then start it from the app.</p>
+<h2 id="the-console-does-not-show-anything">The console does not show anything<a class="anchor" href="#the-console-does-not-show-anything" aria-hidden="true">#</a></h2>
+<ul>
+<li>Make sure the server is <strong>Online</strong>, not still starting.</li>
+<li>If it is <strong>External</strong>, the console is intentionally disconnected.</li>
+<li>Some servers take a while to print the first lines; watch the <strong>Console</strong> tab.</li>
+</ul>
+<h2 id="the-first-start-asks-about-the-eula-every-time">The first start asks about the EULA every time<a class="anchor" href="#the-first-start-asks-about-the-eula-every-time" aria-hidden="true">#</a></h2>
+<p>Accept it once, or enable <strong>Settings → Servers → Accept the EULA automatically</strong>.
+If the server folder is read-only, the app cannot create <code>eula.txt</code>.</p>
+<h2 id="players-cannot-connect">Players cannot connect<a class="anchor" href="#players-cannot-connect" aria-hidden="true">#</a></h2>
+<ul>
+<li>Use <code>localhost</code> or <code>127.0.0.1</code> on the same machine.</li>
+<li>On a LAN, use the host&#39;s local IP and allow the port in the firewall.</li>
+<li>Check <code>server-port</code>, <code>online-mode</code> and <code>white-list</code> in <strong>Properties</strong>.</li>
+<li>A whitelist that is enabled but empty blocks everyone.</li>
+</ul>
+<h2 id="a-backup-restore-failed">A backup restore failed<a class="anchor" href="#a-backup-restore-failed" aria-hidden="true">#</a></h2>
+<ul>
+<li>Stop the server first: restore overwrites the current files.</li>
+<li>The app rejects archives with unsafe paths (zip-slip) and keeps the current
+files if extraction fails.</li>
+<li>If the ZIP is corrupt, try another backup. Backups live in the folder shown in
+<strong>Backups</strong> / <strong>Settings → Backups</strong>.</li>
+</ul>
+<h2 id="desktop-notifications-do-not-appear">Desktop notifications do not appear<a class="anchor" href="#desktop-notifications-do-not-appear" aria-hidden="true">#</a></h2>
+<ul>
+<li>Check the global switches in <strong>Settings → General → Notifications</strong>.</li>
+<li>Check your OS notification settings and do-not-disturb mode.</li>
+<li>On Linux, the desktop environment needs a notification daemon (the <code>.deb</code>
+depends on <code>libnotify4</code>).</li>
+</ul>
+<h2 id="the-email-test-fails">The email test fails<a class="anchor" href="#the-email-test-fails" aria-hidden="true">#</a></h2>
+<ul>
+<li>Verify the SMTP host and port: usually <code>587</code> with STARTTLS or <code>465</code> with
+SSL/TLS.</li>
+<li>Enable <strong>Secure SSL/TLS</strong> for <code>465</code>, disable it for <code>587</code>.</li>
+<li>Many providers require an <strong>app-specific password</strong>.</li>
+<li>Some networks and providers block SMTP; try another network.</li>
+</ul>
+<h2 id="updates">Updates<a class="anchor" href="#updates" aria-hidden="true">#</a></h2>
+<ul>
+<li>“Automatic checks only work in the installed app”: run the packaged build, not
+<code>npm start</code>.</li>
+<li>The <code>.deb</code> does not self-update; use your package manager.</li>
+<li>You can always install the latest release manually from the
+<a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest">releases page</a>.</li>
+<li>The Windows installer is not code-signed yet; verify the SHA-256 hash before
+running it.</li>
+</ul>
+<h2 id="where-are-the-logs">Where are the logs?<a class="anchor" href="#where-are-the-logs" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Console</strong> tab: live server output.</li>
+<li><strong>Settings → Information → Errors</strong>: the app&#39;s recent crash reports.</li>
+<li>The server folder: <code>logs/latest.log</code> is the Minecraft server log.</li>
+<li>App data folder:<ul>
+<li>Windows: <code>%APPDATA%\minecraft-local-server-app</code></li>
+<li>Linux: <code>~/.config/minecraft-local-server-app</code></li>
+</ul>
+</li>
+</ul>
+<h2 id="reset-the-app-without-losing-servers">Reset the app without losing servers<a class="anchor" href="#reset-the-app-without-losing-servers" aria-hidden="true">#</a></h2>
+<p>Use <strong>Settings → Privacy &amp; data → Export all data</strong> first. To start from a clean
+database, close the app and rename <code>app.db</code> (and its <code>-wal</code>/<code>-shm</code> files) in the
+app-data folder. The app will create a new one on next launch. Your server
+folders and backups are not touched, but the app will no longer list them until
+you add them again.</p>
+<h2 id="still-stuck">Still stuck?<a class="anchor" href="#still-stuck" aria-hidden="true">#</a></h2>
+<p>Open an issue at
+<a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">https://github.com/hugoaldaa/minecraft-local-server-app/issues</a> with:</p>
+<ul>
+<li>App version (<strong>Settings → Information</strong>).</li>
+<li>OS and version, and the Java version.</li>
+<li>Steps to reproduce, expected result and actual result.</li>
+<li>Relevant console output or error text, <strong>with personal data removed</strong>.</li>
+</ul>
+<p>For security problems, follow the
+<a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">security policy</a>
+instead of opening a public issue.</p>
+
+        </article>
+        <p class="edit">
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Troubleshooting.md">Edit this page on GitHub</a>
+        </p>
+        <nav class="pager" aria-label="Documentation pages">
+      <a class="prev" href="privacy-and-data.html"><span class="lbl">Previous</span>Privacy and data</a>
+      <span></span>
+    </nav>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+      </div>
+    </footer>
+
+    <script src="/docs/docs.js"></script>
+  </body>
+</html>

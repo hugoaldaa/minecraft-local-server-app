@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Notifications · Minecraft Local Server Manager Docs</title>
+    <meta name="description" content="Desktop and email notifications for servers, players and backups." />
+    <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/notifications.html" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#efe8d2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141815" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Notifications · Minecraft Local Server Manager Docs" />
+    <meta property="og:description" content="Desktop and email notifications for servers, players and backups." />
+    <meta property="og:url" content="https://minecraft-local-server-app.vercel.app/docs/notifications.html" />
+    <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/"><i></i>Server Manager</a>
+        <nav aria-label="Main">
+          <a href="/">Home</a>
+          <a class="active" href="/docs/" aria-current="page">Docs</a>
+          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap docs-layout">
+      <aside class="side">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
+        <nav id="docnav" class="docnav" aria-label="Documentation">
+        <p class="navgroup">Get started</p>
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation</a>
+        <a href="quick-start.html">Quick start</a>
+        <p class="navgroup">Using the app</p>
+        <a href="server-management.html">Server management</a>
+        <a href="backups.html">Backups and restores</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="notifications.html" class="active" aria-current="page">Notifications</a>
+        <p class="navgroup">Reference</p>
+        <a href="settings.html">Settings</a>
+        <a href="updates.html">Updates</a>
+        <a href="privacy-and-data.html">Privacy and data</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <p class="navgroup">Project</p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        </nav>
+      </aside>
+
+      <main class="doc">
+        <p class="kicker">Documentation</p>
+        <article class="markdown">
+<h1 id="notifications">Notifications<a class="anchor" href="#notifications" aria-hidden="true">#</a></h1>
+<p>The app can notify you on the desktop and by email about what happens to your
+servers.</p>
+<h2 id="desktop-notifications">Desktop notifications<a class="anchor" href="#desktop-notifications" aria-hidden="true">#</a></h2>
+<p>Global switches live in <strong>Settings → General → Notifications</strong>:</p>
+<ul>
+<li><strong>Servers</strong>: started, stopped, crashed or restarted.</li>
+<li><strong>Players</strong>: a player joins or leaves.</li>
+<li><strong>Backups</strong>: a backup is created.</li>
+</ul>
+<p>Each server also has a <strong>Notifications</strong> tab with its recent history. You can
+clear that history without affecting the global settings.</p>
+<p>On Linux, desktop notifications need a notification daemon. The <code>.deb</code> package
+declares <code>libnotify4</code>; most desktop environments already provide one.</p>
+<h2 id="email-notifications">Email notifications<a class="anchor" href="#email-notifications" aria-hidden="true">#</a></h2>
+<p>Email is configured in <strong>Settings → General → Notifications → Email
+notifications</strong>.</p>
+<ol>
+<li>Enable <strong>Send by email</strong>.</li>
+<li>Fill in the SMTP settings:<ul>
+<li><strong>SMTP server</strong> and <strong>SMTP port</strong>. Common values are <code>587</code> with STARTTLS
+or <code>465</code> with SSL/TLS.</li>
+<li><strong>Secure SSL/TLS</strong>: enable for port <code>465</code>, disable for <code>587</code>.</li>
+<li><strong>SMTP user</strong> and <strong>SMTP password</strong>. Many providers require an
+<strong>app-specific password</strong> instead of your normal account password.</li>
+<li><strong>From</strong> and <strong>To</strong>. Separate multiple recipients with commas.</li>
+</ul>
+</li>
+<li>Choose which events are emailed: servers, players and/or backups.</li>
+<li>Press <strong>Save settings</strong>.</li>
+<li>Press <strong>Send test</strong> to verify the configuration.</li>
+</ol>
+<p>If the test fails, check the host, port, TLS option and credentials. Some
+providers block SMTP from unknown apps or require an app password.</p>
+<h3 id="security-note">Security note<a class="anchor" href="#security-note" aria-hidden="true">#</a></h3>
+<p>The SMTP password is stored in your local <code>app.db</code>, next to the rest of the app
+data. It is not uploaded anywhere. Treat a copy of that file as sensitive, and
+use an app-specific password you can revoke.</p>
+<p>Exports created from <strong>Settings → Privacy &amp; data → Export all data</strong> redact
+secrets such as the SMTP password by default. Including them requires an
+explicit confirmation.</p>
+<h2 id="events-you-will-see">Events you will see<a class="anchor" href="#events-you-will-see" aria-hidden="true">#</a></h2>
+<ul>
+<li>Server started, stopped, crashed or restarted.</li>
+<li>A player joined or left (if enabled).</li>
+<li>A backup was created.</li>
+<li>Dead-hours start and end (shown in the server history).</li>
+</ul>
+
+        </article>
+        <p class="edit">
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Notifications.md">Edit this page on GitHub</a>
+        </p>
+        <nav class="pager" aria-label="Documentation pages">
+      <a class="prev" href="statistics.html"><span class="lbl">Previous</span>Statistics</a>
+      <a class="next" href="settings.html"><span class="lbl">Next</span>Settings</a>
+    </nav>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+      </div>
+    </footer>
+
+    <script src="/docs/docs.js"></script>
+  </body>
+</html>

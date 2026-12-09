@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Home · Minecraft Local Server Manager Docs</title>
+    <meta name="description" content="User guide for Minecraft Local Server Manager: install the app, create a server, back up worlds and fix common problems." />
+    <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#efe8d2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141815" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Home · Minecraft Local Server Manager Docs" />
+    <meta property="og:description" content="User guide for Minecraft Local Server Manager: install the app, create a server, back up worlds and fix common problems." />
+    <meta property="og:url" content="https://minecraft-local-server-app.vercel.app/docs/" />
+    <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/"><i></i>Server Manager</a>
+        <nav aria-label="Main">
+          <a href="/">Home</a>
+          <a class="active" href="/docs/" aria-current="page">Docs</a>
+          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap docs-layout">
+      <aside class="side">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
+        <nav id="docnav" class="docnav" aria-label="Documentation">
+        <p class="navgroup">Get started</p>
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="installation.html">Installation</a>
+        <a href="quick-start.html">Quick start</a>
+        <p class="navgroup">Using the app</p>
+        <a href="server-management.html">Server management</a>
+        <a href="backups.html">Backups and restores</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="notifications.html">Notifications</a>
+        <p class="navgroup">Reference</p>
+        <a href="settings.html">Settings</a>
+        <a href="updates.html">Updates</a>
+        <a href="privacy-and-data.html">Privacy and data</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <p class="navgroup">Project</p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        </nav>
+      </aside>
+
+      <main class="doc">
+        <p class="kicker">Documentation</p>
+        <article class="markdown">
+<h1 id="minecraft-local-server-manager">Minecraft Local Server Manager<a class="anchor" href="#minecraft-local-server-manager" aria-hidden="true">#</a></h1>
+<p>A desktop app to create, run and manage local Minecraft servers on Windows and
+Linux. It works with <strong>Vanilla, Paper, Spigot, Bukkit, Fabric and Forge</strong>, and
+keeps servers, backups, console and statistics on your own machine.</p>
+<p><a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest">Download the latest release</a></p>
+<h2 id="what-it-does">What it does<a class="anchor" href="#what-it-does" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Start and stop servers</strong> with a live console and command history.</li>
+<li><strong>Install servers without leaving the app</strong>: Vanilla, Paper, Fabric and Forge,
+with progress, cancel and SHA-256 verification when available.</li>
+<li><strong>Manage players and lists</strong>: kick, ban, op, gamemode, whitelist, banlist and
+ops, plus a <code>server.properties</code> editor.</li>
+<li><strong>Back up worlds</strong> manually or on a schedule, with retention, compression and
+safe restore.</li>
+<li><strong>Schedule restarts and dead hours</strong> to free memory or shut the server down
+when nobody plays.</li>
+<li><strong>Track statistics per server</strong>: CPU/RAM, uptime, players per day, busiest
+moments and time played, with CSV/JSON export.</li>
+<li><strong>Get notified</strong> on the desktop or by email when a server starts, stops,
+crashes or creates a backup.</li>
+<li><strong>Diagnose failures</strong> in plain language: Java version, port in use, memory and
+EULA problems, with automatic restart after a crash.</li>
+</ul>
+<h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-hidden="true">#</a></h2>
+<ul>
+<li>A 64-bit Windows 10+ or Linux distribution.</li>
+<li>Java (JRE) installed: Java 8 for Minecraft 1.16.5 and older, Java 17 for
+1.17–1.20.4 and Java 21 for 1.20.5 and newer.</li>
+<li>The app does <strong>not</strong> need Node.js or npm to run; those are only required to
+build it from source.</li>
+</ul>
+<h2 id="start-here">Start here<a class="anchor" href="#start-here" aria-hidden="true">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Install the app</td>
+<td><a href="installation.html">Installation</a></td>
+</tr>
+<tr>
+<td>Create my first server</td>
+<td><a href="quick-start.html">Quick start</a></td>
+</tr>
+<tr>
+<td>Manage an existing server</td>
+<td><a href="server-management.html">Server management</a></td>
+</tr>
+<tr>
+<td>Protect my world</td>
+<td><a href="backups.html">Backups and restores</a></td>
+</tr>
+<tr>
+<td>See what happened on my server</td>
+<td><a href="statistics.html">Statistics</a></td>
+</tr>
+<tr>
+<td>Receive alerts</td>
+<td><a href="notifications.html">Notifications</a></td>
+</tr>
+<tr>
+<td>Change app preferences</td>
+<td><a href="settings.html">Settings</a></td>
+</tr>
+<tr>
+<td>Update the app</td>
+<td><a href="updates.html">Updates</a></td>
+</tr>
+<tr>
+<td>Know what data leaves my PC</td>
+<td><a href="privacy-and-data.html">Privacy and data</a></td>
+</tr>
+<tr>
+<td>Fix a problem</td>
+<td><a href="troubleshooting.html">Troubleshooting</a></td>
+</tr>
+</tbody></table>
+<h2 id="project-links">Project links<a class="anchor" href="#project-links" aria-hidden="true">#</a></h2>
+<ul>
+<li><a href="https://github.com/hugoaldaa/minecraft-local-server-app">Source code</a></li>
+<li><a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases and changelog</a></li>
+<li><a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report a bug or request a feature</a></li>
+<li><a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing guide</a></li>
+<li><a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a></li>
+<li><a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a></li>
+</ul>
+
+        </article>
+        <p class="edit">
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Home.md">Edit this page on GitHub</a>
+        </p>
+        <nav class="pager" aria-label="Documentation pages">
+      <span></span>
+      <a class="next" href="installation.html"><span class="lbl">Next</span>Installation</a>
+    </nav>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+      </div>
+    </footer>
+
+    <script src="/docs/docs.js"></script>
+  </body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Server management · Minecraft Local Server Manager Docs</title>
+    <meta name="description" content="Console, players, lists, server.properties, scheduled restarts and dead hours." />
+    <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/server-management.html" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#efe8d2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141815" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Server management · Minecraft Local Server Manager Docs" />
+    <meta property="og:description" content="Console, players, lists, server.properties, scheduled restarts and dead hours." />
+    <meta property="og:url" content="https://minecraft-local-server-app.vercel.app/docs/server-management.html" />
+    <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/"><i></i>Server Manager</a>
+        <nav aria-label="Main">
+          <a href="/">Home</a>
+          <a class="active" href="/docs/" aria-current="page">Docs</a>
+          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap docs-layout">
+      <aside class="side">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
+        <nav id="docnav" class="docnav" aria-label="Documentation">
+        <p class="navgroup">Get started</p>
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation</a>
+        <a href="quick-start.html">Quick start</a>
+        <p class="navgroup">Using the app</p>
+        <a href="server-management.html" class="active" aria-current="page">Server management</a>
+        <a href="backups.html">Backups and restores</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="notifications.html">Notifications</a>
+        <p class="navgroup">Reference</p>
+        <a href="settings.html">Settings</a>
+        <a href="updates.html">Updates</a>
+        <a href="privacy-and-data.html">Privacy and data</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <p class="navgroup">Project</p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        </nav>
+      </aside>
+
+      <main class="doc">
+        <p class="kicker">Documentation</p>
+        <article class="markdown">
+<h1 id="server-management">Server management<a class="anchor" href="#server-management" aria-hidden="true">#</a></h1>
+<p>Open a server from <strong>My servers</strong> to reach its tabs: Console, Players, Lists,
+Statistics, Backups, Notifications, Dead hours, Properties and Configuration.</p>
+<h2 id="console">Console<a class="anchor" href="#console" aria-hidden="true">#</a></h2>
+<ul>
+<li>Shows the live server output and lets you type Minecraft commands.</li>
+<li>Keeps a command history you can recall.</li>
+<li>Starting and stopping a server is also logged here.</li>
+<li>If a server was started <strong>outside the app</strong>, the card shows <strong>External</strong> and
+the console is not connected. Stop it from its terminal or restart it from the
+app to manage it again.</li>
+</ul>
+<h2 id="players">Players<a class="anchor" href="#players" aria-hidden="true">#</a></h2>
+<p>The <strong>Players</strong> tab lists connected players and quick actions such as <strong>kick</strong>,
+<strong>ban</strong>, <strong>op</strong> and <strong>gamemode</strong>. Actions are sent through the server console, so
+the server must be running.</p>
+<h2 id="lists">Lists<a class="anchor" href="#lists" aria-hidden="true">#</a></h2>
+<p>The <strong>Lists</strong> tab edits the whitelist, banlist and ops list.</p>
+<ul>
+<li>When the server is <strong>running</strong>, changes go through console commands so
+Vanilla resolves UUIDs and persists them itself.</li>
+<li>When the server is <strong>stopped</strong>, the app edits the list files directly and
+completes offline UUIDs when needed.</li>
+<li>Entries are identified by name/UUID, not by their position in the list.</li>
+</ul>
+<h2 id="properties">Properties<a class="anchor" href="#properties" aria-hidden="true">#</a></h2>
+<p><strong>Properties</strong> edits <code>server.properties</code> with a form. The app preserves
+comments, key order and unknown keys, and only replaces the values you change.
+Restart the server to apply changes.</p>
+<p>Some useful properties:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>server-port</code></td>
+<td>Port the server listens on (default <code>25565</code>).</td>
+</tr>
+<tr>
+<td><code>motd</code></td>
+<td>Message shown in the multiplayer list.</td>
+</tr>
+<tr>
+<td><code>max-players</code></td>
+<td>Maximum number of players.</td>
+</tr>
+<tr>
+<td><code>online-mode</code></td>
+<td>Verify accounts with Mojang. Keep it <code>true</code> unless you know why.</td>
+</tr>
+<tr>
+<td><code>view-distance</code></td>
+<td>Chunk distance sent to clients; affects CPU and RAM.</td>
+</tr>
+<tr>
+<td><code>difficulty</code></td>
+<td><code>peaceful</code>, <code>easy</code>, <code>normal</code> or <code>hard</code>.</td>
+</tr>
+</tbody></table>
+<h2 id="configuration">Configuration<a class="anchor" href="#configuration" aria-hidden="true">#</a></h2>
+<p><strong>Configuration</strong> changes the server itself:</p>
+<ul>
+<li>Name, JAR file and Java path.</li>
+<li>Minimum and maximum RAM.</li>
+<li>Additional JVM arguments.</li>
+<li><strong>Delete server</strong>: removes it from the app only. <strong>The server files are not
+deleted.</strong> Delete the folder yourself if you want to reclaim the space.</li>
+</ul>
+<p>Stop the server before deleting it from the app.</p>
+<h2 id="scheduled-restarts">Scheduled restarts<a class="anchor" href="#scheduled-restarts" aria-hidden="true">#</a></h2>
+<p>Scheduled restarts live in the <strong>Backups</strong> tab and are per server.</p>
+<ul>
+<li>Enable <strong>Restart automatically</strong>.</li>
+<li>Choose every <strong>6 hours</strong>, <strong>12 hours</strong> or <strong>once a day</strong>, with a time for the
+daily option.</li>
+<li>Configure chat warnings in <strong>Warning minutes</strong> (default <code>5, 1</code>, up to 6
+values between 1 and 120). Warnings are sent to the server chat before the
+maintenance.</li>
+</ul>
+<p>If a backup and a restart are due at the same time, the app stops the server,
+creates the backup with the server offline and starts it again. This is the
+safest order for your world.</p>
+<h2 id="dead-hours">Dead hours<a class="anchor" href="#dead-hours" aria-hidden="true">#</a></h2>
+<p><strong>Dead hours</strong> defines time windows when the server should be off (for example
+<code>02:00</code>–<code>08:00</code>).</p>
+<ul>
+<li>Add up to <strong>8 windows</strong> per server.</li>
+<li>The server shuts down at the start of each window and starts again when it
+ends.</li>
+<li>If players are connected when a window starts, the server <strong>waits until the
+last player disconnects</strong> and then shuts down.</li>
+<li>The tab shows the next window and whether it is in progress or waiting for
+players.</li>
+</ul>
+<p>The server still needs to be running for dead hours to apply; the app does not
+start a server just to shut it down.</p>
+<h2 id="port-checks-and-crash-diagnosis">Port checks and crash diagnosis<a class="anchor" href="#port-checks-and-crash-diagnosis" aria-hidden="true">#</a></h2>
+<ul>
+<li>Before starting, the app checks whether the configured port is already in
+use and refuses to start if another process owns it.</li>
+<li>If a server crashes, the app tries to restart it up to <strong>3 times</strong> and gives a
+plain-language diagnosis of common causes: wrong Java version, port in use,
+not enough memory or a missing EULA acceptance.</li>
+<li>Crash details and recent errors are kept locally and visible in <strong>Settings →
+Information → Errors</strong>.</li>
+</ul>
+<h2 id="closing-the-app">Closing the app<a class="anchor" href="#closing-the-app" aria-hidden="true">#</a></h2>
+<p>If servers are running, closing the app asks for confirmation and stops them
+first so the worlds are saved cleanly. If <strong>Close instead of minimizing</strong> is
+enabled in <strong>Settings → General</strong>, the ✕ button hides the app to the system tray
+instead; use <strong>Quit</strong> from the tray menu to exit.</p>
+
+        </article>
+        <p class="edit">
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Server-Management.md">Edit this page on GitHub</a>
+        </p>
+        <nav class="pager" aria-label="Documentation pages">
+      <a class="prev" href="quick-start.html"><span class="lbl">Previous</span>Quick start</a>
+      <a class="next" href="backups.html"><span class="lbl">Next</span>Backups and restores</a>
+    </nav>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+      </div>
+    </footer>
+
+    <script src="/docs/docs.js"></script>
+  </body>
+</html>

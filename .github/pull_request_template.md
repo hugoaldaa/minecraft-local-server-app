@@ -6,14 +6,14 @@
 
 - [ ] Bug fix
 - [ ] New feature
-- [ ] Docs / wiki
+- [ ] Docs
 - [ ] Refactor / cleanup
 - [ ] Release / CI
 
 ## Checklist
 
 - [ ] I tested the change locally.
-- [ ] I updated docs/wiki/README when needed.
+- [ ] I updated `docs/guide/`, ran `npm run docs:build` and committed the result when needed.
 - [ ] `npm run lint` passes.
 - [ ] `npm test` passes (when relevant).
 

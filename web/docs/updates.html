@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Updates · Minecraft Local Server Manager Docs</title>
+    <meta name="description" content="How update checks work and how to install a new version on Windows, AppImage and .deb." />
+    <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/updates.html" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#efe8d2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141815" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Updates · Minecraft Local Server Manager Docs" />
+    <meta property="og:description" content="How update checks work and how to install a new version on Windows, AppImage and .deb." />
+    <meta property="og:url" content="https://minecraft-local-server-app.vercel.app/docs/updates.html" />
+    <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/"><i></i>Server Manager</a>
+        <nav aria-label="Main">
+          <a href="/">Home</a>
+          <a class="active" href="/docs/" aria-current="page">Docs</a>
+          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap docs-layout">
+      <aside class="side">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
+        <nav id="docnav" class="docnav" aria-label="Documentation">
+        <p class="navgroup">Get started</p>
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation</a>
+        <a href="quick-start.html">Quick start</a>
+        <p class="navgroup">Using the app</p>
+        <a href="server-management.html">Server management</a>
+        <a href="backups.html">Backups and restores</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="notifications.html">Notifications</a>
+        <p class="navgroup">Reference</p>
+        <a href="settings.html">Settings</a>
+        <a href="updates.html" class="active" aria-current="page">Updates</a>
+        <a href="privacy-and-data.html">Privacy and data</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <p class="navgroup">Project</p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        </nav>
+      </aside>
+
+      <main class="doc">
+        <p class="kicker">Documentation</p>
+        <article class="markdown">
+<h1 id="updates">Updates<a class="anchor" href="#updates" aria-hidden="true">#</a></h1>
+<h2 id="automatic-checks">Automatic checks<a class="anchor" href="#automatic-checks" aria-hidden="true">#</a></h2>
+<p>Packaged builds check for updates shortly after launch and then every <strong>4
+hours</strong>. When a new version exists, a download icon appears in the title bar and
+<strong>Settings → Updates</strong> shows the new version and its release notes.</p>
+<p>The app <strong>does not download or install anything by itself</strong>. You decide when.</p>
+<h2 id="install-an-update">Install an update<a class="anchor" href="#install-an-update" aria-hidden="true">#</a></h2>
+<ol>
+<li>Open <strong>Settings → Updates</strong> (or click the download icon).</li>
+<li>Press <strong>Download</strong> and wait for the progress bar.</li>
+<li>Press <strong>Install and restart</strong> to apply it.</li>
+</ol>
+<p>The app closes, installs the new version and starts again.</p>
+<h2 id="which-builds-can-self-update">Which builds can self-update?<a class="anchor" href="#which-builds-can-self-update" aria-hidden="true">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>In-app updates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows installer (<code>.exe</code>)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Linux AppImage</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Debian / Ubuntu <code>.deb</code></td>
+<td>No: update with <code>sudo apt update &amp;&amp; sudo apt upgrade</code></td>
+</tr>
+<tr>
+<td>Development build (<code>npm start</code>)</td>
+<td>No: the check reports “only works in the installed app”</td>
+</tr>
+</tbody></table>
+<h2 id="manual-installation">Manual installation<a class="anchor" href="#manual-installation" aria-hidden="true">#</a></h2>
+<p>Download the newest installer from the
+<a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest">releases page</a>
+and install it over the current version. Your servers, settings and statistics
+stay in the app-data folder.</p>
+<h2 id="verifying-an-update">Verifying an update<a class="anchor" href="#verifying-an-update" aria-hidden="true">#</a></h2>
+<p>Every release publishes <code>SHA256SUMS</code> with the hashes of the installers. Verify
+the file before running it, especially while the Windows build is not
+code-signed:</p>
+<pre><code class="language-bash">sha256sum -c SHA256SUMS --ignore-missing
+</code></pre>
+<pre><code class="language-powershell">Get-FileHash .\Minecraft-Local-Server-Manager.exe -Algorithm SHA256
+</code></pre>
+<p>See <a href="installation.html#verifying-the-download">Installation → Verifying the download</a>
+for the full procedure.</p>
+<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>“Not checked yet”</strong>: press <strong>Check for updates</strong>. Some builds only check
+automatically when packaged.</li>
+<li><strong>Check fails</strong>: verify your internet connection and try again. A failed
+automatic check is silent by design; a manual one shows an error.</li>
+<li><strong>Download fails</strong>: retry the download. You can always install the release
+manually from the releases page.</li>
+<li><strong>Windows SmartScreen warning</strong>: the installer is not code-signed yet. Verify
+the SHA-256 hash before running it.</li>
+</ul>
+
+        </article>
+        <p class="edit">
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Updates.md">Edit this page on GitHub</a>
+        </p>
+        <nav class="pager" aria-label="Documentation pages">
+      <a class="prev" href="settings.html"><span class="lbl">Previous</span>Settings</a>
+      <a class="next" href="privacy-and-data.html"><span class="lbl">Next</span>Privacy and data</a>
+    </nav>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+      </div>
+    </footer>
+
+    <script src="/docs/docs.js"></script>
+  </body>
+</html>

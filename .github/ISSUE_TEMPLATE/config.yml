@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/hugoaldaa/minecraft-local-server-app/security/advisories/new
     about: Report security issues privately (do not open a public issue).
   - name: Questions / documentation
-    url: https://github.com/hugoaldaa/minecraft-local-server-app/wiki
-    about: Check the wiki before opening an issue.
+    url: https://minecraft-local-server-app.vercel.app/docs/
+    about: Read the user guide before opening an issue.

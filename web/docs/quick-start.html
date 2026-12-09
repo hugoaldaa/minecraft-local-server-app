@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Quick start · Minecraft Local Server Manager Docs</title>
+    <meta name="description" content="Create your first local Minecraft server with Minecraft Local Server Manager in a few minutes." />
+    <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/quick-start.html" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#efe8d2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141815" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Quick start · Minecraft Local Server Manager Docs" />
+    <meta property="og:description" content="Create your first local Minecraft server with Minecraft Local Server Manager in a few minutes." />
+    <meta property="og:url" content="https://minecraft-local-server-app.vercel.app/docs/quick-start.html" />
+    <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/"><i></i>Server Manager</a>
+        <nav aria-label="Main">
+          <a href="/">Home</a>
+          <a class="active" href="/docs/" aria-current="page">Docs</a>
+          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap docs-layout">
+      <aside class="side">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
+        <nav id="docnav" class="docnav" aria-label="Documentation">
+        <p class="navgroup">Get started</p>
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation</a>
+        <a href="quick-start.html" class="active" aria-current="page">Quick start</a>
+        <p class="navgroup">Using the app</p>
+        <a href="server-management.html">Server management</a>
+        <a href="backups.html">Backups and restores</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="notifications.html">Notifications</a>
+        <p class="navgroup">Reference</p>
+        <a href="settings.html">Settings</a>
+        <a href="updates.html">Updates</a>
+        <a href="privacy-and-data.html">Privacy and data</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <p class="navgroup">Project</p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        </nav>
+      </aside>
+
+      <main class="doc">
+        <p class="kicker">Documentation</p>
+        <article class="markdown">
+<h1 id="quick-start">Quick start<a class="anchor" href="#quick-start" aria-hidden="true">#</a></h1>
+<p>This page creates your first server from scratch in a few minutes.</p>
+<h2 id="1-install-java">1. Install Java<a class="anchor" href="#1-install-java" aria-hidden="true">#</a></h2>
+<p>Install a JRE compatible with the Minecraft version you want to play:</p>
+<ul>
+<li>Java 8 for 1.16.5 and older.</li>
+<li>Java 17 for 1.17–1.20.4.</li>
+<li>Java 21 for 1.20.5 and newer.</li>
+</ul>
+<p>The app detects the Java version and warns you before installing a server if
+the selected version needs a newer Java.</p>
+<h2 id="2-add-a-server">2. Add a server<a class="anchor" href="#2-add-a-server" aria-hidden="true">#</a></h2>
+<ol>
+<li>Open the app and press <strong>+ Add server</strong>.</li>
+<li>Choose <strong>Download server</strong> to let the app install it for you, or <strong>I already
+have the .jar</strong> to use an existing file.</li>
+</ol>
+<h2 id="3-download-a-server-recommended">3. Download a server (recommended)<a class="anchor" href="#3-download-a-server-recommended" aria-hidden="true">#</a></h2>
+<p>In the <strong>Download server</strong> tab:</p>
+<ol>
+<li>Pick a <strong>variant</strong>: Vanilla, Paper, Fabric or Forge.</li>
+<li>Pick a <strong>version</strong> from the list.</li>
+<li>Choose the <strong>install folder</strong>. The app shows the exact path it will create.</li>
+<li>Press <strong>Download and install</strong>.</li>
+</ol>
+<p>Downloads show progress and can be cancelled. Paper builds are verified with
+SHA-256 when PaperMC publishes a checksum. Forge 1.17 and newer runs the
+official installer and then starts the server through its generated args files.</p>
+<blockquote>
+<p><strong>Java warning:</strong> if the selected version needs a newer Java than the one
+detected, the dialog shows a warning such as “This version needs Java 21 or
+newer (you have 17)”. Install the newer Java before starting the server.</p>
+</blockquote>
+<h2 id="4-finish-the-server-configuration">4. Finish the server configuration<a class="anchor" href="#4-finish-the-server-configuration" aria-hidden="true">#</a></h2>
+<p>Fill in:</p>
+<ul>
+<li><strong>Name</strong>: how the server appears in the app.</li>
+<li><strong>Min RAM / Max RAM</strong> in MB. A common starting point is 1024–4096 MB.</li>
+<li><strong>Java path</strong> (optional): leave empty to use the default.</li>
+<li><strong>Additional JVM arguments</strong> (optional).</li>
+</ul>
+<p>Press <strong>Save settings</strong>. The server appears in <strong>My servers</strong>.</p>
+<h2 id="5-start-it">5. Start it<a class="anchor" href="#5-start-it" aria-hidden="true">#</a></h2>
+<ol>
+<li>Press <strong>Start</strong> on the server card.</li>
+<li>The first start of a Vanilla/Paper server asks you to accept the Minecraft
+EULA. Accepting creates <code>eula.txt</code> in the server folder. You can make this
+automatic in <strong>Settings → Servers → Accept the EULA automatically</strong>.</li>
+<li>Watch startup in the <strong>Console</strong> tab. When the server is ready, it shows
+<strong>Online</strong> and the console prints the usual “Done” line.</li>
+</ol>
+<h2 id="6-join-the-server">6. Join the server<a class="anchor" href="#6-join-the-server" aria-hidden="true">#</a></h2>
+<p>Connect from Minecraft using <code>localhost</code> (or <code>127.0.0.1</code>) as the server
+address. The default port is <code>25565</code> unless you changed <code>server-port</code> in
+<code>server.properties</code>.</p>
+<p>If you want friends on your network to join, allow the port in your firewall
+and give them your local IP address. The app checks whether the port is already
+in use before starting a server.</p>
+<h2 id="7-stop-it-safely">7. Stop it safely<a class="anchor" href="#7-stop-it-safely" aria-hidden="true">#</a></h2>
+<p>Press <strong>Stop</strong> and wait for the server to shut down. The app asks before
+closing if servers are still running, and stops them first.</p>
+<h2 id="next-steps">Next steps<a class="anchor" href="#next-steps" aria-hidden="true">#</a></h2>
+<ul>
+<li>Configure automatic backups: <a href="backups.html">Backups and restores</a>.</li>
+<li>Learn the console, players and lists: <a href="server-management.html">Server management</a>.</li>
+<li>Schedule restarts or dead hours: <a href="server-management.html#scheduled-restarts">Server management</a>
+and <a href="server-management.html#dead-hours">Server management</a>.</li>
+<li>Protect your data: <a href="privacy-and-data.html">Privacy and data</a>.</li>
+</ul>
+
+        </article>
+        <p class="edit">
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Quick-Start.md">Edit this page on GitHub</a>
+        </p>
+        <nav class="pager" aria-label="Documentation pages">
+      <a class="prev" href="installation.html"><span class="lbl">Previous</span>Installation</a>
+      <a class="next" href="server-management.html"><span class="lbl">Next</span>Server management</a>
+    </nav>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+      </div>
+    </footer>
+
+    <script src="/docs/docs.js"></script>
+  </body>
+</html>

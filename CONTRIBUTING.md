@@ -51,17 +51,23 @@ To check packaging changes, `npm run build` produces the Windows installer
 locally; the Linux targets need Linux tooling and are built by CI. Releases
 are cut with `npm run release` — see [RELEASE_GUIDE.md](RELEASE_GUIDE.md).
 
-## User documentation (wiki)
+## User documentation
 
-The user guide is published to the GitHub wiki. Its source of truth is
-`docs/wiki/` in this repository:
+The user guide is published at
+<https://minecraft-local-server-app.vercel.app/docs/>. Its source of truth is
+`docs/guide/` in this repository:
 
 ```bash
-npm run wiki:publish   # copies docs/wiki/*.md to the GitHub wiki and pushes
+npm run docs:build   # regenerates web/docs/ from docs/guide/*.md
 ```
 
-The first time, GitHub requires you to create the wiki home page from the
-browser; after that the script can publish every change.
+`web/docs/` is committed because Vercel deploys the `web/` folder as a static
+site. Edit the Markdown, run the build, and commit both the source and the
+generated HTML. The page list, navigation order and metadata live in
+`scripts/build-docs.mjs`.
+
+The GitHub wiki is deprecated: it only contains a link to the new guide.
+`npm run wiki:publish` pushes that notice from `docs/wiki/`.
 
 ## Conventions
 

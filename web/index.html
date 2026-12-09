@@ -14,7 +14,9 @@
     <meta name="theme-color" content="#efe8d2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141815" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-title" content="Minecraft Manager" />
+    <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://minecraft-local-server-app.vercel.app/" />
     <meta property="og:title" content="Minecraft Local Server Manager" />
     <meta
       property="og:description"
@@ -449,6 +451,12 @@
         flex-wrap: wrap;
         gap: 12px;
       }
+      footer a {
+        text-underline-offset: 3px;
+      }
+      footer a:hover {
+        color: var(--ink);
+      }
       @media (max-width: 820px) {
         .hero {
           grid-template-columns: 1fr;
@@ -458,7 +466,7 @@
           grid-template-columns: 1fr;
           gap: 6px;
         }
-        nav a:not(:last-child) {
+        nav a:not(.keep) {
           display: none;
         }
       }
@@ -470,7 +478,8 @@
         <a class="logo" href="#"><i></i>Server Manager</a>
         <nav>
           <button id="lang" type="button" class="lang" aria-label="Change language"></button><a href="#funciones">Funciones</a
-          ><a href="#compatibilidad">Compatibilidad</a><a href="https://github.com/hugoaldaHD/minecraft-local-server-app">GitHub</a>
+          ><a href="#compatibilidad">Compatibilidad</a><a class="keep" href="/docs/">Guía</a
+          ><a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
         </nav>
       </div>
     </header>
@@ -483,19 +492,19 @@
             comandos.
           </p>
           <div class="actions">
-            <a class="btn dl" href="https://github.com/hugoaldaHD/minecraft-local-server-app/releases/latest">Descargar para Windows</a
+            <a class="btn dl" href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest">Descargar para Windows</a
             ><a class="btn alt" href="#funciones">Ver funciones</a>
           </div>
           <p class="linux">
             También para Linux:<a
               class="dl-l"
               data-f="Minecraft-Local-Server-Manager.AppImage"
-              href="https://github.com/hugoaldaHD/minecraft-local-server-app/releases/latest"
+              href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest"
               >AppImage</a
             ><a
               class="dl-l"
               data-f="Minecraft-Local-Server-Manager.deb"
-              href="https://github.com/hugoaldaHD/minecraft-local-server-app/releases/latest"
+              href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest"
               >.deb</a
             >
           </p>
@@ -503,7 +512,7 @@
             Verifica tu descarga:<a
               class="dl-l"
               data-f="SHA256SUMS"
-              href="https://github.com/hugoaldaHD/minecraft-local-server-app/releases/latest"
+              href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest"
               >SHA256SUMS</a
             >
           </p>
@@ -598,19 +607,20 @@
         <h2>Empieza a gestionar tu servidor</h2>
         <p>Consigue la última versión y consulta el código en GitHub.</p>
         <div class="actions">
-          <a class="btn dl" href="https://github.com/hugoaldaHD/minecraft-local-server-app/releases/latest">Descargar para Windows</a
-          ><a class="btn alt" href="https://github.com/hugoaldaHD/minecraft-local-server-app">Ver el código</a>
+          <a class="btn dl" href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest">Descargar para Windows</a
+          ><a class="btn alt" href="/docs/">Leer la guía</a
+          ><a class="btn alt" href="https://github.com/hugoaldaa/minecraft-local-server-app">Ver el código</a>
         </div>
         <p class="linux">
           También para Linux:<a
             class="dl-l"
             data-f="Minecraft-Local-Server-Manager.AppImage"
-            href="https://github.com/hugoaldaHD/minecraft-local-server-app/releases/latest"
+            href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest"
             >AppImage</a
           ><a
             class="dl-l"
             data-f="Minecraft-Local-Server-Manager.deb"
-            href="https://github.com/hugoaldaHD/minecraft-local-server-app/releases/latest"
+            href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest"
             >.deb</a
           >
         </p>
@@ -618,7 +628,7 @@
           Verifica tu descarga:<a
             class="dl-l"
             data-f="SHA256SUMS"
-            href="https://github.com/hugoaldaHD/minecraft-local-server-app/releases/latest"
+            href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest"
             >SHA256SUMS</a
           >
         </p>
@@ -627,8 +637,8 @@
 
     <footer>
       <div class="wrap">
-        <span>Minecraft Local Server Manager · por hugoaldaHD</span
-        ><span>Proyecto independiente, no afiliado a Mojang ni a Microsoft.</span>
+        <span>Minecraft Local Server Manager · por hugoaldaa</span
+        ><span><a href="/docs/">Guía de usuario</a> · Proyecto independiente, no afiliado a Mojang ni a Microsoft.</span>
       </div>
     </footer>
 
@@ -725,7 +735,7 @@
             'From the official server to the most popular ones with plugins and mods.',
           'Empieza a gestionar tu servidor': 'Start managing your server',
           'Consigue la última versión y consulta el código en GitHub.': 'Get the latest version and browse the code on GitHub.',
-          'Minecraft Local Server Manager · por hugoaldaHD': 'Minecraft Local Server Manager · by hugoaldaHD',
+          'Minecraft Local Server Manager · por hugoaldaa': 'Minecraft Local Server Manager · by hugoaldaa',
           'Proyecto independiente, no afiliado a Mojang ni a Microsoft.': 'Independent project, not affiliated with Mojang or Microsoft.'
         }
         var DESC = {
@@ -736,7 +746,7 @@
         /* Si defines aquí el nombre exacto del .exe de la release (p. ej. "MiApp-Setup.exe"),
    el botón descargará directamente la última versión. Vacío = abre la última release. */
         var EXE = 'Minecraft-Local-Server-Manager.exe'
-        var base = 'https://github.com/hugoaldaHD/minecraft-local-server-app/releases/latest'
+        var base = 'https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest'
         document.querySelectorAll('a.dl-l').forEach(function (a) {
           a.href = base + '/download/' + a.dataset.f
         })

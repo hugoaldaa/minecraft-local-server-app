@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Backups and restores · Minecraft Local Server Manager Docs</title>
+    <meta name="description" content="Manual and automatic world backups, retention, compression and safe restores." />
+    <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/backups.html" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#efe8d2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141815" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Backups and restores · Minecraft Local Server Manager Docs" />
+    <meta property="og:description" content="Manual and automatic world backups, retention, compression and safe restores." />
+    <meta property="og:url" content="https://minecraft-local-server-app.vercel.app/docs/backups.html" />
+    <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/"><i></i>Server Manager</a>
+        <nav aria-label="Main">
+          <a href="/">Home</a>
+          <a class="active" href="/docs/" aria-current="page">Docs</a>
+          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap docs-layout">
+      <aside class="side">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
+        <nav id="docnav" class="docnav" aria-label="Documentation">
+        <p class="navgroup">Get started</p>
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation</a>
+        <a href="quick-start.html">Quick start</a>
+        <p class="navgroup">Using the app</p>
+        <a href="server-management.html">Server management</a>
+        <a href="backups.html" class="active" aria-current="page">Backups and restores</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="notifications.html">Notifications</a>
+        <p class="navgroup">Reference</p>
+        <a href="settings.html">Settings</a>
+        <a href="updates.html">Updates</a>
+        <a href="privacy-and-data.html">Privacy and data</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <p class="navgroup">Project</p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        </nav>
+      </aside>
+
+      <main class="doc">
+        <p class="kicker">Documentation</p>
+        <article class="markdown">
+<h1 id="backups-and-restores">Backups and restores<a class="anchor" href="#backups-and-restores" aria-hidden="true">#</a></h1>
+<p>Backups are ZIP files of the server world. They are stored in the folder you
+configure, never uploaded anywhere.</p>
+<h2 id="create-a-backup-manually">Create a backup manually<a class="anchor" href="#create-a-backup-manually" aria-hidden="true">#</a></h2>
+<ol>
+<li>Open the server and go to <strong>Backups</strong>.</li>
+<li>Press <strong>Create backup now</strong>.</li>
+<li>Wait for the progress to finish. The new ZIP appears in the list.</li>
+</ol>
+<p>Before archiving a running server, the app asks Minecraft to flush the world
+(<code>save-off</code>, <code>save-all flush</code>, then <code>save-on</code>) so the backup is consistent.</p>
+<h2 id="automatic-backups">Automatic backups<a class="anchor" href="#automatic-backups" aria-hidden="true">#</a></h2>
+<p>In the <strong>Backups</strong> tab, enable <strong>Automatic backup</strong> and choose:</p>
+<ul>
+<li><strong>Every hour</strong></li>
+<li><strong>Every 6 hours</strong></li>
+<li><strong>Every 12 hours</strong></li>
+<li><strong>Once a day</strong>, with a time</li>
+</ul>
+<p>The schedule is per server. Changes are saved immediately and the job is
+rescheduled.</p>
+<h3 id="where-backups-go">Where backups go<a class="anchor" href="#where-backups-go" aria-hidden="true">#</a></h3>
+<p>The destination is configured in <strong>Settings → Backups → Backup folder</strong>. It is
+used by every server that does not have its own folder. The Backups tab shows
+the current folder and can open it in your file manager.</p>
+<h3 id="retention">Retention<a class="anchor" href="#retention" aria-hidden="true">#</a></h3>
+<p><strong>Settings → Backups → Keep only the latest backups</strong> controls how many
+automatic ZIPs are kept: unlimited, 5, 10, 20 or 50. Old copies are removed
+after a new one is created.</p>
+<p>The cleanup only touches ZIP files generated by the app (names like
+<code>backup-2026-12-09T18-30-00.zip</code>); it will not delete unrelated archives in the
+folder.</p>
+<h3 id="compression">Compression<a class="anchor" href="#compression" aria-hidden="true">#</a></h3>
+<p><strong>Settings → Backups → Compression level</strong> offers <strong>Fast</strong>, <strong>Normal</strong> and
+<strong>Maximum</strong>. More compression means a smaller file but a slower backup.</p>
+<h2 id="restore-a-backup">Restore a backup<a class="anchor" href="#restore-a-backup" aria-hidden="true">#</a></h2>
+<ol>
+<li>Stop the server if it is running.</li>
+<li>In <strong>Backups</strong>, press <strong>Restore backup</strong> on the ZIP you want.</li>
+<li>Confirm the warning: restoring <strong>overwrites the current server files</strong>.</li>
+</ol>
+<p>Restore extracts into a temporary “safety” folder first and rejects files with
+unsafe paths (zip-slip) before replacing anything. If the restore fails, the
+current server files are kept.</p>
+<h2 id="scheduled-restarts-and-maintenance-warnings">Scheduled restarts and maintenance warnings<a class="anchor" href="#scheduled-restarts-and-maintenance-warnings" aria-hidden="true">#</a></h2>
+<p>The same tab also schedules restarts. See
+<a href="server-management.html#scheduled-restarts">Server management → Scheduled restarts</a>.</p>
+<p>When a backup or restart is approaching, the app sends warnings to the server
+chat in the configured minutes (default 5 and 1). Players see a reminder to save
+their progress.</p>
+<h2 id="good-practices">Good practices<a class="anchor" href="#good-practices" aria-hidden="true">#</a></h2>
+<ul>
+<li>Keep at least one copy <strong>outside</strong> the server folder (another disk or a cloud
+folder you control).</li>
+<li>Test a restore on a copy of the world before you need it in an emergency.</li>
+<li>If you use a large world, prefer <strong>Fast</strong> compression and a longer interval
+rather than a backup that takes too long.</li>
+<li>Remember that deleting a server from the app does <strong>not</strong> delete its backups;
+they stay in the backup folder.</li>
+</ul>
+
+        </article>
+        <p class="edit">
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Backups.md">Edit this page on GitHub</a>
+        </p>
+        <nav class="pager" aria-label="Documentation pages">
+      <a class="prev" href="server-management.html"><span class="lbl">Previous</span>Server management</a>
+      <a class="next" href="statistics.html"><span class="lbl">Next</span>Statistics</a>
+    </nav>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+      </div>
+    </footer>
+
+    <script src="/docs/docs.js"></script>
+  </body>
+</html>

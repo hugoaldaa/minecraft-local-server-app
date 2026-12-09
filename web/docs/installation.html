@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Installation · Minecraft Local Server Manager Docs</title>
+    <meta name="description" content="Install Minecraft Local Server Manager on Windows and Linux, verify the download and find app data." />
+    <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/installation.html" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#efe8d2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141815" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Installation · Minecraft Local Server Manager Docs" />
+    <meta property="og:description" content="Install Minecraft Local Server Manager on Windows and Linux, verify the download and find app data." />
+    <meta property="og:url" content="https://minecraft-local-server-app.vercel.app/docs/installation.html" />
+    <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/"><i></i>Server Manager</a>
+        <nav aria-label="Main">
+          <a href="/">Home</a>
+          <a class="active" href="/docs/" aria-current="page">Docs</a>
+          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap docs-layout">
+      <aside class="side">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
+        <nav id="docnav" class="docnav" aria-label="Documentation">
+        <p class="navgroup">Get started</p>
+        <a href="index.html">Home</a>
+        <a href="installation.html" class="active" aria-current="page">Installation</a>
+        <a href="quick-start.html">Quick start</a>
+        <p class="navgroup">Using the app</p>
+        <a href="server-management.html">Server management</a>
+        <a href="backups.html">Backups and restores</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="notifications.html">Notifications</a>
+        <p class="navgroup">Reference</p>
+        <a href="settings.html">Settings</a>
+        <a href="updates.html">Updates</a>
+        <a href="privacy-and-data.html">Privacy and data</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <p class="navgroup">Project</p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        </nav>
+      </aside>
+
+      <main class="doc">
+        <p class="kicker">Documentation</p>
+        <article class="markdown">
+<h1 id="installation">Installation<a class="anchor" href="#installation" aria-hidden="true">#</a></h1>
+<h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>OS:</strong> 64-bit Windows 10 or newer, or a 64-bit Linux distribution.</li>
+<li><strong>Java (JRE):</strong> needed to run Minecraft servers. The app can start without
+Java, but servers will not run until a compatible JRE is installed.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Minecraft version</th>
+<th>Minimum Java</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.16.5 and older</td>
+<td>Java 8</td>
+</tr>
+<tr>
+<td>1.17 – 1.20.4</td>
+<td>Java 17</td>
+</tr>
+<tr>
+<td>1.20.5 and newer</td>
+<td>Java 21</td>
+</tr>
+</tbody></table>
+<p>You can use a different Java per server from <strong>Configuration → Java path</strong>. If
+you leave it empty, the app uses the default Java configured in <strong>Settings →
+Servers</strong> or the one available on your <code>PATH</code>.</p>
+<h2 id="windows">Windows<a class="anchor" href="#windows" aria-hidden="true">#</a></h2>
+<ol>
+<li>Download <code>Minecraft-Local-Server-Manager.exe</code> from the
+<a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest">latest release</a>.</li>
+<li>Run the installer and choose the installation folder if you want.</li>
+<li>Launch <strong>Minecraft Manager</strong> from the Start menu or the desktop shortcut.</li>
+</ol>
+<p>The installer is <strong>not code-signed yet</strong>, so Windows SmartScreen may show a
+warning. You can verify the download before running it (see
+<a href="#verifying-the-download">Verifying the download</a>) and read the signing notes in
+<a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/FIRMADO_SIGNPATH.md"><code>FIRMADO_SIGNPATH.md</code></a>.</p>
+<h2 id="linux">Linux<a class="anchor" href="#linux" aria-hidden="true">#</a></h2>
+<h3 id="appimage-recommended">AppImage (recommended)<a class="anchor" href="#appimage-recommended" aria-hidden="true">#</a></h3>
+<pre><code class="language-bash">chmod +x Minecraft-Local-Server-Manager.AppImage
+./Minecraft-Local-Server-Manager.AppImage
+</code></pre>
+<p>The AppImage is self-contained. On first run it registers itself as an installed
+app, so it appears in the application menu with its own icon. It can also update
+itself from inside the app.</p>
+<h3 id="debian-ubuntu-deb">Debian / Ubuntu (.deb)<a class="anchor" href="#debian-ubuntu-deb" aria-hidden="true">#</a></h3>
+<pre><code class="language-bash">sudo apt install ./Minecraft-Local-Server-Manager.deb
+</code></pre>
+<p>Updates for the <code>.deb</code> come from your package manager, not from the app.</p>
+<h2 id="where-the-app-stores-data">Where the app stores data<a class="anchor" href="#where-the-app-stores-data" aria-hidden="true">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Folder</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows</td>
+<td><code>%APPDATA%\minecraft-local-server-app</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.config/minecraft-local-server-app</code></td>
+</tr>
+</tbody></table>
+<p>That folder contains <code>app.db</code> (SQLite) with your servers, settings and
+statistics, plus the <code>app.db.bak</code> copy created when migrating from an older
+version. <strong>Server worlds, <code>server.properties</code> and backups live in the folders you
+choose</strong>, not in this app-data folder.</p>
+<p>Uninstalling the app does not delete your servers or backups. To remove
+everything, also delete the app-data folder and the server folders you created.</p>
+<h2 id="verifying-the-download">Verifying the download<a class="anchor" href="#verifying-the-download" aria-hidden="true">#</a></h2>
+<p>Every release publishes a <code>SHA256SUMS</code> file with the hash of each installer.
+There are also per-platform files (<code>SHA256SUMS-win.txt</code>,
+<code>SHA256SUMS-linux.txt</code>) while the release is being assembled.</p>
+<p>On Linux, put <code>SHA256SUMS</code> next to the file you downloaded and run:</p>
+<pre><code class="language-bash">sha256sum -c SHA256SUMS --ignore-missing
+</code></pre>
+<p>On Windows, compare the hash printed by PowerShell with the <code>.exe</code> line in
+<code>SHA256SUMS</code>:</p>
+<pre><code class="language-powershell">Get-Content SHA256SUMS | Select-String &#39;\.exe&#39;
+Get-FileHash .\Minecraft-Local-Server-Manager.exe -Algorithm SHA256
+</code></pre>
+<p>Both hashes must match exactly. This matters especially while the Windows
+installer is not code-signed.</p>
+<h2 id="first-run">First run<a class="anchor" href="#first-run" aria-hidden="true">#</a></h2>
+<p>On first launch the app may show a consent screen about optional anonymous
+usage data. Telemetry is <strong>off by default</strong> and declining deletes any locally
+stored events. You can change your choice later in <strong>Settings → Privacy &amp;
+data</strong>.</p>
+<p>After that you land on <strong>My servers</strong>. Continue with
+<a href="quick-start.html">Quick start</a>.</p>
+
+        </article>
+        <p class="edit">
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Installation.md">Edit this page on GitHub</a>
+        </p>
+        <nav class="pager" aria-label="Documentation pages">
+      <a class="prev" href="index.html"><span class="lbl">Previous</span>Home</a>
+      <a class="next" href="quick-start.html"><span class="lbl">Next</span>Quick start</a>
+    </nav>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+      </div>
+    </footer>
+
+    <script src="/docs/docs.js"></script>
+  </body>
+</html>

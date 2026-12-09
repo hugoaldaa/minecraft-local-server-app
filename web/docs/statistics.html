@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Statistics · Minecraft Local Server Manager Docs</title>
+    <meta name="description" content="Uptime, CPU and RAM peaks, players per day and time played, with CSV and JSON export." />
+    <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/statistics.html" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#efe8d2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141815" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Statistics · Minecraft Local Server Manager Docs" />
+    <meta property="og:description" content="Uptime, CPU and RAM peaks, players per day and time played, with CSV and JSON export." />
+    <meta property="og:url" content="https://minecraft-local-server-app.vercel.app/docs/statistics.html" />
+    <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/"><i></i>Server Manager</a>
+        <nav aria-label="Main">
+          <a href="/">Home</a>
+          <a class="active" href="/docs/" aria-current="page">Docs</a>
+          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap docs-layout">
+      <aside class="side">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
+        <nav id="docnav" class="docnav" aria-label="Documentation">
+        <p class="navgroup">Get started</p>
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation</a>
+        <a href="quick-start.html">Quick start</a>
+        <p class="navgroup">Using the app</p>
+        <a href="server-management.html">Server management</a>
+        <a href="backups.html">Backups and restores</a>
+        <a href="statistics.html" class="active" aria-current="page">Statistics</a>
+        <a href="notifications.html">Notifications</a>
+        <p class="navgroup">Reference</p>
+        <a href="settings.html">Settings</a>
+        <a href="updates.html">Updates</a>
+        <a href="privacy-and-data.html">Privacy and data</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <p class="navgroup">Project</p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        </nav>
+      </aside>
+
+      <main class="doc">
+        <p class="kicker">Documentation</p>
+        <article class="markdown">
+<h1 id="statistics">Statistics<a class="anchor" href="#statistics" aria-hidden="true">#</a></h1>
+<p>The <strong>Statistics</strong> tab shows what happened on each server over time. Everything
+is stored locally in <code>app.db</code>; nothing is uploaded.</p>
+<h2 id="what-is-measured">What is measured<a class="anchor" href="#what-is-measured" aria-hidden="true">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hours online</td>
+<td>Total uptime, plus the current session.</td>
+</tr>
+<tr>
+<td>CPU peak</td>
+<td>Highest CPU usage of the server processes and when it happened.</td>
+</tr>
+<tr>
+<td>RAM peak</td>
+<td>Highest memory usage and when it happened.</td>
+</tr>
+<tr>
+<td>Players per day</td>
+<td>Connections per day and how many different players joined.</td>
+</tr>
+<tr>
+<td>Busiest moments</td>
+<td>Moments with the most players online at the same time.</td>
+</tr>
+<tr>
+<td>Player totals</td>
+<td>Time played, active days and last seen per player.</td>
+</tr>
+</tbody></table>
+<p>CPU and RAM are sampled every 2 seconds and persisted periodically (about every
+15 seconds). Player join/leave events are parsed from the server log
+(<code>logs/latest.log</code>) with their timestamps.</p>
+<h2 id="period-filters">Period filters<a class="anchor" href="#period-filters" aria-hidden="true">#</a></h2>
+<p>Use the period selector to limit the charts and player tables:</p>
+<ul>
+<li>All</li>
+<li>Last 7 days</li>
+<li>Last 14 days</li>
+<li>Last 30 days</li>
+<li>Last 90 days</li>
+<li>Last 6 months</li>
+<li>Last year</li>
+</ul>
+<p>The chart period and the players period can be chosen independently.</p>
+<h2 id="retention">Retention<a class="anchor" href="#retention" aria-hidden="true">#</a></h2>
+<p>Two settings control how much history is kept:</p>
+<ul>
+<li><strong>Settings → Servers → Samples retention (days)</strong>: CPU/RAM samples. Default
+<strong>30 days</strong>.</li>
+<li><strong>Settings → Servers → Events retention (days)</strong>: player events and totals.
+Default <strong>730 days</strong>.</li>
+</ul>
+<p>Pruning runs automatically. Lower values keep the database small; higher values
+keep a longer history.</p>
+<h2 id="export">Export<a class="anchor" href="#export" aria-hidden="true">#</a></h2>
+<p>The tab can export the data as <strong>CSV</strong> or <strong>JSON</strong>:</p>
+<ul>
+<li><strong>CSV</strong> is convenient for spreadsheets.</li>
+<li><strong>JSON</strong> keeps the full structure for backups or further analysis.</li>
+</ul>
+<p>Deleting a server also deletes its statistics. Export first if you want to keep
+the history.</p>
+<h2 id="tips">Tips<a class="anchor" href="#tips" aria-hidden="true">#</a></h2>
+<ul>
+<li>Statistics only exist for time the server was started <strong>through the app</strong>.
+Servers started externally are detected, but their console and logs are not
+managed by the app.</li>
+<li>A server that is stopped for days will show gaps in the charts; that is
+expected.</li>
+<li>If a chart looks empty, check the selected period and whether the server has
+run since the app was installed.</li>
+</ul>
+
+        </article>
+        <p class="edit">
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Statistics.md">Edit this page on GitHub</a>
+        </p>
+        <nav class="pager" aria-label="Documentation pages">
+      <a class="prev" href="backups.html"><span class="lbl">Previous</span>Backups and restores</a>
+      <a class="next" href="notifications.html"><span class="lbl">Next</span>Notifications</a>
+    </nav>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+      </div>
+    </footer>
+
+    <script src="/docs/docs.js"></script>
+  </body>
+</html>

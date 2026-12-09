@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Settings · Minecraft Local Server Manager Docs</title>
+    <meta name="description" content="General, appearance, backup, server and privacy preferences." />
+    <link rel="canonical" href="https://minecraft-local-server-app.vercel.app/docs/settings.html" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#efe8d2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141815" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Settings · Minecraft Local Server Manager Docs" />
+    <meta property="og:description" content="General, appearance, backup, server and privacy preferences." />
+    <meta property="og:url" content="https://minecraft-local-server-app.vercel.app/docs/settings.html" />
+    <meta property="og:image" content="https://minecraft-local-server-app.vercel.app/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/"><i></i>Server Manager</a>
+        <nav aria-label="Main">
+          <a href="/">Home</a>
+          <a class="active" href="/docs/" aria-current="page">Docs</a>
+          <a class="keep" href="https://github.com/hugoaldaa/minecraft-local-server-app">GitHub</a>
+          <button id="theme" class="iconbtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap docs-layout">
+      <aside class="side">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">Documentation menu</button>
+        <nav id="docnav" class="docnav" aria-label="Documentation">
+        <p class="navgroup">Get started</p>
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation</a>
+        <a href="quick-start.html">Quick start</a>
+        <p class="navgroup">Using the app</p>
+        <a href="server-management.html">Server management</a>
+        <a href="backups.html">Backups and restores</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="notifications.html">Notifications</a>
+        <p class="navgroup">Reference</p>
+        <a href="settings.html" class="active" aria-current="page">Settings</a>
+        <a href="updates.html">Updates</a>
+        <a href="privacy-and-data.html">Privacy and data</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <p class="navgroup">Project</p>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/releases">Releases</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/issues">Report an issue</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md">Security policy</a>
+        <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md">Privacy policy</a>
+        </nav>
+      </aside>
+
+      <main class="doc">
+        <p class="kicker">Documentation</p>
+        <article class="markdown">
+<h1 id="settings">Settings<a class="anchor" href="#settings" aria-hidden="true">#</a></h1>
+<p>Open <strong>Settings</strong> with the gear icon in the title bar. Preferences are stored in
+the local <code>app.db</code> database.</p>
+<h2 id="general">General<a class="anchor" href="#general" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Default server folder</strong>: where the folder picker starts when you create a
+server.</li>
+<li><strong>Close instead of minimizing</strong>: the ✕ button hides the app to the system
+tray. Quit from the tray menu.</li>
+<li><strong>Start with the system</strong>: launch the app when the computer starts. This only
+registers for installed builds.</li>
+<li><strong>Notifications</strong>: desktop switches for servers, players and backups, plus
+the email configuration. See <a href="notifications.html">Notifications</a>.</li>
+</ul>
+<h2 id="appearance">Appearance<a class="anchor" href="#appearance" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Theme</strong>: dark or light.</li>
+<li><strong>Language</strong>: Español or English. The app follows the system language on first
+run.</li>
+<li><strong>Interface size</strong>: 100 %, 125 % or 150 %.</li>
+</ul>
+<h2 id="backups">Backups<a class="anchor" href="#backups" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Backup folder</strong>: destination used by servers without their own folder.</li>
+<li><strong>Keep only the latest backups</strong>: unlimited, 5, 10, 20 or 50.</li>
+<li><strong>Compression level</strong>: Fast, Normal or Maximum.</li>
+</ul>
+<p>See <a href="backups.html">Backups and restores</a>.</p>
+<h2 id="servers">Servers<a class="anchor" href="#servers" aria-hidden="true">#</a></h2>
+<p>Defaults applied to new servers:</p>
+<ul>
+<li><strong>Default RAM (MB)</strong>.</li>
+<li><strong>Default Java</strong>: path used when a server has no Java of its own.</li>
+<li><strong>Default JVM arguments</strong>: applied when a server has none.</li>
+<li><strong>Accept the EULA automatically</strong>: creates <code>eula.txt</code> on the first start
+instead of asking.</li>
+</ul>
+<p>History settings:</p>
+<ul>
+<li><strong>Samples retention (days)</strong>: CPU/RAM history per server (default 30).</li>
+<li><strong>Events retention (days)</strong>: player events and totals (default 730).</li>
+</ul>
+<h2 id="privacy-data">Privacy &amp; data<a class="anchor" href="#privacy-data" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Send anonymous data</strong>: telemetry switch. Off by default.</li>
+<li><strong>Clear usage events</strong>: deletes stored events without changing the switch.</li>
+<li><strong>Export all data</strong>: saves servers, settings and statistics to a JSON file.
+Secrets such as the SMTP password are redacted unless you explicitly confirm
+including them.</li>
+<li><strong>Import data</strong>: replaces the current data with a backup exported by this app.
+The file is validated and a copy of the current data is created first.</li>
+<li><strong>View privacy policy</strong>: opens the in-app summary of
+<a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md"><code>PRIVACY.md</code></a>.</li>
+</ul>
+<h2 id="information">Information<a class="anchor" href="#information" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Installed version</strong>, <strong>Java</strong> and <strong>platform</strong>.</li>
+<li><strong>Check for updates</strong> and the <strong>Updates</strong> panel.</li>
+<li><strong>Errors</strong>: the latest local error reports and <strong>Clear errors</strong>.</li>
+</ul>
+<p>See <a href="updates.html">Updates</a> and <a href="privacy-and-data.html">Privacy and data</a>.</p>
+<h2 id="where-settings-live">Where settings live<a class="anchor" href="#where-settings-live" aria-hidden="true">#</a></h2>
+<p>All preferences are rows in <code>app.db</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows</td>
+<td><code>%APPDATA%\minecraft-local-server-app\app.db</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.config/minecraft-local-server-app/app.db</code></td>
+</tr>
+</tbody></table>
+<p>Use <strong>Export all data</strong> before moving to another machine, then <strong>Import data</strong>
+on the new one.</p>
+
+        </article>
+        <p class="edit">
+          <a href="https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/docs/guide/Settings.md">Edit this page on GitHub</a>
+        </p>
+        <nav class="pager" aria-label="Documentation pages">
+      <a class="prev" href="notifications.html"><span class="lbl">Previous</span>Notifications</a>
+      <a class="next" href="updates.html"><span class="lbl">Next</span>Updates</a>
+    </nav>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>Minecraft Local Server Manager · by hugoaldaa</span><span>Independent project, not affiliated with Mojang or Microsoft.</span>
+      </div>
+    </footer>
+
+    <script src="/docs/docs.js"></script>
+  </body>
+</html>
