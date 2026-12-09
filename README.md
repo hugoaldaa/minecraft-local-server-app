@@ -1,7 +1,9 @@
 # Minecraft Local Server Manager
 
-I have build a desktop application for managing local Minecraft servers.  
-Compatible with Vanilla, Paper, Spigot, Bukkit, Fabric, and Forge.
+A desktop application for managing local Minecraft servers.  
+Compatible with Vanilla, Paper, Spigot, Bukkit, Fabric and Forge.
+
+User documentation lives in the [wiki](https://github.com/hugoaldaa/minecraft-local-server-app/wiki).
 
 ## Features
 
@@ -48,7 +50,7 @@ configured (Java 8/17/21 depending on the version).
 
 ## Download
 
-Grab the latest release from the [releases page](https://github.com/hugoaldaHD/minecraft-local-server-app/releases/latest).
+Grab the latest release from the [releases page](https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest).
 
 ### Windows
 
@@ -101,6 +103,12 @@ installer is not code-signed yet (see `FIRMADO_SIGNPATH.md`).
 - Server files, backups and settings are stored in `%APPDATA%\minecraft-local-server-app`
   on Windows and in `~/.config/minecraft-local-server-app` on Linux.
 
+## Security
+
+Report vulnerabilities privately through GitHub Security Advisories; see
+[SECURITY.md](SECURITY.md). Please do not open a public issue for a security
+problem.
+
 ---
 
 ## Development
@@ -113,7 +121,7 @@ installer is not code-signed yet (see `FIRMADO_SIGNPATH.md`).
 ### Getting started
 
 ```bash
-git clone https://github.com/hugoaldaHD/minecraft-local-server-app.git
+git clone https://github.com/hugoaldaa/minecraft-local-server-app.git
 cd minecraft-local-server-app
 npm install
 npm start        # run the app with Electron
@@ -176,7 +184,8 @@ Releases are cut with `npm run release`; see [RELEASE_GUIDE.md](RELEASE_GUIDE.md
 | `test/`             | Unit tests run with `node --test` (validate, properties, servers, i18n…)    |
 | `assets/`           | App icons and fonts used by the builds                                     |
 | `web/`              | Static landing page, deployed separately (not part of the app bundle)      |
-| `scripts/`          | `release.mjs`, the release helper                                          |
+| `docs/wiki/`        | User guide published to the GitHub wiki (`npm run wiki:publish`)           |
+| `scripts/`          | `release.mjs` and `publish-wiki.mjs` helpers                               |
 | `.github/workflows/`| Lint and build/release CI                                                  |
 
 ### Architecture notes

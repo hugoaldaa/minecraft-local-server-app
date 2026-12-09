@@ -6,7 +6,7 @@ fixes, small features and documentation.
 
 ## Reporting issues
 
-Open an issue on the [issue tracker](https://github.com/hugoaldaHD/minecraft-local-server-app/issues)
+Open an issue on the [issue tracker](https://github.com/hugoaldaa/minecraft-local-server-app/issues)
 and include:
 
 - App version (shown under **Ajustes** → Información, or in the release tag you use).
@@ -23,7 +23,7 @@ Search the existing issues first, and use the latest release if you can.
 You need Node.js 20 or newer and npm.
 
 ```bash
-git clone https://github.com/hugoaldaHD/minecraft-local-server-app.git
+git clone https://github.com/hugoaldaa/minecraft-local-server-app.git
 cd minecraft-local-server-app
 npm install
 npm start        # run the app
@@ -50,6 +50,18 @@ and pull request, so a PR with lint errors cannot be merged.
 To check packaging changes, `npm run build` produces the Windows installer
 locally; the Linux targets need Linux tooling and are built by CI. Releases
 are cut with `npm run release` — see [RELEASE_GUIDE.md](RELEASE_GUIDE.md).
+
+## User documentation (wiki)
+
+The user guide is published to the GitHub wiki. Its source of truth is
+`docs/wiki/` in this repository:
+
+```bash
+npm run wiki:publish   # copies docs/wiki/*.md to the GitHub wiki and pushes
+```
+
+The first time, GitHub requires you to create the wiki home page from the
+browser; after that the script can publish every change.
 
 ## Conventions
 
