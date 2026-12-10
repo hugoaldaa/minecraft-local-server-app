@@ -181,6 +181,10 @@ function slugify(text) {
 }
 
 function linkFor(page) {
+  return page.slug === 'index' ? '/docs/' : `/docs/${page.slug}.html`
+}
+
+function fileFor(page) {
   return page.slug === 'index' ? 'index.html' : `${page.slug}.html`
 }
 
@@ -373,12 +377,12 @@ export function build() {
   PAGES.forEach((page, index) => {
     const content = `${renderArticle(page.en, 'en')}
         ${renderArticle(page.es, 'es')}`
-    writeFileSync(join(OUT, linkFor(page)), layout(page, index, content), 'utf8')
+    writeFileSync(join(OUT, fileFor(page)), layout(page, index, content), 'utf8')
   })
 
   console.log(`Generated ${PAGES.length} bilingual documentation pages in web/docs`)
 }
 
-export { PAGES, SOURCE, OUT }
+export { PAGES, SOURCE, OUT, fileFor, linkFor }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) build()

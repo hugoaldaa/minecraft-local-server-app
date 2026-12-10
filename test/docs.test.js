@@ -38,7 +38,15 @@ test('los enlaces internos de la guía apuntan a páginas existentes', async () 
     const file = page.slug === 'index' ? 'index.html' : `${page.slug}.html`
     const html = fs.readFileSync(path.join(docsDir, file), 'utf8')
     for (const match of html.matchAll(/href="([^"#:]+\.html)(?:#[^"]*)?"/g)) {
-      assert.ok(slugs.has(match[1]), `${file} enlaza a ${match[1]}, que no existe`)
+      const target = match[1].replace(/^\/docs\//, '')
+      assert.ok(slugs.has(target), `${file} enlaza a ${match[1]}, que no existe`)
+    }
+    // Los enlaces deben ser absolutos: /docs sirve index.html sin redirigir a
+    // /docs/ y los enlaces relativos se resolverían contra la raíz del sitio.
+    for (const match of html.matchAll(/href="([^"]+\.html)(?:#[^"]*)?"/g)) {
+      const href = match[1]
+      if (/^(?:https?:)?\/\//.test(href)) continue
+      assert.ok(href.startsWith('/docs/'), `${file} usa un enlace relativo ${href}`)
     }
   }
   assert.ok(slugs.has('index.html'))
