@@ -4,6 +4,22 @@ Historial de versiones de **Minecraft Local Server Manager**, reconstruido a par
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.7.3 - Fix mojibake in UI by restoring UTF-8 encoding (2026-12-11)
+
+### Corregido
+
+- Corregidos los caracteres raros en la barra de título y en botones/controles (minimizar, maximizar, cerrar, ajustes, aviso de actualización).
+- Corregidos los textos en español con tildes, eñes y signos de apertura (¿/¡) que aparecían corruptos en toda la aplicación.
+
+### Cambios
+
+- Restaurada la codificación correcta (UTF-8) de los textos y símbolos de la interfaz en src/index.html.
+
+### Otros
+
+- Verificada la restauración de los iconos de ventana y de los textos acentuados en src/index.html.
+- Revisados src/renderer/*.js y src/css/*.css: no presentaban mojibake (las coincidencias encontradas eran operadores ?? de JavaScript).
+
 ## v2.7.2 - Harden gitignore and core app security flows (2026-12-09)
 
 ### Añadido
