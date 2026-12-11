@@ -16,44 +16,44 @@
   </head>
 
   <body>
-    <!-- â•â• TITLEBAR â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ══ TITLEBAR ══════════════════════════════════════════════════════════ -->
     <div class="titlebar">
       <div class="titlebar-left">
         <span class="app-name">Minecraft Local Server Manager</span>
       </div>
       <div class="titlebar-center hidden" id="titlebar-stats">
         <span class="tstat"><span class="tstat-label">CPU</span><span id="tstat-cpu">0%</span></span>
-        <span class="tstat"><span class="tstat-label">RAM</span><span id="tstat-ram">â€”</span></span>
+        <span class="tstat"><span class="tstat-label">RAM</span><span id="tstat-ram">—</span></span>
         <span class="tstat active-badge hidden" id="tstat-active">
           <span class="dot-small on"></span><span id="tstat-count">0</span> <span data-i18n="titlebar.activeCount">activo(s)</span>
         </span>
       </div>
       <div class="titlebar-right">
-        <button class="wbtn update-btn hidden" id="btn-update-notify" aria-label="ActualizaciÃ³n disponible">â¬‡</button>
-        <button class="wbtn" id="btn-settings" title="Ajustes" data-i18n-title="settings.title">âš™</button>
-        <button class="wbtn" id="btn-min">â”€</button>
-        <button class="wbtn" id="btn-max" title="Maximizar" data-i18n-title="win.maximize">â˜</button>
-        <button class="wbtn danger" id="btn-close">âœ•</button>
+        <button class="wbtn update-btn hidden" id="btn-update-notify" aria-label="Actualización disponible">⬇</button>
+        <button class="wbtn" id="btn-settings" title="Ajustes" data-i18n-title="settings.title">⚙</button>
+        <button class="wbtn" id="btn-min">─</button>
+        <button class="wbtn" id="btn-max" title="Maximizar" data-i18n-title="win.maximize">☐</button>
+        <button class="wbtn danger" id="btn-close">✕</button>
       </div>
     </div>
 
-    <!-- â•â• SCREEN: ANALYTICS CONSENT â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ══ SCREEN: ANALYTICS CONSENT ════════════════════════════════════════════════ -->
     <div class="screen" id="screen-consent">
       <div class="auth-bg">
         <div class="auth-card consent-card">
-          <div class="auth-logo">ðŸ“Š</div>
-          <h1 class="auth-title" data-i18n="consent.title">AyÃºdanos a mejorar</h1>
-          <p class="auth-sub" data-i18n="consent.question">Antes de empezar, Â¿aceptas el envÃ­o de datos anÃ³nimos de uso?</p>
+          <div class="auth-logo">📊</div>
+          <h1 class="auth-title" data-i18n="consent.title">Ayúdanos a mejorar</h1>
+          <p class="auth-sub" data-i18n="consent.question">Antes de empezar, ¿aceptas el envío de datos anónimos de uso?</p>
           <div class="consent-details">
-            <div class="consent-item yes" data-i18n="consent.item1">âœ… VersiÃ³n de la app y SO</div>
-            <div class="consent-item yes" data-i18n="consent.item2">âœ… Funciones usadas (sin datos personales)</div>
-            <div class="consent-item yes" data-i18n="consent.item3">âœ… Informes de error anÃ³nimos</div>
-            <div class="consent-item no" data-i18n="consent.item4">âŒ Nunca: nombres, IPs, contraseÃ±as ni datos del servidor</div>
-            <div class="consent-item no" data-i18n="consent.item5">âŒ Nunca: se vende ni comparte con terceros</div>
+            <div class="consent-item yes" data-i18n="consent.item1">✅ Versión de la app y SO</div>
+            <div class="consent-item yes" data-i18n="consent.item2">✅ Funciones usadas (sin datos personales)</div>
+            <div class="consent-item yes" data-i18n="consent.item3">✅ Informes de error anónimos</div>
+            <div class="consent-item no" data-i18n="consent.item4">❌ Nunca: nombres, IPs, contraseñas ni datos del servidor</div>
+            <div class="consent-item no" data-i18n="consent.item5">❌ Nunca: se vende ni comparte con terceros</div>
           </div>
-          <p class="consent-note" data-i18n="consent.note">Puedes cambiar esto en cualquier momento desde DiagnÃ³stico</p>
+          <p class="consent-note" data-i18n="consent.note">Puedes cambiar esto en cualquier momento desde Diagnóstico</p>
           <button type="button" class="privacy-link" id="btn-consent-privacy" data-i18n="privacy.viewPolicy">
-            Ver polÃ­tica de privacidad
+            Ver política de privacidad
           </button>
           <div class="consent-btns">
             <button class="btn-consent-no" id="btn-consent-no" data-i18n="consent.no">No, gracias</button>
@@ -63,7 +63,7 @@
       </div>
     </div>
 
-    <!-- â•â• SCREEN: SERVER LIST â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ══ SCREEN: SERVER LIST ══════════════════════════════════════════════════════════ -->
     <div class="screen" id="screen-servers">
       <div class="servers-header">
         <div class="servers-header-title">
@@ -71,14 +71,14 @@
           <p class="servers-sub" id="servers-sub" data-i18n="common.loading">Cargando...</p>
         </div>
         <div class="servers-header-right">
-          <button class="btn-new-server" id="btn-new-server" data-i18n="servers.add">AÃ±adir servidor</button>
+          <button class="btn-new-server" id="btn-new-server" data-i18n="servers.add">Añadir servidor</button>
         </div>
       </div>
       <div class="servers-banner hidden" id="servers-banner" role="alert"></div>
       <div class="servers-grid" id="servers-grid"></div>
     </div>
 
-    <!-- â•â• SCREEN: SERVER DETAIL â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ══ SCREEN: SERVER DETAIL ════════════════════════════════════════════════ -->
     <div class="screen" id="screen-detail">
       <div class="server-bar" id="server-bar">
         <button class="btn-back" id="btn-back-servers" data-i18n="nav.servers">Servidores</button>
@@ -97,7 +97,7 @@
       <nav class="nav" id="detail-nav">
         <button class="nav-item active" data-tab="console" data-i18n="tab.console">Consola</button>
         <button class="nav-item" data-tab="players" data-i18n="tab.players">Jugadores</button>
-        <button class="nav-item" data-tab="stats" data-i18n="tab.stats">EstadÃ­sticas</button>
+        <button class="nav-item" data-tab="stats" data-i18n="tab.stats">Estadísticas</button>
         <button class="nav-item" data-tab="lists" data-i18n="tab.lists">Listas</button>
         <button class="nav-item" data-tab="notificaciones" data-i18n="tab.notificaciones">Notificaciones</button>
         <button class="nav-item" data-tab="deadhours" data-i18n="tab.deadhours">Horas muertas</button>
@@ -111,7 +111,7 @@
           <div class="console" id="console"></div>
         </div>
         <div class="cmd-bar">
-          <span class="cmd-prefix">â€º</span>
+          <span class="cmd-prefix">›</span>
           <input
             type="text"
             id="cmd-input"
@@ -131,7 +131,7 @@
         </div>
         <div class="players-grid" id="players-grid"></div>
         <div class="quick-actions">
-          <h3 data-i18n="players.quickActions">Acciones rÃ¡pidas</h3>
+          <h3 data-i18n="players.quickActions">Acciones rápidas</h3>
           <div class="action-row">
             <input type="text" id="player-target" placeholder="Nombre del jugador" data-i18n-placeholder="common.playerName" />
             <button class="btn-action" data-action="kick">Kick</button>
@@ -144,19 +144,19 @@
         </div>
       </div>
 
-      <!-- PestaÃ±a de estadÃ­sticas (Fase 3) -->
+      <!-- Pestaña de estadísticas (Fase 3) -->
       <div class="tab" id="tab-stats">
         <div class="panel-header">
-          <h2 data-i18n="stats.title">EstadÃ­sticas del servidor</h2>
+          <h2 data-i18n="stats.title">Estadísticas del servidor</h2>
           <button class="btn-secondary" id="btn-refresh-stats" data-i18n="common.refresh">Actualizar</button>
-          <label class="stats-filter-label" data-i18n="stats.filterChartPeriod">PerÃ­odo del grÃ¡fico</label>
+          <label class="stats-filter-label" data-i18n="stats.filterChartPeriod">Período del gráfico</label>
           <select id="stats-filter-period" class="stats-filter-select" aria-label="Chart period">
-            <option value="7d" data-i18n="stats.filter7d" selected>Ãšltimos 7 dÃ­as</option>
-            <option value="14d" data-i18n="stats.filter14d">Ãšltimos 14 dÃ­as</option>
-            <option value="30d" data-i18n="stats.filter30d">Ãšltimos 30 dÃ­as</option>
-            <option value="90d" data-i18n="stats.filter90d">Ãšltimos 90 dÃ­as</option>
-            <option value="6m" data-i18n="stats.filter6m">Ãšltimos 6 meses</option>
-            <option value="1y" data-i18n="stats.filter1y">Ãšltimo aÃ±o</option>
+            <option value="7d" data-i18n="stats.filter7d" selected>Últimos 7 días</option>
+            <option value="14d" data-i18n="stats.filter14d">Últimos 14 días</option>
+            <option value="30d" data-i18n="stats.filter30d">Últimos 30 días</option>
+            <option value="90d" data-i18n="stats.filter90d">Últimos 90 días</option>
+            <option value="6m" data-i18n="stats.filter6m">Últimos 6 meses</option>
+            <option value="1y" data-i18n="stats.filter1y">Último año</option>
             <option value="all" data-i18n="stats.filterAll">Todo</option>
           </select>
           <button class="btn-secondary" id="btn-export-stats" data-i18n="common.export">Exportar</button>
@@ -171,50 +171,50 @@
           <div class="stats-cards">
             <div class="stats-card">
               <span class="stats-label" data-i18n="stats.uptime">Horas encendido</span>
-              <span class="stats-value" id="stats-uptime">â€”</span>
+              <span class="stats-value" id="stats-uptime">—</span>
               <span class="stats-sub" id="stats-uptime-session"></span>
             </div>
             <div class="stats-card">
               <span class="stats-label" data-i18n="stats.cpuPeak">Pico de CPU</span>
-              <span class="stats-value" id="stats-cpu-peak">â€”</span>
+              <span class="stats-value" id="stats-cpu-peak">—</span>
               <span class="stats-sub" id="stats-cpu-peak-at"></span>
             </div>
             <div class="stats-card">
               <span class="stats-label" data-i18n="stats.ramPeak">Pico de RAM</span>
-              <span class="stats-value" id="stats-ram-peak">â€”</span>
+              <span class="stats-value" id="stats-ram-peak">—</span>
               <span class="stats-sub" id="stats-ram-peak-at"></span>
             </div>
             <div class="stats-card">
-              <span class="stats-label" data-i18n="stats.concurrentPeak">Jugadores concurrentes mÃ¡ximos</span>
-              <span class="stats-value" id="stats-concurrent-peak">â€”</span>
+              <span class="stats-label" data-i18n="stats.concurrentPeak">Jugadores concurrentes máximos</span>
+              <span class="stats-value" id="stats-concurrent-peak">—</span>
               <span class="stats-sub" id="stats-concurrent-peak-at"></span>
             </div>
           </div>
           <div class="stats-chart">
-            <h3 data-i18n="stats.playersPerDay">Jugadores por dÃ­a</h3>
+            <h3 data-i18n="stats.playersPerDay">Jugadores por día</h3>
             <div class="stats-chart-body" id="stats-chart-players-day"></div>
             <ul class="stats-days" id="stats-days"></ul>
           </div>
         </section>
 
         <section class="stats-section">
-          <h3 data-i18n="stats.topMoments">Momentos con mÃ¡s jugadores</h3>
+          <h3 data-i18n="stats.topMoments">Momentos con más jugadores</h3>
           <ul class="stats-moments" id="stats-moments"></ul>
-          <p class="stats-empty hidden" id="stats-moments-empty" data-i18n="stats.noData">Sin datos todavÃ­a.</p>
+          <p class="stats-empty hidden" id="stats-moments-empty" data-i18n="stats.noData">Sin datos todavía.</p>
         </section>
 
         <section class="stats-section">
           <div class="stats-players-header">
             <h3 data-i18n="stats.playersList">Jugadores</h3>
-            <label class="stats-filter-label" data-i18n="stats.filterPlayersPeriod">PerÃ­odo de jugadores</label>
+            <label class="stats-filter-label" data-i18n="stats.filterPlayersPeriod">Período de jugadores</label>
             <select id="stats-players-filter-period" class="stats-filter-select" aria-label="Players period">
               <option value="all" data-i18n="stats.filterAll" selected>Todo</option>
-              <option value="7d" data-i18n="stats.filter7d">Ãšltimos 7 dÃ­as</option>
-              <option value="14d" data-i18n="stats.filter14d">Ãšltimos 14 dÃ­as</option>
-              <option value="30d" data-i18n="stats.filter30d">Ãšltimos 30 dÃ­as</option>
-              <option value="90d" data-i18n="stats.filter90d">Ãšltimos 90 dÃ­as</option>
-              <option value="6m" data-i18n="stats.filter6m">Ãšltimos 6 meses</option>
-              <option value="1y" data-i18n="stats.filter1y">Ãšltimo aÃ±o</option>
+              <option value="7d" data-i18n="stats.filter7d">Últimos 7 días</option>
+              <option value="14d" data-i18n="stats.filter14d">Últimos 14 días</option>
+              <option value="30d" data-i18n="stats.filter30d">Últimos 30 días</option>
+              <option value="90d" data-i18n="stats.filter90d">Últimos 90 días</option>
+              <option value="6m" data-i18n="stats.filter6m">Últimos 6 meses</option>
+              <option value="1y" data-i18n="stats.filter1y">Último año</option>
             </select>
           </div>
           <div class="stats-players">
@@ -223,13 +223,13 @@
                 <tr>
                   <th data-i18n="stats.colPlayer">Jugador</th>
                   <th data-i18n="stats.colPlayed">Tiempo jugado</th>
-                  <th data-i18n="stats.colDaysActive">DÃ­as activos</th>
-                  <th data-i18n="stats.colLastSeen">Ãšltima vez visto</th>
+                  <th data-i18n="stats.colDaysActive">Días activos</th>
+                  <th data-i18n="stats.colLastSeen">Última vez visto</th>
                 </tr>
               </thead>
               <tbody id="stats-players-body"></tbody>
             </table>
-            <p class="stats-empty hidden" id="stats-players-empty" data-i18n="stats.noData">Sin datos todavÃ­a.</p>
+            <p class="stats-empty hidden" id="stats-players-empty" data-i18n="stats.noData">Sin datos todavía.</p>
           </div>
         </section>
       </div>
@@ -246,7 +246,7 @@
                 id="wl-add"
                 data-i18n="common.add"
               >
-                AÃ±adir
+                Añadir
               </button>
             </div>
             <ul class="player-list" id="whitelist-ul"></ul>
@@ -271,20 +271,20 @@
           <button class="btn-primary" id="btn-save-props" data-i18n="common.save">Guardar</button>
         </div>
         <div class="props-grid" id="props-grid">
-          <div class="empty-state" data-i18n="properties.needSave">Guarda la configuraciÃ³n del servidor primero.</div>
+          <div class="empty-state" data-i18n="properties.needSave">Guarda la configuración del servidor primero.</div>
         </div>
       </div>
 
       <div class="tab" id="tab-deadhours">
         <div class="panel-header">
           <h2 data-i18n="deadhours.title">Horas muertas</h2>
-          <button class="btn-secondary" id="btn-deadhours-add" data-i18n="deadhours.add">AÃ±adir franja</button>
+          <button class="btn-secondary" id="btn-deadhours-add" data-i18n="deadhours.add">Añadir franja</button>
         </div>
         <p class="field-hint deadhours-hint" data-i18n="deadhours.hint">
-          El servidor se apagarÃ¡ al inicio de cada franja y se encenderÃ¡ al terminar.
+          El servidor se apagará al inicio de cada franja y se encenderá al terminar.
         </p>
         <p class="field-hint deadhours-players-hint" data-i18n="deadhours.playersHint">
-          Si hay jugadores conectados al empezar la franja, el servidor no se apagarÃ¡ hasta que se desconecte el Ãºltimo.
+          Si hay jugadores conectados al empezar la franja, el servidor no se apagará hasta que se desconecte el último.
         </p>
         <div class="deadhours-list" id="deadhours-list"></div>
         <p class="field-hint" id="deadhours-status"></p>
@@ -299,7 +299,7 @@
           <button class="btn-primary" id="btn-backup-now" data-i18n="backups.createNow">Crear backup ahora</button>
         </div>
         <div class="backup-auto-config">
-          <h3 data-i18n="backups.auto">Backup automÃ¡tico</h3>
+          <h3 data-i18n="backups.auto">Backup automático</h3>
           <p class="field-hint" data-i18n="backups.dirHint">La carpeta de destino se configura en Ajustes.</p>
           <div class="auto-backup-row">
             <label class="toggle-wrap"
@@ -309,7 +309,7 @@
               <option value="1h" data-i18n="backups.everyHour">Cada hora</option>
               <option value="6h" selected data-i18n="backups.every6h">Cada 6 horas</option>
               <option value="12h" data-i18n="backups.every12h">Cada 12 horas</option>
-              <option value="24h" data-i18n="backups.daily">Una vez al dÃ­a</option>
+              <option value="24h" data-i18n="backups.daily">Una vez al día</option>
             </select>
             <span class="time-label" data-i18n="backups.atTime" hidden>A las</span>
             <input type="time" id="auto-backup-time" class="daily-time" hidden />
@@ -318,17 +318,17 @@
         </div>
         <div class="backup-auto-config">
           <h3 data-i18n="backups.restartTitle">Reinicio programado</h3>
-          <p class="field-hint" data-i18n="backups.restartHint">Detiene y arranca el servidor periÃ³dicamente.</p>
+          <p class="field-hint" data-i18n="backups.restartHint">Detiene y arranca el servidor periódicamente.</p>
           <div class="auto-backup-row">
             <label class="toggle-wrap"
               ><input type="checkbox" id="auto-restart-enabled" /><span data-i18n="backups.restartEnable"
-                >Reiniciar automÃ¡ticamente</span
+                >Reiniciar automáticamente</span
               ></label
             >
             <select id="auto-restart-interval">
               <option value="6h" data-i18n="backups.every6h">Cada 6 horas</option>
               <option value="12h" data-i18n="backups.every12h">Cada 12 horas</option>
-              <option value="24h" selected data-i18n="backups.daily">Una vez al dÃ­a</option>
+              <option value="24h" selected data-i18n="backups.daily">Una vez al día</option>
             </select>
             <span class="time-label" data-i18n="backups.atTime" hidden>A las</span>
             <input type="time" id="auto-restart-time" class="daily-time" hidden />
@@ -357,7 +357,7 @@
         <div class="panel-header">
           <h2 data-i18n="notificaciones.title">Notificaciones del servidor</h2>
           <div class="backup-actions">
-            <button class="btn-icon" id="btn-notificaciones-refresh" title="Actualizar" data-i18n-title="common.refresh">ðŸ”„</button>
+            <button class="btn-icon" id="btn-notificaciones-refresh" title="Actualizar" data-i18n-title="common.refresh">🔄</button>
             <button class="btn-primary" id="btn-notificaciones-clear" data-i18n="notificaciones.clear">Limpiar</button>
           </div>
         </div>
@@ -367,7 +367,7 @@
 
       <div class="tab" id="tab-config">
         <div class="settings-form">
-          <h2 data-i18n="config.title">ConfiguraciÃ³n del servidor</h2>
+          <h2 data-i18n="config.title">Configuración del servidor</h2>
           <div class="field-group">
             <label data-i18n="config.nameLabel">Nombre del servidor</label>
             <div class="name-color-row">
@@ -392,11 +392,11 @@
           </div>
           <div class="field-row">
             <div class="field-group flex1">
-              <label data-i18n="config.ramMin">RAM mÃ­nima (MB)</label
+              <label data-i18n="config.ramMin">RAM mínima (MB)</label
               ><input type="number" id="cfg-min-ram" value="1024" min="512" step="256" />
             </div>
             <div class="field-group flex1">
-              <label data-i18n="config.ramMax">RAM mÃ¡xima (MB)</label
+              <label data-i18n="config.ramMax">RAM máxima (MB)</label
               ><input type="number" id="cfg-max-ram" value="4096" min="1024" step="256" />
             </div>
           </div>
@@ -405,40 +405,40 @@
             ><input type="text" id="cfg-extra" placeholder="-XX:+UseG1GC" />
           </div>
           <div class="config-actions">
-            <button class="btn-primary" id="btn-save-cfg" data-i18n="config.save">Guardar configuraciÃ³n</button>
+            <button class="btn-primary" id="btn-save-cfg" data-i18n="config.save">Guardar configuración</button>
             <button class="btn-danger" id="btn-delete-server" data-i18n="config.delete">Eliminar servidor</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- â•â• SCREEN: SETTINGS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ══ SCREEN: SETTINGS ══════════════════════════════════════════════════ -->
     <div class="screen" id="screen-settings">
       <div class="servers-header">
         <button class="btn-back" id="btn-settings-back" data-i18n="nav.servers">Servidores</button>
         <div class="servers-header-title">
           <h1 class="servers-title" data-i18n="settings.title">Ajustes</h1>
-          <p class="servers-sub" data-i18n="settings.subtitle">Preferencias de la aplicaciÃ³n</p>
+          <p class="servers-sub" data-i18n="settings.subtitle">Preferencias de la aplicación</p>
         </div>
       </div>
 
       <div class="settings-layout">
-        <!-- â”€â”€ RaÃ­l de secciones â”€â”€ -->
+        <!-- ── Raíl de secciones ── -->
         <nav class="set-nav" id="set-nav">
-          <button class="set-nav-item active" data-set-section="general">âš™ <span data-i18n="settings.general">General</span></button>
+          <button class="set-nav-item active" data-set-section="general">⚙ <span data-i18n="settings.general">General</span></button>
           <button class="set-nav-item" data-set-section="notifications">
-            ðŸ”” <span data-i18n="settings.notifications">Notificaciones</span>
+            🔔 <span data-i18n="settings.notifications">Notificaciones</span>
           </button>
-          <button class="set-nav-item" data-set-section="appearance">ðŸŽ¨ <span data-i18n="settings.appearance">Apariencia</span></button>
-          <button class="set-nav-item" data-set-section="backups">ðŸ’¾ <span data-i18n="settings.backups">Copias de seguridad</span></button>
-          <button class="set-nav-item" data-set-section="servers">ðŸ–¥ <span data-i18n="settings.servers">Servidores</span></button>
-          <button class="set-nav-item" data-set-section="errors">ðŸž <span data-i18n="settings.errors">Errores</span></button>
-          <button class="set-nav-item" data-set-section="privacy">ðŸ”’ <span data-i18n="settings.privacy">Privacidad y datos</span></button>
-          <button class="set-nav-item" data-set-section="updates">ðŸ”„ <span data-i18n="settings.updates">Actualizaciones</span></button>
-          <button class="set-nav-item" data-set-section="about">â„¹ <span data-i18n="settings.about">Acerca de</span></button>
+          <button class="set-nav-item" data-set-section="appearance">🎨 <span data-i18n="settings.appearance">Apariencia</span></button>
+          <button class="set-nav-item" data-set-section="backups">💾 <span data-i18n="settings.backups">Copias de seguridad</span></button>
+          <button class="set-nav-item" data-set-section="servers">🖥 <span data-i18n="settings.servers">Servidores</span></button>
+          <button class="set-nav-item" data-set-section="errors">🐞 <span data-i18n="settings.errors">Errores</span></button>
+          <button class="set-nav-item" data-set-section="privacy">🔒 <span data-i18n="settings.privacy">Privacidad y datos</span></button>
+          <button class="set-nav-item" data-set-section="updates">🔄 <span data-i18n="settings.updates">Actualizaciones</span></button>
+          <button class="set-nav-item" data-set-section="about">ℹ <span data-i18n="settings.about">Acerca de</span></button>
         </nav>
 
-        <!-- â”€â”€ Paneles â”€â”€ -->
+        <!-- ── Paneles ── -->
         <div class="set-panels">
           <!-- General -->
           <section class="set-panel active" data-set-panel="general">
@@ -447,11 +447,11 @@
               <div class="set-row">
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.language">Idioma</span>
-                  <p class="set-row-hint" data-i18n="settings.languageHint">Idioma de los textos de la aplicaciÃ³n.</p>
+                  <p class="set-row-hint" data-i18n="settings.languageHint">Idioma de los textos de la aplicación.</p>
                 </div>
                 <div class="set-row-control">
                   <div class="seg-options" id="lang-options">
-                    <button class="seg-opt" data-lang-value="es">EspaÃ±ol</button>
+                    <button class="seg-opt" data-lang-value="es">Español</button>
                     <button class="seg-opt" data-lang-value="en">English</button>
                   </div>
                 </div>
@@ -459,7 +459,7 @@
               <div class="set-row">
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.defaultServerDir">Carpeta por defecto de servidores</span>
-                  <p class="set-row-hint" data-i18n="settings.defaultServerDirHint">DÃ³nde se crean los mundos de los servidores nuevos.</p>
+                  <p class="set-row-hint" data-i18n="settings.defaultServerDirHint">Dónde se crean los mundos de los servidores nuevos.</p>
                 </div>
                 <div class="set-row-control set-row-dir">
                   <input
@@ -469,13 +469,13 @@
                     placeholder="Carpeta de servidores"
                     data-i18n-placeholder="settings.serverDirPlaceholder"
                   />
-                  <button id="btn-set-server-dir">ðŸ“</button>
+                  <button id="btn-set-server-dir">📁</button>
                 </div>
               </div>
               <div class="set-row">
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.closeToTray">Cerrar en vez de minimizar</span>
-                  <p class="set-row-hint" data-i18n="settings.closeToTrayHint">Al pulsar âœ• la app queda en la bandeja del sistema.</p>
+                  <p class="set-row-hint" data-i18n="settings.closeToTrayHint">Al pulsar ✕ la app queda en la bandeja del sistema.</p>
                 </div>
                 <div class="set-row-control">
                   <label class="switch"
@@ -487,7 +487,7 @@
               <div class="set-row">
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.startOnBoot">Iniciar con el sistema</span>
-                  <p class="set-row-hint" data-i18n="settings.startOnBootHint">Arranca automÃ¡ticamente al encender el equipo.</p>
+                  <p class="set-row-hint" data-i18n="settings.startOnBootHint">Arranca automáticamente al encender el equipo.</p>
                 </div>
                 <div class="set-row-control">
                   <label class="switch"
@@ -547,7 +547,7 @@
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.emailEnabled">Enviar por correo</span>
                   <p class="set-row-hint" data-i18n="settings.emailEnabledHint">
-                    EnvÃ­a un email cuando ocurran las acciones seleccionadas.
+                    Envía un email cuando ocurran las acciones seleccionadas.
                   </p>
                 </div>
                 <div class="set-row-control">
@@ -579,7 +579,7 @@
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.emailSecure">SSL/TLS seguro</span>
                   <p class="set-row-hint" data-i18n="settings.emailSecureHint">
-                    ActÃ­valo para puerto 465; dÃ©jalo desactivado para 587 con STARTTLS.
+                    Actívalo para puerto 465; déjalo desactivado para 587 con STARTTLS.
                   </p>
                 </div>
                 <div class="set-row-control">
@@ -600,17 +600,17 @@
               </div>
               <div class="set-row">
                 <div class="set-row-text">
-                  <span class="set-row-label" data-i18n="settings.emailPass">ContraseÃ±a SMTP</span>
-                  <p class="set-row-hint" data-i18n="settings.emailPassHint">ContraseÃ±a o contraseÃ±a de aplicaciÃ³n del proveedor.</p>
+                  <span class="set-row-label" data-i18n="settings.emailPass">Contraseña SMTP</span>
+                  <p class="set-row-hint" data-i18n="settings.emailPassHint">Contraseña o contraseña de aplicación del proveedor.</p>
                 </div>
                 <div class="set-row-control set-row-input">
-                  <input type="password" id="set-email-pass" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" />
+                  <input type="password" id="set-email-pass" placeholder="••••••••" />
                 </div>
               </div>
               <div class="set-row">
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.emailFrom">Remitente</span>
-                  <p class="set-row-hint" data-i18n="settings.emailFromHint">DirecciÃ³n que aparecerÃ¡ como remitente.</p>
+                  <p class="set-row-hint" data-i18n="settings.emailFromHint">Dirección que aparecerá como remitente.</p>
                 </div>
                 <div class="set-row-control set-row-input">
                   <input type="text" id="set-email-from" placeholder="Minecraft Manager <usuario@ejemplo.com>" />
@@ -628,7 +628,7 @@
               <div class="set-row">
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.emailNotifyServer">Correo: servidores</span>
-                  <p class="set-row-hint" data-i18n="settings.emailNotifyServerHint">Iniciado, detenido, caÃ­do o reiniciado.</p>
+                  <p class="set-row-hint" data-i18n="settings.emailNotifyServerHint">Iniciado, detenido, caído o reiniciado.</p>
                 </div>
                 <div class="set-row-control">
                   <label class="switch"
@@ -640,7 +640,7 @@
               <div class="set-row">
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.emailNotifyPlayers">Correo: jugadores</span>
-                  <p class="set-row-hint" data-i18n="settings.emailNotifyPlayersHint">ConexiÃ³n y desconexiÃ³n de jugadores.</p>
+                  <p class="set-row-hint" data-i18n="settings.emailNotifyPlayersHint">Conexión y desconexión de jugadores.</p>
                 </div>
                 <div class="set-row-control">
                   <label class="switch"
@@ -664,7 +664,7 @@
               <div class="set-row">
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.emailSave">Guardar datos de correo</span>
-                  <p class="set-row-hint" data-i18n="settings.emailSaveHint">Guarda la configuraciÃ³n SMTP y las opciones de correo.</p>
+                  <p class="set-row-hint" data-i18n="settings.emailSaveHint">Guarda la configuración SMTP y las opciones de correo.</p>
                 </div>
                 <div class="set-row-control">
                   <button class="btn-primary" id="btn-save-email" data-i18n="settings.emailSaveBtn">Guardar datos</button>
@@ -673,7 +673,7 @@
               <div class="set-row">
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.emailTest">Probar correo</span>
-                  <p class="set-row-hint" data-i18n="settings.emailTestHint">EnvÃ­a un correo de prueba con la configuraciÃ³n actual.</p>
+                  <p class="set-row-hint" data-i18n="settings.emailTestHint">Envía un correo de prueba con la configuración actual.</p>
                 </div>
                 <div class="set-row-control">
                   <button class="btn-secondary" id="btn-test-email" data-i18n="settings.emailTestBtn">Enviar prueba</button>
@@ -689,7 +689,7 @@
               <div class="set-row">
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.theme">Tema</span>
-                  <p class="set-row-hint" data-i18n="settings.themeHint">Apariencia de toda la aplicaciÃ³n.</p>
+                  <p class="set-row-hint" data-i18n="settings.themeHint">Apariencia de toda la aplicación.</p>
                 </div>
                 <div class="set-row-control">
                   <div class="seg-options" id="theme-options">
@@ -700,7 +700,7 @@
               </div>
               <div class="set-row">
                 <div class="set-row-text">
-                  <span class="set-row-label" data-i18n="settings.uiScale">TamaÃ±o de la interfaz</span>
+                  <span class="set-row-label" data-i18n="settings.uiScale">Tamaño de la interfaz</span>
                   <p class="set-row-hint" data-i18n="settings.uiScaleHint">Escala de los textos y controles: 100 %, 125 % o 150 %.</p>
                 </div>
                 <div class="set-row-control">
@@ -733,17 +733,17 @@
                     placeholder="Carpeta de backups"
                     data-i18n-placeholder="backups.dirPlaceholder"
                   />
-                  <button id="btn-set-backup-dir">ðŸ“</button>
+                  <button id="btn-set-backup-dir">📁</button>
                 </div>
               </div>
               <div class="set-row">
                 <div class="set-row-text">
-                  <span class="set-row-label" data-i18n="settings.keepLastBackups">Conservar solo las Ãºltimas copias</span>
+                  <span class="set-row-label" data-i18n="settings.keepLastBackups">Conservar solo las últimas copias</span>
                   <p class="set-row-hint" data-i18n="settings.keepLastBackupsHint">Borra las copias antiguas al crear una nueva.</p>
                 </div>
                 <div class="set-row-control">
                   <div class="seg-options" id="backup-keep-options">
-                    <button class="seg-opt" data-keep-value="0" data-i18n="settings.noLimit">Sin lÃ­mite</button>
+                    <button class="seg-opt" data-keep-value="0" data-i18n="settings.noLimit">Sin límite</button>
                     <button class="seg-opt" data-keep-value="5">5</button>
                     <button class="seg-opt" data-keep-value="10">10</button>
                     <button class="seg-opt" data-keep-value="20">20</button>
@@ -753,16 +753,16 @@
               </div>
               <div class="set-row">
                 <div class="set-row-text">
-                  <span class="set-row-label" data-i18n="settings.backupCompression">Nivel de compresiÃ³n</span>
+                  <span class="set-row-label" data-i18n="settings.backupCompression">Nivel de compresión</span>
                   <p class="set-row-hint" data-i18n="settings.backupCompressionHint">
-                    MÃ¡s compresiÃ³n = archivo mÃ¡s pequeÃ±o y proceso mÃ¡s lento.
+                    Más compresión = archivo más pequeño y proceso más lento.
                   </p>
                 </div>
                 <div class="set-row-control">
                   <div class="seg-options" id="backup-level-options">
-                    <button class="seg-opt" data-level-value="1" data-i18n="settings.compressionFast">RÃ¡pida</button>
+                    <button class="seg-opt" data-level-value="1" data-i18n="settings.compressionFast">Rápida</button>
                     <button class="seg-opt" data-level-value="6" data-i18n="settings.compressionNormal">Normal</button>
-                    <button class="seg-opt" data-level-value="9" data-i18n="settings.compressionMax">MÃ¡xima</button>
+                    <button class="seg-opt" data-level-value="9" data-i18n="settings.compressionMax">Máxima</button>
                   </div>
                 </div>
               </div>
@@ -802,7 +802,7 @@
               </div>
               <div class="set-row">
                 <div class="set-row-text">
-                  <span class="set-row-label" data-i18n="settings.autoEula">Aceptar la EULA automÃ¡ticamente</span>
+                  <span class="set-row-label" data-i18n="settings.autoEula">Aceptar la EULA automáticamente</span>
                   <p class="set-row-hint" data-i18n="settings.autoEulaHint">Crea eula.txt en el primer arranque del servidor.</p>
                 </div>
                 <div class="set-row-control">
@@ -814,9 +814,9 @@
               </div>
               <div class="set-row">
                 <div class="set-row-text">
-                  <span class="set-row-label" data-i18n="settings.retentionSamples">Muestras con retenciÃ³n (dÃ­as)</span>
+                  <span class="set-row-label" data-i18n="settings.retentionSamples">Muestras con retención (días)</span>
                   <p class="set-row-hint" data-i18n="settings.retentionSamplesHint">
-                    Historial de CPU/RAM que se conserva por servidor (dÃ­as).
+                    Historial de CPU/RAM que se conserva por servidor (días).
                   </p>
                 </div>
                 <div class="set-row-control set-row-input">
@@ -825,8 +825,8 @@
               </div>
               <div class="set-row">
                 <div class="set-row-text">
-                  <span class="set-row-label" data-i18n="settings.retentionEvents">Eventos con retenciÃ³n (dÃ­as)</span>
-                  <p class="set-row-hint" data-i18n="settings.retentionEventsHint">Eventos de jugadores y totales por jugador (dÃ­as).</p>
+                  <span class="set-row-label" data-i18n="settings.retentionEvents">Eventos con retención (días)</span>
+                  <p class="set-row-hint" data-i18n="settings.retentionEventsHint">Eventos de jugadores y totales por jugador (días).</p>
                 </div>
                 <div class="set-row-control set-row-input">
                   <input type="number" id="set-retention-events" min="1" max="3650" step="1" />
@@ -842,14 +842,14 @@
               <div class="set-row">
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="diag.clearErrors">Limpiar errores</span>
-                  <p class="set-row-hint" data-i18n="settings.clearErrorsHint">Borra los informes de error guardados en esta mÃ¡quina.</p>
+                  <p class="set-row-hint" data-i18n="settings.clearErrorsHint">Borra los informes de error guardados en esta máquina.</p>
                 </div>
                 <div class="set-row-control">
                   <button class="btn-secondary" id="btn-clear-crashes" data-i18n="diag.clearErrors">Limpiar errores</button>
                 </div>
               </div>
             </div>
-            <h3 data-i18n="diag.recentErrors">Ãšltimos errores</h3>
+            <h3 data-i18n="diag.recentErrors">Últimos errores</h3>
             <div class="set-group set-group-plain">
               <div id="diag-crashes"></div>
             </div>
@@ -861,7 +861,7 @@
             <div class="set-group">
               <div class="set-row">
                 <div class="set-row-text">
-                  <span class="set-row-label" data-i18n="diag.sendData">EnvÃ­o de datos anÃ³nimos</span>
+                  <span class="set-row-label" data-i18n="diag.sendData">Envío de datos anónimos</span>
                   <p class="set-row-hint" data-i18n="settings.analyticsHint">
                     Sin nombres, IPs ni datos de tu servidor. Puedes desactivarlo cuando quieras.
                   </p>
@@ -876,7 +876,7 @@
               <div class="set-row">
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.clearAnalytics">Borrar eventos de uso</span>
-                  <p class="set-row-hint" data-i18n="settings.clearAnalyticsHint">Elimina los eventos guardados sin desactivar el envÃ­o.</p>
+                  <p class="set-row-hint" data-i18n="settings.clearAnalyticsHint">Elimina los eventos guardados sin desactivar el envío.</p>
                 </div>
                 <div class="set-row-control">
                   <button class="btn-secondary" id="btn-clear-events" data-i18n="settings.clearAnalytics">Borrar eventos de uso</button>
@@ -886,7 +886,7 @@
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.exportData">Exportar todos los datos</span>
                   <p class="set-row-hint" data-i18n="settings.exportDataHint">
-                    Guarda servidores, ajustes y estadÃ­sticas en un JSON que puedes conservar donde quieras.
+                    Guarda servidores, ajustes y estadísticas en un JSON que puedes conservar donde quieras.
                   </p>
                 </div>
                 <div class="set-row-control">
@@ -906,11 +906,11 @@
               </div>
               <div class="set-row">
                 <div class="set-row-text">
-                  <span class="set-row-label" data-i18n="privacy.viewPolicy">Ver polÃ­tica de privacidad</span>
-                  <p class="set-row-hint" data-i18n="privacy.viewPolicyHint">QuÃ© se guarda, quÃ© se envÃ­a y cÃ³mo borrarlo.</p>
+                  <span class="set-row-label" data-i18n="privacy.viewPolicy">Ver política de privacidad</span>
+                  <p class="set-row-hint" data-i18n="privacy.viewPolicyHint">Qué se guarda, qué se envía y cómo borrarlo.</p>
                 </div>
                 <div class="set-row-control">
-                  <button class="btn-secondary" id="btn-privacy-policy" data-i18n="privacy.viewPolicy">Ver polÃ­tica de privacidad</button>
+                  <button class="btn-secondary" id="btn-privacy-policy" data-i18n="privacy.viewPolicy">Ver política de privacidad</button>
                 </div>
               </div>
             </div>
@@ -923,13 +923,13 @@
             <div class="set-group">
               <div class="set-row">
                 <div class="set-row-text">
-                  <span class="set-row-label" data-i18n="upd.installed">VersiÃ³n instalada</span>
+                  <span class="set-row-label" data-i18n="upd.installed">Versión instalada</span>
                 </div>
-                <div class="set-row-control"><span class="upd-version" id="upd-installed">â€”</span></div>
+                <div class="set-row-control"><span class="upd-version" id="upd-installed">—</span></div>
               </div>
               <div class="set-row">
                 <div class="set-row-text">
-                  <span class="set-row-label" data-i18n="upd.lastCheck">Ãšltima comprobaciÃ³n</span>
+                  <span class="set-row-label" data-i18n="upd.lastCheck">Última comprobación</span>
                 </div>
                 <div class="set-row-control"><span class="upd-version" id="upd-lastcheck" data-i18n="upd.never">Nunca</span></div>
               </div>
@@ -937,7 +937,7 @@
                 <div class="set-row-text">
                   <span class="set-row-label" data-i18n="settings.checkUpdates">Buscar actualizaciones</span>
                   <p class="set-row-hint" data-i18n="settings.checkUpdatesHint">
-                    Comprueba si hay una versiÃ³n nueva y te avisa para instalarla.
+                    Comprueba si hay una versión nueva y te avisa para instalarla.
                   </p>
                 </div>
                 <div class="set-row-control">
@@ -952,7 +952,7 @@
               </div>
             </div>
 
-            <!-- Nueva versiÃ³n detectada -->
+            <!-- Nueva versión detectada -->
             <div class="set-group upd-card hidden" id="upd-card">
               <div class="upd-head">
                 <span class="upd-newversion" id="upd-newversion"></span>
@@ -967,13 +967,13 @@
                 <button class="btn-primary" id="btn-update-install" data-i18n="update.install">Instalar y reiniciar</button>
               </div>
               <div class="upd-notes" id="upd-notes">
-                <div class="upd-notes-title" data-i18n="upd.notes">Novedades de la versiÃ³n</div>
+                <div class="upd-notes-title" data-i18n="upd.notes">Novedades de la versión</div>
                 <div class="update-notes" id="update-notes"></div>
               </div>
             </div>
           </section>
 
-          <!-- InformaciÃ³n -->
+          <!-- Información -->
           <section class="set-panel" data-set-panel="about">
             <h3 data-i18n="settings.about">Acerca de</h3>
             <div class="set-group">
@@ -984,10 +984,10 @@
       </div>
     </div>
 
-    <!-- â•â• MODAL: privacy policy â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ══ MODAL: privacy policy ═══════════════════════════════════════════════ -->
     <div class="modal-backdrop hidden" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title">
       <div class="modal modal-wide privacy-modal">
-        <h3 id="modal-privacy-title" data-i18n="privacy.title">PolÃ­tica de privacidad</h3>
+        <h3 id="modal-privacy-title" data-i18n="privacy.title">Política de privacidad</h3>
         <div class="privacy-content" id="privacy-content"></div>
         <div class="modal-actions">
           <button id="privacy-close" data-i18n="privacy.close">Cerrar</button>
@@ -995,10 +995,10 @@
       </div>
     </div>
 
-    <!-- â•â• MODAL: new server â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ══ MODAL: new server ════════════════════════════════════════════════════ -->
     <div class="modal-backdrop hidden" id="modal-server" role="dialog" aria-modal="true" aria-labelledby="modal-server-title">
       <div class="modal modal-wide">
-        <h3 id="modal-server-title" data-i18n="servers.add">AÃ±adir servidor</h3>
+        <h3 id="modal-server-title" data-i18n="servers.add">Añadir servidor</h3>
 
         <div class="segmented" id="ms-source" role="tablist" aria-label="Origen del servidor">
           <button type="button" role="tab" aria-selected="true" class="active" data-source="manual" data-i18n="modal.sourceManual">
@@ -1019,7 +1019,7 @@
                 placeholder="Ruta al .jar del servidor"
                 data-i18n-placeholder="modal.jarPlaceholder"
                 readonly
-              /><button id="ms-pick-jar" data-i18n-aria="modal.pickFile" data-i18n-title="modal.pickFile">ðŸ“</button>
+              /><button id="ms-pick-jar" data-i18n-aria="modal.pickFile" data-i18n-title="modal.pickFile">📁</button>
             </div>
           </div>
         </div>
@@ -1036,7 +1036,7 @@
               </select>
             </div>
             <div class="field-group flex1">
-              <label for="ms-version" data-i18n="modal.version">VersiÃ³n</label>
+              <label for="ms-version" data-i18n="modal.version">Versión</label>
               <select id="ms-version"></select>
             </div>
           </div>
@@ -1049,7 +1049,7 @@
                 data-i18n-aria="modal.pickDir"
                 data-i18n-title="modal.pickDir"
               >
-                ðŸ“
+                📁
               </button>
             </div>
             <p class="field-hint" id="ms-install-hint"></p>
@@ -1070,10 +1070,10 @@
         </div>
         <div class="field-row">
           <div class="field-group flex1">
-            <label data-i18n="modal.ramMin">RAM mÃ­n (MB)</label><input type="number" id="ms-min-ram" value="1024" min="512" step="256" />
+            <label data-i18n="modal.ramMin">RAM mín (MB)</label><input type="number" id="ms-min-ram" value="1024" min="512" step="256" />
           </div>
           <div class="field-group flex1">
-            <label data-i18n="modal.ramMax">RAM mÃ¡x (MB)</label><input type="number" id="ms-max-ram" value="4096" min="1024" step="256" />
+            <label data-i18n="modal.ramMax">RAM máx (MB)</label><input type="number" id="ms-max-ram" value="4096" min="1024" step="256" />
           </div>
         </div>
         <div class="field-group">
@@ -1087,11 +1087,11 @@
       </div>
     </div>
 
-    <!-- â•â• MODAL: confirm close â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ══ MODAL: confirm close ══════════════════════════════════════════════════════════════════ -->
     <div class="modal-backdrop hidden" id="modal-close" role="dialog" aria-modal="true" aria-labelledby="modal-close-title">
       <div class="modal">
-        <h3 id="modal-close-title" data-i18n="close.title">Â¿Cerrar la aplicaciÃ³n?</h3>
-        <p id="modal-close-msg" data-i18n="close.msg">Hay servidores en ejecuciÃ³n. Se detendrÃ¡n antes de cerrar.</p>
+        <h3 id="modal-close-title" data-i18n="close.title">¿Cerrar la aplicación?</h3>
+        <p id="modal-close-msg" data-i18n="close.msg">Hay servidores en ejecución. Se detendrán antes de cerrar.</p>
         <div id="modal-close-level1" class="modal-actions">
           <button id="modal-cancel" data-i18n="common.cancel">Cancelar</button>
           <button id="modal-confirm-proceed" data-i18n="close.continue">Continuar</button>
@@ -1105,8 +1105,8 @@
 
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-    <!-- Scripts clÃ¡sicos: comparten Ã¡mbito global, por lo que el ORDEN importa.
-       renderer.js conserva el estado y los helpers; el resto estÃ¡ troceado
+    <!-- Scripts clásicos: comparten ámbito global, por lo que el ORDEN importa.
+       renderer.js conserva el estado y los helpers; el resto está troceado
        por responsabilidad en src/renderer/. -->
     <script src="i18n.js"></script>
     <script src="renderer.js"></script>
