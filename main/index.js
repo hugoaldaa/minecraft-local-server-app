@@ -39,6 +39,12 @@ registerEstadisticasIpc()
 registerNotificacionesIpc()
 
 ipcMain.handle('app:version', () => app.getVersion())
+ipcMain.handle('app:info', () => ({
+  version: app.getVersion(),
+  packaged: app.isPackaged,
+  windowsStore: !!process.windowsStore,
+  platform: process.platform
+}))
 ipcMain.handle('security:status', () => ({ ok: true, secrets: getSensitiveSettingStatus() }))
 
 // Exportación/importación global: archivos que el usuario descarga o carga
@@ -168,9 +174,17 @@ ipcMain.handle('prefs:set', (_, { key, value } = {}) => {
     settingsStore.set(key, value)
     if (key === 'closeToTray')
       syncTray() // crea o elimina el icono de bandeja
-    else if (key === 'startOnBoot' && app.isPackaged) app.setLoginItemSettings({ openAtLogin: value, path: process.execPath })
+    else if (key === 'startOnBoot' && app.isPackaged && !process.windowsStore) {
+      // En AppX/MSIX el arranque automático se declara en el manifiesto
+      // (startupTask), no con la clave Run del registro.
+      try {
+        app.setLoginItemSettings({ openAtLogin: value, path: process.execPath })
+      } catch (err) {
+        console.error('No se pudo configurar el inicio automático:', err?.message || err)
+      }
+    }
     // En desarrollo el ejecutable es electron.exe: no se registra nada
-    return { ok: true, ...(key === 'startOnBoot' ? { applied: app.isPackaged } : {}) }
+    return { ok: true, ...(key === 'startOnBoot' ? { applied: app.isPackaged && !process.windowsStore } : {}) }
   }
   if (key === 'backupKeep') {
     // 0 = sin límite

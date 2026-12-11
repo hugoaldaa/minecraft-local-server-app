@@ -6,7 +6,8 @@ const UPDATE_STATE_KEYS = {
   downloading: 'upd.state.downloading',
   ready: 'upd.state.ready',
   error: 'upd.state.error',
-  dev: 'upd.state.dev'
+  dev: 'upd.state.dev',
+  store: 'upd.state.store'
 }
 
 const UPDATE_STATE_CLASS = {
@@ -17,7 +18,8 @@ const UPDATE_STATE_CLASS = {
   downloading: 'is-busy',
   ready: 'is-ok',
   error: 'is-err',
-  dev: 'is-idle'
+  dev: 'is-idle',
+  store: 'is-idle'
 }
 
 const UPDATE_PILL_KEYS = {
@@ -64,8 +66,8 @@ async function checkForUpdates() {
   state.update.status = 'checking'
   renderUpdateState()
   const res = await run(T('run.settings'), () => window.api.checkUpdate(), {})
-  if (res && res.status === 'dev') {
-    state.update.status = 'dev'
+  if (res && (res.status === 'dev' || res.status === 'store')) {
+    state.update.status = res.status
     renderUpdateState()
   } else if (res && res.status === 'checking') {
     // Si la comprobación no contesta en 20s, mostramos error
@@ -77,6 +79,21 @@ async function checkForUpdates() {
 
 function renderUpdateState() {
   const u = state.update
+  if (u.store) {
+    // AppX/MSIX: la Store gestiona las actualizaciones. No mostramos el botón
+    // manual ni el historial de comprobaciones.
+    document.getElementById('btn-update-notify').classList.add('hidden')
+    document.getElementById('row-check-update')?.classList.add('hidden')
+    document.getElementById('row-last-check')?.classList.add('hidden')
+    document.getElementById('upd-card')?.classList.add('hidden')
+    const storeEl = document.getElementById('upd-state')
+    if (storeEl) {
+      storeEl.setAttribute('data-i18n', 'upd.state.store')
+      storeEl.textContent = T('upd.state.store')
+      storeEl.className = 'set-row-hint upd-state is-idle'
+    }
+    return
+  }
   document.getElementById('btn-update-notify').classList.toggle('hidden', !u.hasUpdate)
 
   const stateEl = document.getElementById('upd-state')

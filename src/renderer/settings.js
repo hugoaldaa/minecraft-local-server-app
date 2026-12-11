@@ -1,6 +1,14 @@
 // ─── Ajustes ─────────────────────────────────────────────────────────────────
 function initSettings() {
   document.getElementById('btn-settings-back').onclick = () => showScreen('servers')
+  // En AppX/MSIX el arranque con el sistema no se puede registrar desde la app
+  // (haría falta un startupTask del manifiesto): se oculta el ajuste.
+  window.api
+    .getAppInfo()
+    .then(info => {
+      if (info && info.windowsStore) document.getElementById('row-start-on-boot')?.classList.add('hidden')
+    })
+    .catch(() => {})
   document.getElementById('btn-clear-crashes').onclick = async () => {
     await run(T('run.clearErrors'), () => window.api.clearCrashes())
     loadSettings()

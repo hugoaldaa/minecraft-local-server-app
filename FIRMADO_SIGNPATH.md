@@ -1,5 +1,11 @@
 # Firmar el .exe de Windows con SignPath Foundation (gratis)
 
+> **Alternativa recomendada para Microsoft Store:** publicar como **MSIX/APPX**.
+> La Store re-firma el paquete gratis y evita la política 10.2.9 sin comprar
+> certificado. Ver [`docs/store-msix.md`](docs/store-msix.md).
+> Este documento solo aplica si quieres seguir distribuyendo el EXE fuera de la
+> Store con firma Authenticode.
+
 > Documento interno con los pasos que **tú** debes hacer para completar la firma del instalador Windows.
 > La fase previa (LICENSE + `"license": "MIT"` en `package.json`) ya está hecha.
 

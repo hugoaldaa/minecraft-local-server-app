@@ -26,6 +26,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win --x64",
+    "build:appx": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win appx --x64 --publish never",
+    "appx:assets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-appx-assets.ps1",
+    "store:art": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-store-art.ps1",
+    "store:screenshots": "node scripts/capture-store-screenshots.mjs",
     "build:portable": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win portable",
     "build:ci": "npm run build:win:local",
     "build:win": "electron-builder --win --x64 --publish always",
@@ -69,6 +73,23 @@
       "shortcutName": "Minecraft Manager",
       "installerIcon": "assets/icon.ico",
       "uninstallerIcon": "assets/icon.ico"
+    },
+    "appx": {
+      "applicationId": "MinecraftLocalServerManager",
+      "identityName": "hugoaldaa.MinecraftLocalServerManager",
+      "publisher": "CN=ms",
+      "publisherDisplayName": "hugoaldaa",
+      "displayName": "Minecraft Local Server Manager",
+      "languages": [
+        "en-US",
+        "es-ES"
+      ],
+      "backgroundColor": "#1E1E2E",
+      "capabilities": [
+        "runFullTrust"
+      ],
+      "minVersion": "10.0.17763.0",
+      "maxVersionTested": "10.0.26100.0"
     },
     "linux": {
       "target": [

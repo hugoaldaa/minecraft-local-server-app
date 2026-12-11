@@ -3,7 +3,10 @@ node_modules/
 
 # Build / empaquetado
 dist/
-build/
+build/*
+!build/appx/
+build/appx/*
+!build/appx/*.png
 out/
 
 # Logs
@@ -52,3 +55,7 @@ MEJORAS.md
 
 # Capturas de pantalla
 docs/screenshots/microsoft-store
+
+# Assets de la ficha de Microsoft Store (se regeneran con npm run store:*)
+store-assets/*
+!store-assets/README.md

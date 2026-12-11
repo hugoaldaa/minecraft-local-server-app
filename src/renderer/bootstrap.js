@@ -24,5 +24,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     window.api.onUpdateStatus(info => applyUpdateStatus(info))
+
+    // En AppX/MSIX las actualizaciones las gestiona Microsoft Store.
+    window.api
+      .getAppInfo()
+      .then(info => {
+        if (info && info.windowsStore) {
+          state.update.store = true
+          state.update.status = 'store'
+          renderUpdateState()
+        }
+      })
+      .catch(() => {})
   }
 })

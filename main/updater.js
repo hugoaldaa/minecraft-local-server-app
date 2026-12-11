@@ -6,6 +6,9 @@ const { sendToRenderer } = require('./state')
 // con el gestor de paquetes del sistema.
 function canAutoUpdate() {
   if (!app.isPackaged) return false
+  // En AppX/MSIX las actualizaciones las gestiona Microsoft Store: no podemos
+  // descargar ni instalar un instalador NSIS desde dentro del paquete.
+  if (process.windowsStore) return false
   if (process.platform === 'linux' && !process.env.APPIMAGE) return false
   return true
 }
@@ -88,17 +91,20 @@ function stopUpdater() {
 
 function registerUpdaterIpc() {
   ipcMain.handle('update:check', () => {
+    if (process.windowsStore) return { ok: true, status: 'store' }
     if (!canAutoUpdate()) return { ok: true, status: 'dev' }
     manualCheck = true
     autoUpdater.checkForUpdates().catch(() => {})
     return { ok: true, status: 'checking' }
   })
   ipcMain.handle('update:download', () => {
+    if (process.windowsStore) return { ok: false, error: 'store' }
     if (!canAutoUpdate()) return { ok: false, error: 'dev' }
     autoUpdater.downloadUpdate().catch(() => {})
     return { ok: true }
   })
   ipcMain.handle('update:install', () => {
+    if (process.windowsStore) return { ok: false, error: 'store' }
     if (!canAutoUpdate()) return { ok: false, error: 'dev' }
     autoUpdater.quitAndInstall(true, true)
     return { ok: true }
